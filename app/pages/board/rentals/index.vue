@@ -12,24 +12,22 @@
   const { rentals: data, status } = await useRentalService().getAllRentals();
 
   const rentals = computed(() => {
-    if (data.value !== undefined) {
-      return data.value.toSorted((a, b) => {
-        if (a.status !== 'returned' && b.status !== 'returned') {
-          if (a.dateReturn === b.dateReturn) return 0;
-          if (a.dateReturn < b.dateReturn) return -1;
-          return 1;
-        }
-        if (b.status === 'returned' && a.status === 'returned') {
-          if (a.dateReturn === b.dateReturn) return 0;
-          if (a.dateReturn < b.dateReturn) return 1;
-          return -1;
-        }
-        if (b.status === 'returned') return -1;
+    if (data.value === undefined) return undefined;
+
+    return data.value.toSorted((a, b) => {
+      if (a.status !== 'returned' && b.status !== 'returned') {
+        if (a.dateReturn === b.dateReturn) return 0;
+        if (a.dateReturn < b.dateReturn) return -1;
         return 1;
-      });
-    } else {
-      return undefined;
-    }
+      }
+      if (b.status === 'returned' && a.status === 'returned') {
+        if (a.dateReturn === b.dateReturn) return 0;
+        if (a.dateReturn < b.dateReturn) return 1;
+        return -1;
+      }
+      if (b.status === 'returned') return -1;
+      return 1;
+    });
   });
 
   const searchInput = ref<string>();

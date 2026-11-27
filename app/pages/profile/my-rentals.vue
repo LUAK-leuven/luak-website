@@ -11,10 +11,22 @@
   );
 
   const activeRentals = computed(() =>
-    rentals.value?.filter((it) => it.status !== 'returned'),
+    rentals.value
+      ?.filter((rental) => rental.status !== 'returned')
+      .toSorted((a, b) => {
+        if (a.dateReturn === b.dateReturn) return 0;
+        if (a.dateReturn < b.dateReturn) return -1;
+        return 1;
+      }),
   );
   const returnedRentals = computed(() =>
-    rentals.value?.filter((it) => it.status === 'returned'),
+    rentals.value
+      ?.filter((it) => it.status === 'returned')
+      .toSorted((a, b) => {
+        if (a.dateReturn === b.dateReturn) return 0;
+        if (a.dateReturn < b.dateReturn) return 1;
+        return -1;
+      }),
   );
 
   const showReturned = ref(false);
@@ -27,7 +39,7 @@
   <FullPageCard>
     <template #title>my rentals</template>
     <template #subtitle>
-      <h2>Overview of {{ user!.firstName }}'s rentals</h2>
+      <h2>Overview of {{ user.firstName }}'s rentals</h2>
     </template>
 
     <BackButton

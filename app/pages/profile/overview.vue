@@ -47,7 +47,9 @@
             View the status of your active rental(s)
           </template>
           <template #actions>
-            <NuxtLink class="btn btn-accent" :to="{ name: 'profile-gear' }">
+            <NuxtLink
+              class="btn btn-accent"
+              :to="{ name: 'profile-my-rentals' }">
               my rentals
             </NuxtLink>
           </template>
