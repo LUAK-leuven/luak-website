@@ -65,6 +65,7 @@ export type GearInventoryDetails = {
     initialAmount: InitialAmount;
     totalAmount: InventoryItemTotalAmount;
     events: InventoryItemEvent[];
+    isArchived: boolean;
   }[];
   rentals: {
     id: RentalId;

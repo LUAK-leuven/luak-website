@@ -34,6 +34,7 @@ export class InventoryServiceImpl implements InventoryService {
           purchaseDate: item.purchaseDate,
           lifespan: item.lifespan,
         }),
+        isArchived: item.amount === 0,
       })),
       rentals,
     };

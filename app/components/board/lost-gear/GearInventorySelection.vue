@@ -87,7 +87,9 @@
         {{ formatDate(purchaseDate) }}
       </InventoryTableItem>
       <InventoryTableItem :is-archived="false">
-        <RetirementDate :retirement-date="retirementDate" />
+        <RetirementDate
+          :retirement-date="retirementDate"
+          :is-archived="false" />
       </InventoryTableItem>
     </label>
   </div>
