@@ -60,8 +60,10 @@ export const testServiceBuilder = useSingleton(() => {
     testDao,
     userTestService,
     rentalTestRepository,
+
     serverTestService,
     mailpitService,
+
     prodServices: prodServiceBuilder,
   };
 });

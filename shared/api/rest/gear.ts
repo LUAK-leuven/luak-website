@@ -40,18 +40,9 @@ export type GearInventoryId = ZodInfer<typeof gearInventoryIdSchema>;
 export const createGearInventoryId = (value: string) =>
   gearInventoryIdSchema.parse(value);
 
-export type GearInventorySummary = {
-  id: GearItemId;
-  name: RentalItemName;
-  totalAmount: RentalItemTotalAmount;
-  availableAmount: AvailableAmount;
-  earliestRetirementDate: RetirementDate;
-  depositFee: DepositFee;
-};
-
 export type GearInventoryDetails = {
   id: GearItemId;
-  name: GearName;
+  name: RentalItemName;
   depositFee: DepositFee;
   totalAmount: RentalItemTotalAmount;
   availableAmount: AvailableAmount;
@@ -81,30 +72,36 @@ export const createDetails = (value: string): Details =>
   detailsSchema.parse(value);
 
 declare const _lifeSpanInYearsBrand: unique symbol;
+const infiniteLifeSpanValue = 'infinite';
 const lifeSpanInYearsSchema = zodUnion([
-  zodNumber().int().positive(),
-  zodLiteral('infinite'),
+  zodNumber().int().min(1),
+  zodLiteral(infiniteLifeSpanValue),
 ]).brand<typeof _lifeSpanInYearsBrand>();
 export type LifeSpanInYears = ZodInfer<typeof lifeSpanInYearsSchema>;
 export const createLifeSpanInYears = (
-  value: number | 'infinite',
+  value: number | typeof infiniteLifeSpanValue,
 ): LifeSpanInYears => lifeSpanInYearsSchema.parse(value);
 
-declare const _gearNameBrand: unique symbol;
-const gearNameSchema = zodString().nonempty().brand<typeof _gearNameBrand>();
-export type GearName = ZodInfer<typeof gearNameSchema>;
-export const createGearName = (value: string): GearName =>
-  gearNameSchema.parse(value);
+export const LifeSpanInYears = {
+  Infinite: infiniteLifeSpanValue,
+} as const;
 
+const retirementDateMissingInfo = 'missing info';
+const retirementDateInfinite = 'infinite';
 declare const _retirementDateBrand: unique symbol;
 const retirementDateSchema = zodUnion([
   dateSchema,
-  zodLiteral('missing info'),
-  zodLiteral('infinite'),
+  zodLiteral(retirementDateMissingInfo),
+  zodLiteral(retirementDateInfinite),
 ]).brand<typeof _retirementDateBrand>();
 export type RetirementDate = ZodInfer<typeof retirementDateSchema>;
 export const createRetirementDate = (value: string): RetirementDate =>
   retirementDateSchema.parse(value);
+
+export const RetirementDate = {
+  MissingInfo: createRetirementDate(retirementDateMissingInfo),
+  Infinite: createRetirementDate(retirementDateInfinite),
+};
 
 declare const _productionDateBrand: unique symbol;
 const productionDateSchema = dateSchema.brand<typeof _productionDateBrand>();
@@ -117,3 +114,10 @@ const purchaseDateSchema = dateSchema.brand<typeof _purchaseDateBrand>();
 export type PurchaseDate = ZodInfer<typeof purchaseDateSchema>;
 export const createPurchaseDate = (value: string): PurchaseDate =>
   purchaseDateSchema.parse(value);
+
+export type GearRetirementInfo = {
+  id: GearInventoryId;
+  name: RentalItemName;
+  amount: InventoryItemTotalAmount;
+  retirementDate: RetirementDate;
+};

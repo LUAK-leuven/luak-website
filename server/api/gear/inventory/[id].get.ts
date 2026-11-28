@@ -8,9 +8,9 @@ const paramsSchema = zodObject({
 });
 
 export default luakEventHandler(
-  async ({ services: { inventoryService }, getRouterParams }) => {
+  async ({ services: { gearInventoryService }, getRouterParams }) => {
     const { id: gearItemId } = await getRouterParams(paramsSchema);
 
-    return await inventoryService().getDetails(gearItemId);
+    return await gearInventoryService().getDetails(gearItemId);
   },
 );

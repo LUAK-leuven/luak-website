@@ -68,14 +68,13 @@
       <ActionCard image="chardonnet.jpg">
         <template #title> 🪢 Climbing gear </template>
         <template #description>
-          Information about climbing gear. Purchase date, lifespan, expected
-          retirement date, etc.
+          Get a view on when climbing gear will retire.
         </template>
         <template #actions>
           <NuxtLink
             class="btn btn-secondary"
             :to="{ name: 'board-gear-retirement' }">
-            Climbing gear
+            When will it retire?
           </NuxtLink>
         </template>
       </ActionCard>

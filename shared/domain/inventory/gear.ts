@@ -1,47 +1,27 @@
 import dayjs from 'dayjs';
 
-import type {
-  GearInventorySummary,
+import {
   LifeSpanInYears,
-  ProductionDate,
-  PurchaseDate,
+  type ProductionDate,
+  type PurchaseDate,
   RetirementDate,
 } from '#shared/api/rest/gear';
 import { createRetirementDate } from '#shared/api/rest/gear';
-import type { GearInventorySummaryRecord } from '#shared/domain/inventory/InventoryItem';
 
 export const calculateRetirementDate = (args: {
   purchaseDate: PurchaseDate | undefined;
   productionDate: ProductionDate | undefined;
-  lifespan: LifeSpanInYears;
+  lifeSpan: LifeSpanInYears;
 }): RetirementDate => {
-  if (args.lifespan === 'infinite') return createRetirementDate('infinite');
+  if (args.lifeSpan === LifeSpanInYears.Infinite)
+    return RetirementDate.Infinite;
   const startDate = args.purchaseDate
     ? dayjs(args.purchaseDate)
     : args.productionDate
       ? dayjs(args.productionDate).add(1, 'year')
       : undefined;
-  if (!startDate) return createRetirementDate('missing info');
+  if (!startDate) return RetirementDate.MissingInfo;
   return createRetirementDate(
-    startDate.add(args.lifespan, 'y').format('YYYY-MM-DD'),
+    startDate.add(args.lifeSpan, 'y').format('YYYY-MM-DD'),
   );
-};
-
-export const calculateEarliestRetirementDate = (
-  items: GearInventorySummaryRecord[],
-): GearInventorySummary['earliestRetirementDate'] => {
-  let earliestDate: RetirementDate = createRetirementDate('missing info');
-  for (const item of items) {
-    if (isArchived(item)) continue;
-
-    const date = calculateRetirementDate(item);
-    if (date === 'infinite' || date === 'missing info') return date;
-    if (earliestDate === 'missing info') earliestDate = date;
-    if (date < earliestDate) earliestDate = date;
-  }
-  return earliestDate;
-};
-
-const isArchived = (item: GearInventorySummaryRecord): boolean => {
-  return item.totalAmount === 0;
 };

@@ -3,7 +3,7 @@
 </script>
 <template>
   <FullPageCard>
-    <template #title> Climbing Gear Retirement </template>
+    <template #title> When will it retire? </template>
 
     <BackButton :to="{ name: 'board' }" />
 
