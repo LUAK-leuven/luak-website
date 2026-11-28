@@ -6,7 +6,6 @@
   const props = defineProps<{
     retirementDate: RetirementDate;
     isArchived: boolean;
-    formatDate?: (date: RetirementDate) => string;
   }>();
 
   const badge = computed<[string, string]>(() => {

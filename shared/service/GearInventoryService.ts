@@ -32,7 +32,7 @@ export class GearInventoryServiceImpl implements GearInventoryService {
         retirementDate: calculateRetirementDate({
           productionDate: item.productionDate,
           purchaseDate: item.purchaseDate,
-          lifespan: item.lifespan,
+          lifeSpan: item.lifespan,
         }),
         isArchived: item.amount === 0,
       })),

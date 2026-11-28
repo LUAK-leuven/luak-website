@@ -1,5 +1,9 @@
 <script setup lang="ts">
+  import GearRetirement from '~/components/board/gear-retirement/GearRetirement.vue';
+  import WithLazyResource from '~/components/pages/WithLazyResource.vue';
   import BackButton from '~/components/shared/BackButton.vue';
+
+  const { data, error, pending } = useLazyFetch('/api/gear/retirement');
 </script>
 <template>
   <FullPageCard>
@@ -7,6 +11,12 @@
 
     <BackButton :to="{ name: 'board' }" />
 
-    <p class="text-center text-2xl">🚧 Coming soon... 🚧</p>
+    <WithLazyResource
+      v-slot="{ data: retirementInfo }"
+      :data="data"
+      :is-loading="pending"
+      :error="error?.message">
+      <GearRetirement :retirement-info="retirementInfo" />
+    </WithLazyResource>
   </FullPageCard>
 </template>

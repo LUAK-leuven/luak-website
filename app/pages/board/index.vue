@@ -66,7 +66,7 @@
       </ActionCard>
 
       <ActionCard image="chardonnet.jpg">
-        <template #title> 🪢 Climbing gear </template>
+        <template #title> 🪢 Climbing gear retirement </template>
         <template #description>
           Get a view on when climbing gear will retire.
         </template>
