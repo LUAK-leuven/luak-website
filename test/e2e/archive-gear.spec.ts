@@ -4,7 +4,7 @@ import { createGearInventoryId } from '#shared/api/rest/gear';
 import { createItemArchivedEvent } from '#shared/api/rest/inventory';
 import { RentalItemType } from '#shared/api/rest/rental/rentalItem';
 import { createTopoId } from '#shared/api/rest/topo';
-import { authStateFile, cleanDatabase, test } from '#test/e2e/fixtures';
+import { authStateFile, test } from '#test/e2e/fixtures';
 import { GearInventoryPage } from '#test/e2e/pages/gear/inventory.page';
 import { RentalFormPage } from '#test/e2e/pages/rental/form.page';
 import { TopoDetailsPage } from '#test/e2e/pages/topos/details.page';
@@ -13,10 +13,6 @@ import { testServiceBuilder } from '#test/testServices';
 test.use({ storageState: authStateFile('boardMember') });
 
 test.describe('lost gear form', () => {
-  test.beforeEach(async () => {
-    await cleanDatabase();
-  });
-
   test('gear - amounts are correct', async ({ page }) => {
     const gearInventoryPage = await GearInventoryPage.navigate(page);
     const gearItem = gearInventoryPage.gearItem('quickdraw');

@@ -5,6 +5,10 @@
   import LoadingButton from '~/components/shared/LoadingButton.vue';
   import { useWaitForAuthUser } from '~/composables/useWaitForAuthUser';
 
+  definePageMeta({
+    middleware: 'unauthenticated',
+  });
+
   const supabase = useSupabaseClient();
   const route = useRoute();
   const queryRedirectSchema = yupString().optional();

@@ -2,7 +2,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (isAuthenticatedRoute(to.path)) {
     const user = useSupabaseUser();
 
-    if (!user.value) {
+    if (user.value === null) {
       return navigateTo({
         name: 'login',
         query: {

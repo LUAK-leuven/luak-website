@@ -1,8 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import dayjs, { type Dayjs } from 'dayjs';
 
-import { authStateFile, login, test } from '#test/e2e/fixtures';
-import { testServiceBuilder } from '#test/testServices';
+import { authStateFile, test } from '#test/e2e/fixtures';
 import { testUsers } from '#test/TestUser';
 import { getCurrentMembershipYear } from '~/model/Membership';
 
@@ -19,11 +18,14 @@ import { getCurrentMembershipYear } from '~/model/Membership';
   test.describe(user, () => {
     test.use({ storageState: authStateFile(user) });
 
-    test.afterAll(async () => {
-      await testServiceBuilder().userTestService().resetTestMemberships();
+    test.afterAll(async ({ services: { userTestService } }) => {
+      await userTestService().resetTestMemberships();
     });
 
-    test(`can buy a membership`, async ({ luakPage }) => {
+    test(`can buy a membership`, async ({
+      luakPage,
+      services: { userTestService },
+    }) => {
       const profilePage = await luakPage.toMyProfile();
 
       await expect(profilePage.hiUserName).toHaveText(
@@ -37,9 +39,10 @@ import { getCurrentMembershipYear } from '~/model/Membership';
       await membershipModal.fillForm();
       await membershipModal.buyMembership();
 
-      const memberships = await testServiceBuilder()
-        .userTestService()
-        .getMemberships(testUsers[user].email, getCurrentMembershipYear());
+      const memberships = await userTestService().getMemberships(
+        testUsers[user].email,
+        getCurrentMembershipYear(),
+      );
 
       expect(memberships).toHaveLength(1);
     });
@@ -72,16 +75,18 @@ test.describe('paidLastYear', () => {
     `${currentMembershipYear.toFixed()}-07-01`,
   );
 
-  test.afterEach(async () => {
-    await testServiceBuilder().userTestService().resetTestMemberships();
+  test.afterEach(async ({ services: { userTestService } }) => {
+    await userTestService().resetTestMemberships();
   });
 
   test('after end of membership year, user has no membership and can buy a new one', async ({
     page,
+    luakPage,
+    services: { userTestService },
   }) => {
     await setDate(page, endOfPreviousMembershipYear.add(1, 'day'));
 
-    const profilePage = await login(page, testUsers[user]);
+    const profilePage = await luakPage.login(user);
 
     await expect(profilePage.buyMembershipCard).toBeVisible();
 
@@ -91,19 +96,22 @@ test.describe('paidLastYear', () => {
     await membershipModal.fillForm();
     await membershipModal.buyMembership();
 
-    const memberships = await testServiceBuilder()
-      .userTestService()
-      .getMemberships(testUsers[user].email, currentMembershipYear);
+    const memberships = await userTestService().getMemberships(
+      testUsers[user].email,
+      currentMembershipYear,
+    );
 
     expect(memberships).toHaveLength(1);
   });
 
   test('after start of new membership year, user still has active membership and can renew it', async ({
     page,
+    luakPage,
+    services: { userTestService },
   }) => {
     await setDate(page, startOfNextMembershipYear);
 
-    const profilePage = await login(page, testUsers[user]);
+    const profilePage = await luakPage.login(user);
 
     await expect(profilePage.renewMembershipCard).toBeVisible();
 
@@ -113,9 +121,10 @@ test.describe('paidLastYear', () => {
     await membershipModal.fillForm();
     await membershipModal.buyMembership();
 
-    const memberships = await testServiceBuilder()
-      .userTestService()
-      .getMemberships(testUsers[user].email, currentMembershipYear);
+    const memberships = await userTestService().getMemberships(
+      testUsers[user].email,
+      currentMembershipYear,
+    );
 
     expect(memberships).toHaveLength(1);
   });
