@@ -80,6 +80,22 @@
           </NuxtLink>
         </template>
       </ActionCard>
+
+      <ActionCard image="rimpfischhorn-allalinhorn.jpg">
+        <template #title>
+          <span class="text-primary inline">⊕</span> Add a new item
+        </template>
+        <template #description>
+          Add a new topo or gear to the inventory.
+        </template>
+        <template #actions>
+          <NuxtLink
+            class="btn btn-secondary"
+            :to="{ name: 'board-inventory-add-new-item' }">
+            Add item
+          </NuxtLink>
+        </template>
+      </ActionCard>
     </div>
   </FullPageCard>
 </template>
