@@ -3,7 +3,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     const supabase = useSupabaseClient();
     const user = useSupabaseUser();
 
-    if (!user.value) {
+    if (user.value === null) {
       return navigateTo({
         name: 'login',
         query: {
@@ -15,13 +15,15 @@ export default defineNuxtRouteMiddleware(async (to) => {
     const { data } = await supabase
       .from('BoardMembers')
       .select('user_id')
-      .eq('user_id', user.value.sub);
+      .eq('user_id', user.value.sub)
+      .maybeSingle();
 
-    if (data === null || data.length === 0) {
+    if (data === null) {
       return abortNavigation(
         createError({
           status: 403,
           statusText: 'Unauthorized',
+          message: 'The board section is restricted to board members only',
         }),
       );
     }

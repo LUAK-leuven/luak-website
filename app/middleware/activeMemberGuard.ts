@@ -14,6 +14,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     return abortNavigation(
       createError({
         status: 403,
+        statusText: 'Unauthorized',
         message: 'The member section is only for active LUAK members',
       }),
     );

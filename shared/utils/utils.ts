@@ -139,3 +139,16 @@ export const objectFrom = <K extends PropertyKey, V>(
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
   return Object.fromEntries(entries) as Partial<Record<K, V>>;
 };
+
+export const createRecord = <K extends PropertyKey, V>(
+  keys: readonly K[],
+  initializeValue: (key: K) => V,
+): Record<K, V> => {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+  return Object.fromEntries(
+    keys.map((key) => [key, initializeValue(key)]),
+  ) as Record<K, V>;
+};
+
+export const regexEscape = (value: string): string =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

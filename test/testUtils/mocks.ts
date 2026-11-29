@@ -20,6 +20,7 @@ export const inventoryRepositoryMock = (
   getGearItem: () => unused(),
   getInventoryItemEvents: () => unused(),
   getAllGearInventoryItemEvents: () => unused(),
+  getRetirements: () => unused(),
   ...overrides,
 });
 

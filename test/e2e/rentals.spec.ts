@@ -249,7 +249,7 @@ test.describe('create a new rental', () => {
     // --- create a new rental ---
     const rentalFormPage = new RentalFormPage(page);
     const formValues = {
-      memberName: 'non-member',
+      memberName: 'Add a non-member',
       paymentMethod: 'cash' as const,
     };
     const contactInfo = {

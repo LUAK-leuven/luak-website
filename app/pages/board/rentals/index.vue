@@ -2,6 +2,7 @@
   import { refDebounced } from '@vueuse/core';
 
   import Text from '~/components/input/Text.vue';
+  import BackButton from '~/components/shared/BackButton.vue';
   import { useRentalService } from '~/composables/useRentalService';
 
   definePageMeta({
@@ -11,24 +12,22 @@
   const { rentals: data, status } = await useRentalService().getAllRentals();
 
   const rentals = computed(() => {
-    if (data.value !== undefined) {
-      return data.value.toSorted((a, b) => {
-        if (a.status !== 'returned' && b.status !== 'returned') {
-          if (a.dateReturn === b.dateReturn) return 0;
-          if (a.dateReturn < b.dateReturn) return -1;
-          return 1;
-        }
-        if (b.status === 'returned' && a.status === 'returned') {
-          if (a.dateReturn === b.dateReturn) return 0;
-          if (a.dateReturn < b.dateReturn) return 1;
-          return -1;
-        }
-        if (b.status === 'returned') return -1;
+    if (data.value === undefined) return undefined;
+
+    return data.value.toSorted((a, b) => {
+      if (a.status !== 'returned' && b.status !== 'returned') {
+        if (a.dateReturn === b.dateReturn) return 0;
+        if (a.dateReturn < b.dateReturn) return -1;
         return 1;
-      });
-    } else {
-      return undefined;
-    }
+      }
+      if (b.status === 'returned' && a.status === 'returned') {
+        if (a.dateReturn === b.dateReturn) return 0;
+        if (a.dateReturn < b.dateReturn) return 1;
+        return -1;
+      }
+      if (b.status === 'returned') return -1;
+      return 1;
+    });
   });
 
   const searchInput = ref<string>();
@@ -64,7 +63,9 @@
 <template>
   <NuxtLayout name="page-with-title">
     <template #title>Rental Overview</template>
-    <div class="flex flex-row w-full sm:w-2/3 items-center gap-3 mb-5">
+    <div
+      class="flex flex-row w-full sm:w-3/4 md:w-4/5 lg:w-2/3 items-center gap-3 mb-5">
+      <BackButton :to="{ name: 'board' }" />
       <Text
         v-model="searchInput"
         class="w-full"

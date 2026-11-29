@@ -1,6 +1,6 @@
 import daisyui from 'daisyui';
+import type { Config } from 'tailwindcss';
 
-/** @type {import('tailwindcss').Config} */
 export default {
   content: [],
   theme: {
@@ -18,7 +18,7 @@ export default {
     },
   },
   daisyui: {
-    themes: ['nord', 'lemonade'],
+    themes: ['lemonade'],
   },
   plugins: [daisyui],
-};
+} satisfies Config;

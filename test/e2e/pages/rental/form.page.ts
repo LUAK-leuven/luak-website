@@ -5,6 +5,7 @@ import {
   type RentalItemName,
   RentalItemType,
 } from '#shared/api/rest/rental/rentalItem';
+import { regexEscape } from '#shared/utils/utils';
 import { navigateTo } from '#test/e2e/fixtures';
 import { RentalDetailsPage } from '#test/e2e/pages/rental/details.page';
 
@@ -80,11 +81,10 @@ export class RentalFormPage {
     return {
       search: this.page.getByPlaceholder(placeholder),
       options,
-      option: async (name: string) => {
-        const loc = options.getByRole('button', { name: name });
-        if ((await loc.count()) === 1) return loc;
-        else return loc.getByText(new RegExp(`^(⚠️ )?${name}$`));
-      },
+      option: (name: string) =>
+        options.getByRole('button', {
+          name: new RegExp(`^(⚠️ )?${regexEscape(name)}`),
+        }),
       listItem: (name: string) => {
         const item = this.page
           .getByTestId('rental.form.listItem')
@@ -106,7 +106,7 @@ export class RentalFormPage {
   async selectMember(memberName: string) {
     const { search, option } = this.selectMemberComponent();
     await search.click();
-    await (await option(memberName)).click();
+    await option(memberName).click();
   }
 
   async selectPaymentMethod(paymentMethod: 'cash' | 'transfer') {
@@ -157,7 +157,7 @@ export class RentalFormPage {
   async addItem(item: RentalItem, amount?: number) {
     const { search, option, listItem } = this.selectComponent(item.itemType);
     await search.fill(item.searchTerm);
-    await (await option(item.exactItemName)).click();
+    await option(item.exactItemName).click();
     await listItem(item.exactItemName).name.isVisible();
     if (amount !== undefined)
       await listItem(item.exactItemName).amount.fill(amount.toString());

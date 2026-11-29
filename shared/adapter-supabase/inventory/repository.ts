@@ -1,23 +1,31 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import * as Inventory from '#shared/adapter-supabase/inventory/InventoryTable';
 import {
   createDetails,
   createGearInventoryId,
   createGearItemId,
-  createGearName,
   createLifeSpanInYears,
   createProductionDate,
   createPurchaseDate,
   type GearItemId,
+  type GearRetirementInfo,
   type LifeSpanInYears,
 } from '#shared/api/rest/gear';
 import {
   createInitialAmount,
   createOccurredOn,
+  type InitialAmount,
   type InventoryItemEvent,
   itemEventSchema,
+  type TotalAmount,
 } from '#shared/api/rest/inventory';
 import { createDepositFee } from '#shared/api/rest/rental';
+import {
+  createRentalItemName,
+  type RentalItemName,
+} from '#shared/api/rest/rental/rentalItem';
+import { calculateRetirementDate } from '#shared/domain/inventory/gear';
 import {
   foldInventoryItemEvents,
   type GearInventoryRecord,
@@ -25,7 +33,7 @@ import {
   type InventoryItemId,
 } from '#shared/domain/inventory/InventoryItem';
 import type { InventoryRepository } from '#shared/domain/inventory/repository';
-import type { Database } from '#shared/types/database.types';
+import type { Database, Json } from '#shared/types/database.types';
 import { groupBy } from '#shared/utils/utils';
 
 export class SupabaseInventoryRepository implements InventoryRepository {
@@ -86,6 +94,24 @@ export class SupabaseInventoryRepository implements InventoryRepository {
       ...mapInventoryItemEvent(item),
     }));
   }
+
+  async getRetirements(): Promise<GearRetirementInfo[]> {
+    const { data } = await this.supabaseClient
+      .from('GearInventory')
+      .select(
+        `
+          id, production_date, purchase_date, amount, lifespan,
+          ${Inventory.table}!inner (
+            RentalItems!inner(name),
+            ${Inventory.events}
+          )
+        `,
+      )
+      .neq('lifespan', 0)
+      .throwOnError();
+
+    return data.map(mapGearRetirementInfo).filter((it) => it.amount !== 0);
+  }
 }
 
 const mapGearInventoryRecord = (
@@ -131,9 +157,68 @@ export const mapGearItem = (item: {
   deposit_fee: number;
 }): GearItemRecord => ({
   id: createGearItemId(item.id),
-  name: createGearName(item.name),
+  name: createRentalItemName(item.name),
   depositFee: createDepositFee(item.deposit_fee),
 });
 
 const mapLifeSpan = (lifespan: number): LifeSpanInYears =>
   createLifeSpanInYears(lifespan === 0 ? 'infinite' : lifespan);
+
+const mapGearRetirementInfo = (item: {
+  id: string;
+  production_date: string | null;
+  purchase_date: string | null;
+  amount: number;
+  lifespan: number;
+  Inventory: {
+    RentalItems: {
+      name: string;
+    };
+    InventoryItemEvents: {
+      event: NonNullable<Json>;
+    }[];
+  };
+}): GearRetirementInfo => {
+  const totalAmount = mapInventoryAmount({
+    initialAmount: createInitialAmount(item.amount),
+    inventoryItem: item.Inventory,
+  });
+
+  const productionDate = mapOptional(
+    item.production_date,
+    createProductionDate,
+  );
+  const purchaseDate = mapOptional(item.purchase_date, createPurchaseDate);
+  const lifeSpan = mapLifeSpan(item.lifespan);
+
+  return {
+    id: createGearInventoryId(item.id),
+    amount: totalAmount,
+    name: _mapRentalItemName(item),
+    retirementDate: calculateRetirementDate({
+      purchaseDate,
+      productionDate,
+      lifeSpan,
+    }),
+  };
+};
+
+const _mapRentalItemName = (rentalItem: {
+  Inventory: { RentalItems: { name: string } };
+}): RentalItemName => {
+  return createRentalItemName(rentalItem.Inventory.RentalItems.name);
+};
+
+export const mapInventoryAmount = (args: {
+  initialAmount: InitialAmount;
+  inventoryItem: {
+    InventoryItemEvents: { event: NonNullable<Json> }[];
+  };
+}): TotalAmount => {
+  return foldInventoryItemEvents(
+    createInitialAmount(args.initialAmount),
+    args.inventoryItem.InventoryItemEvents.map(({ event }) =>
+      itemEventSchema.parse(event),
+    ),
+  );
+};

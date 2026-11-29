@@ -5,7 +5,6 @@ import {
   type GearInventoryId,
   gearInventoryIdSchema,
   type GearItemId,
-  type GearName,
   type LifeSpanInYears,
   type ProductionDate,
   type PurchaseDate,
@@ -18,6 +17,7 @@ import {
   type TotalAmount,
 } from '#shared/api/rest/inventory';
 import type { DepositFee } from '#shared/api/rest/rental';
+import type { RentalItemName } from '#shared/api/rest/rental/rentalItem';
 import { topoIdSchema } from '#shared/api/rest/topo';
 
 const inventoryItemIdSchema = zodUnion([topoIdSchema, gearInventoryIdSchema]);
@@ -48,7 +48,7 @@ export interface GearInventoryRecord extends InventoryItem {
 }
 export type GearItemRecord = {
   id: GearItemId;
-  name: GearName;
+  name: RentalItemName;
   depositFee: DepositFee;
 };
 

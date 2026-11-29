@@ -5,25 +5,26 @@
 
   const props = defineProps<{
     retirementDate: RetirementDate;
+    isArchived: boolean;
   }>();
 
   const badge = computed<[string, string]>(() => {
+    if (props.isArchived) return ['badge-ghost', '-'];
     if (props.retirementDate === 'infinite') return ['badge-ghost', '-'];
     if (props.retirementDate === 'missing info') return ['badge-warning', '⚠'];
 
-    const today = dayjs().toISOString();
+    const today = dayjs();
     const retirementDate = dayjs(props.retirementDate);
     const formattedDate = retirementDate.format('MMM YYYY');
 
-    if (retirementDate.toISOString() <= today)
-      return ['badge-error', formattedDate];
-    if (retirementDate.subtract(1, 'year').toISOString() <= today)
+    if (today.isAfter(retirementDate)) return ['badge-error', formattedDate];
+    if (today.isAfter(retirementDate.subtract(1, 'year')))
       return ['badge-warning', formattedDate];
-    return ['bg-opacity-0 border-opacity-0', formattedDate];
+    return ['badge-success', formattedDate];
   });
 </script>
 <template>
-  <span class="badge w-max" :class="badge[0]">
+  <span class="badge" :class="badge[0]">
     {{ badge[1] }}
   </span>
 </template>

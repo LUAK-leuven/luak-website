@@ -1,5 +1,5 @@
 import type { GearInventoryDetails, GearItemId } from '#shared/api/rest/gear';
 
-export interface InventoryService {
+export interface GearInventoryService {
   getDetails(id: GearItemId): Promise<GearInventoryDetails>;
 }

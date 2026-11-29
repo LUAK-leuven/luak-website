@@ -1,4 +1,8 @@
-import type { GearInventoryId, GearItemId } from '#shared/api/rest/gear';
+import type {
+  GearInventoryId,
+  GearItemId,
+  GearRetirementInfo,
+} from '#shared/api/rest/gear';
 import type { InventoryItemEvent } from '#shared/api/rest/inventory';
 import type {
   GearInventoryRecord,
@@ -15,4 +19,6 @@ export interface InventoryRepository {
   getAllGearInventoryItemEvents(): Promise<
     (InventoryItemEvent & { gearInventoryId: GearInventoryId })[]
   >;
+
+  getRetirements(): Promise<GearRetirementInfo[]>;
 }
