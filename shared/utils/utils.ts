@@ -149,3 +149,6 @@ export const createRecord = <K extends PropertyKey, V>(
     keys.map((key) => [key, initializeValue(key)]),
   ) as Record<K, V>;
 };
+
+export const regexEscape = (value: string): string =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

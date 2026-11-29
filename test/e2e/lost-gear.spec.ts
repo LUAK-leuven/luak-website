@@ -101,9 +101,7 @@ test.describe('lost gear form', () => {
     await rentalFormPage.selectSearchBar(topoItem.itemType);
     const { option } = rentalFormPage.selectComponent(topoItem.itemType);
     await expect(
-      (await option(topoItem.exactItemName)).getByTestId(
-        'search.availableAmount',
-      ),
+      option(topoItem.exactItemName).getByTestId('search.availableAmount'),
     ).toHaveText('1');
 
     // --- Cannot mark it as lost again ---
@@ -272,6 +270,6 @@ async function expectCorrectAmounts(args: {
   await rentalFormPage.selectSearchBar(RentalItemType.gear);
   const { option } = rentalFormPage.selectComponent(RentalItemType.gear);
   await expect(
-    (await option(args.gearItemName)).getByTestId('search.availableAmount'),
+    option(args.gearItemName).getByTestId('search.availableAmount'),
   ).toHaveText(args.inventory.availableAmount.toFixed());
 }
