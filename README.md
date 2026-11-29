@@ -6,10 +6,10 @@ The tech stack used for this project is:
 - Nuxt Content + Nuxt Studio (visual content editing)
 - Tailwindcss + Daisyui
 
-- Supabase for the backend: https://supabase.com/dashboard/project/cpjapefpqxrptkzeehyd
-- Vercel for deployment: https://vercel.com/luak-leuvens-projects/luak-website/
+- Supabase for the backend
+- Vercel for deployment
 
-- ~~Sentry for observability~~
+- Sentry for observability
 - Stripe for payments
 
 ## Setup
