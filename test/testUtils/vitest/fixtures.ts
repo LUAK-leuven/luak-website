@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { test as baseTest } from 'vitest';
 
 import { aRandomTestUser } from '#test/builders/user';
@@ -21,3 +22,24 @@ export const generatedUserTest = baseTest.extend(
     return user;
   },
 );
+
+export const integrationTest = generatedUserTest
+  .extend(
+    'services',
+    // eslint-disable-next-line no-empty-pattern
+    ({}, { onCleanup }) => {
+      const start = dayjs();
+
+      const services = testServiceBuilder();
+
+      onCleanup(async () => {
+        await services.testDao().cleanInventoryEvents();
+        await services.testDao().clearRentals();
+      });
+
+      return services;
+    },
+  )
+  .extend('$fetch', ({ services: { serverTestService } }) => {
+    return serverTestService().fetch;
+  });

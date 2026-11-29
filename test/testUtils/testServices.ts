@@ -8,6 +8,7 @@ import { RentalTestRepository } from '#test/rental/getSeededData';
 import { TestDao } from '#test/testDao';
 import { TestUserService } from '#test/TestUserService';
 import { validateSupabaseUrl } from '#test/validateSupabaseUrl';
+import { GearService } from '~/services/gearService';
 import { RentalService } from '~/services/rentalService';
 
 export const createSupabaseClientForTests = () => {
@@ -41,6 +42,7 @@ export const testServiceBuilder = useSingleton(() => {
   const prodServiceBuilder = serviceBuilder(supabase());
 
   const rentalService = useSingleton(() => new RentalService(supabase()));
+  const gearService = useSingleton(() => new GearService(supabase()));
 
   const testDao = useSingleton(() => new TestDao(supabase(), rentalService()));
 
@@ -65,5 +67,6 @@ export const testServiceBuilder = useSingleton(() => {
     mailpitService,
 
     prodServices: prodServiceBuilder,
+    app: { rentalService, gearService },
   };
 });

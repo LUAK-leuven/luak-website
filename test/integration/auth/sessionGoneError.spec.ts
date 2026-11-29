@@ -1,13 +1,13 @@
 import type { AuthError, Session, SupabaseClient } from '@supabase/supabase-js';
-import { expect, test } from 'vitest';
+import { expect } from 'vitest';
 
 import type { Database } from '#shared/types/database.types';
 import { createSupabaseClientForTests } from '#test/testServices';
 import type { TestUser } from '#test/TestUser';
-import { generatedUserTest } from '#test/vitest/fixtures';
+import { integrationTest } from '#test/vitest/fixtures';
 import { isSessionGoneError } from '~/utils/isSessionGoneError';
 
-generatedUserTest(
+integrationTest(
   'isSessionGoneError classifies the error of a session revoked by a global sign-out',
   async ({ user }) => {
     const revokingClient = createSupabaseClientForTests();
@@ -28,7 +28,7 @@ generatedUserTest(
   },
 );
 
-generatedUserTest(
+integrationTest(
   'isSessionGoneError classifies the error of a refresh token revoked by a global sign-out',
   async ({ user }) => {
     const client = createSupabaseClientForTests();
@@ -50,7 +50,7 @@ generatedUserTest(
   },
 );
 
-generatedUserTest(
+integrationTest(
   'isSessionGoneError does not classify a weak password error as session gone',
   async ({ user }) => {
     const client = createSupabaseClientForTests();
@@ -63,15 +63,18 @@ generatedUserTest(
   },
 );
 
-test('isSessionGoneError classifies the error of an authenticated request without a session', async () => {
-  const clientWithoutSession = createSupabaseClientForTests();
+integrationTest(
+  'isSessionGoneError classifies the error of an authenticated request without a session',
+  async () => {
+    const clientWithoutSession = createSupabaseClientForTests();
 
-  const { error } = await clientWithoutSession.auth.updateUser({
-    password: 'NewPassword123!',
-  });
+    const { error } = await clientWithoutSession.auth.updateUser({
+      password: 'NewPassword123!',
+    });
 
-  expectSessionGone(error);
-});
+    expectSessionGone(error);
+  },
+);
 
 const signIn = async (
   client: SupabaseClient<Database>,

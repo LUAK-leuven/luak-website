@@ -80,7 +80,7 @@ export class TestDao {
       .from('RentalItems')
       .insert({
         id: rentalItemId,
-        name: 'Test topo',
+        name: `Test topo - ${dayjs().toISOString()}`,
         deposit_fee: 0,
         item_type: 'topo',
       })
