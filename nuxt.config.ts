@@ -22,17 +22,22 @@ export default defineNuxtConfig({
       ],
     },
   },
+
   compatibilityDate: '2026-01-25',
+
   content: {
     renderer: {
       anchorLinks: false,
     },
   },
+
   css: ['~/assets/css/main.scss'],
   devtools: { enabled: true },
+
   experimental: {
     typescriptPlugin: true,
   },
+
   modules: [
     '@nuxtjs/tailwindcss',
     '@nuxt/content',
@@ -42,7 +47,9 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     'nuxt-studio',
     'nuxt-typed-router',
+    '@sentry/nuxt/module',
   ],
+
   nitro: {
     typescript: {
       tsConfig: {
@@ -50,6 +57,7 @@ export default defineNuxtConfig({
       },
     },
   },
+
   runtimeConfig: {
     public: {
       baseUrl: '',
@@ -58,6 +66,7 @@ export default defineNuxtConfig({
         'https://buy.stripe.com/4gwbKnfctdokdgYcMM',
     },
   },
+
   studio: {
     // Studio admin route (default: '/_studio')
     route: '/_studio',
@@ -72,6 +81,7 @@ export default defineNuxtConfig({
     },
     dev: true,
   },
+
   supabase: {
     redirect: true,
     redirectOptions: {
@@ -86,6 +96,7 @@ export default defineNuxtConfig({
     },
     types: '~~/shared/types/database.types.ts',
   },
+
   typescript: {
     typeCheck: true,
     strict: true,
@@ -120,5 +131,14 @@ export default defineNuxtConfig({
       },
       include: ['../*.ts', '../*.mjs', '../eslint-rules/**/*.ts'],
     },
+  },
+
+  sentry: {
+    org: 'luak-si',
+    project: 'javascript-nuxt',
+  },
+
+  sourcemap: {
+    client: 'hidden',
   },
 });
