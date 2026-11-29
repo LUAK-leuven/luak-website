@@ -23,7 +23,9 @@
           manage.
         </template>
         <template #actions>
-          <NuxtLink class="btn btn-primary" :to="{ name: 'board-rentals' }">
+          <NuxtLink
+            class="btn bg-blue-400 hover:bg-blue-300 border-0"
+            :to="{ name: 'board-rentals' }">
             Rentals
           </NuxtLink>
         </template>
@@ -36,7 +38,7 @@
         </template>
         <template #actions>
           <NuxtLink
-            class="btn btn-secondary"
+            class="btn btn-primary"
             :to="{ name: 'board-subscriptions-overview' }">
             View Memberships
           </NuxtLink>
@@ -49,7 +51,7 @@
           List of all inventory items that can be rented
         </template>
         <template #actions>
-          <NuxtLink class="btn btn-primary" :to="{ name: 'board-inventory' }">
+          <NuxtLink class="btn btn-secondary" :to="{ name: 'board-inventory' }">
             To inventory
           </NuxtLink>
         </template>
