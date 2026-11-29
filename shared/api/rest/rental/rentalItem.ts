@@ -5,6 +5,7 @@ import {
   string as zodString,
 } from 'zod';
 
+import type { DepositFee } from '#shared/api/rest/rental';
 import { amountSchema } from '#shared/types/common';
 import { entityIdSchema } from '#shared/types/ddd';
 
@@ -53,3 +54,9 @@ const totalAmountSchema = amountSchema.brand<typeof _totalAmountBrand>();
 export type TotalAmount = ZodInfer<typeof totalAmountSchema>;
 export const createTotalAmount = (n: number): TotalAmount =>
   totalAmountSchema.parse(n);
+
+export type UnsavedRentalItem = {
+  name: RentalItemName;
+  depositFee: DepositFee;
+  type: RentalItemType;
+};

@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import * as InventoryTable from '#shared/adapter-supabase/inventory/InventoryTable';
 import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repository';
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
+import * as RentalItemTable from '#shared/adapter-supabase/rental/RentalItemTable';
 import * as RentedItemsTable from '#shared/adapter-supabase/rental/RentedItemsTable';
 import {
   createInitialAmount,
@@ -18,6 +19,8 @@ import {
   createRentalItemId,
   createRentalItemName,
   createTotalAmount,
+  type RentalItemId,
+  type UnsavedRentalItem,
 } from '#shared/api/rest/rental/rentalItem';
 import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
 import type { Database, Json } from '#shared/types/database.types';
@@ -28,18 +31,18 @@ export class SupabaseRentalItemRepository implements RentalItemRepository {
 
   async getAllRentalGearItems(): Promise<RentalItemWithAvailability[]> {
     const { data } = await this.supabaseClient
-      .from('RentalItems')
+      .from(RentalItemTable.table)
       .select(
         `
-          id,
-          name,
-          deposit_fee,
+          ${RentalItemTable.id},
+          ${RentalItemTable.name},
+          ${RentalItemTable.depositFee},
           ${InventoryTable.table}(id, GearInventory(amount), ${InventoryTable.events}),
           ${RentedItemsTable.availability}
         `,
       )
-      .eq('item_type', 'gear')
-      .order('name')
+      .eq(RentalItemTable.type, 'gear')
+      .order(RentalItemTable.name)
       .throwOnError();
 
     return data.map(mapRentalItemWithAvailability);
@@ -47,21 +50,36 @@ export class SupabaseRentalItemRepository implements RentalItemRepository {
 
   async getAllRentalTopoItems(): Promise<RentalItemWithAvailability[]> {
     const { data } = await this.supabaseClient
-      .from('RentalItems')
+      .from(RentalItemTable.table)
       .select(
         `
-          id,
-          name,
-          deposit_fee,
+          ${RentalItemTable.id},
+          ${RentalItemTable.name},
+          ${RentalItemTable.depositFee},
           ${InventoryTable.table}(Topos(amount), ${InventoryTable.events}),
           ${RentedItemsTable.availability}
         `,
       )
-      .eq('item_type', 'topo')
-      .order('name')
+      .eq(RentalItemTable.type, 'topo')
+      .order(RentalItemTable.name)
       .throwOnError();
 
     return data.map(mapRentalItemWithAvailability);
+  }
+
+  async create(rentalItem: UnsavedRentalItem): Promise<RentalItemId> {
+    const { data } = await this.supabaseClient
+      .from(RentalItemTable.table)
+      .insert({
+        [RentalItemTable.name]: rentalItem.name,
+        [RentalItemTable.depositFee]: rentalItem.depositFee,
+        [RentalItemTable.type]: rentalItem.type,
+      })
+      .select(RentalItemTable.id)
+      .single()
+      .throwOnError();
+
+    return createRentalItemId(data.id);
   }
 }
 
