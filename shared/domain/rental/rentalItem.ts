@@ -3,11 +3,14 @@ import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availab
 import type {
   RentalItemId,
   RentalItemName,
+  UnsavedRentalItem,
 } from '#shared/api/rest/rental/rentalItem';
 
 export interface RentalItemRepository {
   getAllRentalGearItems(): Promise<RentalItemWithAvailability[]>;
   getAllRentalTopoItems(): Promise<RentalItemWithAvailability[]>;
+
+  create(item: UnsavedRentalItem): Promise<RentalItemId>;
 }
 
 export type RentalItem<T extends RentalItemId = RentalItemId> = {

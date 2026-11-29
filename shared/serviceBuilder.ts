@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { SupabaseInventoryRepository } from '#shared/adapter-supabase/inventory/repository';
-import { SupabaseRentalItemRepository } from '#shared/adapter-supabase/rental/rentalItem';
+import { SupabaseRentalItemRepository } from '#shared/adapter-supabase/rental/RentalItemRepository';
 import { SupabaseRentalRepository } from '#shared/adapter-supabase/rental/repository';
 import { SupabaseTopoRepository } from '#shared/adapter-supabase/topo/repository';
 import { SupabaseUserRepository } from '#shared/adapter-supabase/user/repository';

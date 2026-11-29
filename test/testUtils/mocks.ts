@@ -6,36 +6,37 @@ import type { TopoRepository } from '#shared/domain/topo/repository';
 export const topoRepositoryMock = (
   overrides: Partial<TopoRepository>,
 ): TopoRepository => ({
-  getDetails: () => unused(),
-  getTopoLibrary: () => unused(),
-  getTopos: () => unused(),
-  getAllTopoInventoryItemEvents: () => unused(),
+  getDetails: unused,
+  getTopoLibrary: unused,
+  getTopos: unused,
+  getAllTopoInventoryItemEvents: unused,
   ...overrides,
 });
 
 export const inventoryRepositoryMock = (
   overrides: Partial<InventoryRepository> = {},
 ): InventoryRepository => ({
-  getInventoryDetails: () => unused(),
-  getGearItem: () => unused(),
-  getInventoryItemEvents: () => unused(),
-  getAllGearInventoryItemEvents: () => unused(),
-  getRetirements: () => unused(),
+  getInventoryDetails: unused,
+  getGearItem: unused,
+  getInventoryItemEvents: unused,
+  getAllGearInventoryItemEvents: unused,
+  getRetirements: unused,
   ...overrides,
 });
 
 export const rentalRepositoryMock = (
   overrides: Partial<RentalRepository> = {},
 ): RentalRepository => ({
-  getRentalsFor: () => unused(),
+  getRentalsFor: unused,
   ...overrides,
 });
 
 export const rentalItemRepositoryMock = (
   overrides: Partial<RentalItemRepository> = {},
 ): RentalItemRepository => ({
-  getAllRentalGearItems: () => unused(),
-  getAllRentalTopoItems: () => unused(),
+  getAllRentalGearItems: unused,
+  getAllRentalTopoItems: unused,
+  create: unused,
   ...overrides,
 });
 
