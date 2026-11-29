@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import dayjs from 'dayjs';
+import dayjs, { type Dayjs } from 'dayjs';
 
 import type { ItemEvent } from '#shared/api/rest/inventory';
 import type { RentalId } from '#shared/api/rest/rental';
@@ -17,22 +17,6 @@ export class TestDao {
     private readonly supabase: SupabaseClient<Database>,
     private readonly rentalService: RentalService,
   ) {}
-
-  readonly cleanInventoryEvents = async () => {
-    await this.supabase
-      .from('InventoryItemEvents')
-      .delete()
-      .neq('occured_on', dayjs().toISOString())
-      .throwOnError();
-  };
-
-  readonly clearRentals = async () => {
-    await this.supabase
-      .from('Rentals')
-      .delete()
-      .neq('deposit', -1)
-      .throwOnError();
-  };
 
   readonly addRental = async (rental: UnsavedRental): Promise<RentalId> => {
     const result = await this.rentalService.saveRental(rental);
@@ -80,7 +64,7 @@ export class TestDao {
       .from('RentalItems')
       .insert({
         id: rentalItemId,
-        name: 'Test topo',
+        name: `Test topo - ${dayjs().toISOString()}`,
         deposit_fee: 0,
         item_type: 'topo',
       })
@@ -105,5 +89,44 @@ export class TestDao {
       })
       .throwOnError();
     return { topoId, rentalItemId };
+  };
+
+  readonly cleanupGeneratedData = async (after: Dayjs) => {
+    await this.cleanInventoryEvents(after);
+    await this.cleanRentals(after);
+    await this.cleanInventory(after);
+    await this.cleanRentalItems(after);
+  };
+
+  private readonly cleanInventoryEvents = async (after: Dayjs) => {
+    await this.supabase
+      .from('InventoryItemEvents')
+      .delete()
+      .gte('occured_on', after.toISOString())
+      .throwOnError();
+  };
+
+  private readonly cleanRentals = async (after: Dayjs) => {
+    await this.supabase
+      .from('Rentals')
+      .delete()
+      .gte('created_at', after.toISOString())
+      .throwOnError();
+  };
+
+  private readonly cleanInventory = async (after: Dayjs) => {
+    await this.supabase
+      .from('Inventory')
+      .delete()
+      .gte('created_at', after.toISOString())
+      .throwOnError();
+  };
+
+  private readonly cleanRentalItems = async (after: Dayjs) => {
+    await this.supabase
+      .from('RentalItems')
+      .delete()
+      .gte('created_at', after.toISOString())
+      .throwOnError();
   };
 }

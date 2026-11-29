@@ -1,9 +1,10 @@
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
-import { generatedUserTest, login, navigateTo, test } from '#test/e2e/fixtures';
+import { generatedUserTest, randomUserTest, test } from '#test/e2e/fixtures';
 import { LoginPage } from '#test/e2e/pages/login.page';
 import { ProfileOverviewPage } from '#test/e2e/pages/profile/overview.page';
 import { ProfileSettingsPage } from '#test/e2e/pages/profile/settings.page';
+import type { TestUser } from '#test/TestUser';
 import { testUsers } from '#test/TestUser';
 
 generatedUserTest('Login & logout — happy path', async ({ page, user }) => {
@@ -24,8 +25,8 @@ generatedUserTest(
     const otherDeviceContext = await browser.newContext();
     try {
       const otherDevicePage = await otherDeviceContext.newPage();
-      await login(page, user);
-      await login(otherDevicePage, user);
+      await _login(page, user);
+      await _login(otherDevicePage, user);
 
       const profilePage = new ProfileOverviewPage(page);
       await profilePage.logout();
@@ -51,29 +52,34 @@ generatedUserTest(
 );
 
 test('Login — wrong email shows "invalid login credentials" on password field', async ({
-  page,
+  luakPage,
 }) => {
-  const loginPage = await LoginPage.navigate(page);
+  const loginPage = await luakPage.toLogin();
   await loginPage.login('not_an_existing_account@test.com', 'some_password');
 
   await expect(loginPage.errorMessage).toHaveText('Invalid login credentials');
 });
 
 test('Login — wrong password shows "invalid login credentials" on password field', async ({
-  page,
+  luakPage,
 }) => {
-  const loginPage = await LoginPage.navigate(page);
+  const loginPage = await luakPage.toLogin();
   await loginPage.login(testUsers.paidLastYear.email, 'wrong_password');
 
   await expect(loginPage.errorMessage).toHaveText('Invalid login credentials');
 });
 
-test('Login — already logged in redirects to profile', async ({ page }) => {
-  const loginPage = await LoginPage.navigate(page);
-  await loginPage.loginAsserted(
-    testUsers.boardMember.email,
-    testUsers.boardMember.password,
-  );
+randomUserTest(
+  'Login — already logged in redirects to profile',
+  async ({ luakPage, page }) => {
+    await luakPage.toLogin();
+    await expect(page).toHaveURL(ProfileOverviewPage.path);
+  },
+);
 
-  await navigateTo(page, LoginPage.path);
-});
+const _login = async (page: Page, user: TestUser) => {
+  const loginPage = await LoginPage.navigate(page);
+  const profilePage = await loginPage.loginAsserted(user.email, user.password);
+  await expect(profilePage.hiUserName).toBeVisible();
+  return profilePage;
+};

@@ -5,7 +5,7 @@ import {
   type RentalItemName,
   RentalItemType,
 } from '#shared/api/rest/rental/rentalItem';
-import { authStateFile, cleanDatabase, test } from '#test/e2e/fixtures';
+import { authStateFile, test } from '#test/e2e/fixtures';
 import { GearInventoryPage } from '#test/e2e/pages/gear/inventory.page';
 import { RentalDetailsPage } from '#test/e2e/pages/rental/details.page';
 import {
@@ -18,10 +18,6 @@ import { testUsers } from '#test/TestUser';
 test.use({ storageState: authStateFile('boardMember') });
 
 test.describe('lost gear form', () => {
-  test.beforeEach(async () => {
-    await cleanDatabase();
-  });
-
   test('can mark a topo as lost', async ({ page }) => {
     test.slow();
 

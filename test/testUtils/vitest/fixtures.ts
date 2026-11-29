@@ -1,23 +1,39 @@
+import dayjs from 'dayjs';
 import { test as baseTest } from 'vitest';
 
 import { aRandomTestUser } from '#test/builders/user';
 import { testServiceBuilder } from '#test/testServices';
 
-const userService = testServiceBuilder().userTestService();
+export const integrationTest = baseTest
+  .extend(
+    'services',
+    // eslint-disable-next-line no-empty-pattern
+    ({}, { onCleanup }) => {
+      const start = dayjs();
 
-export const generatedUserTest = baseTest.extend(
-  'user',
-  // eslint-disable-next-line no-empty-pattern
-  async ({}, { onCleanup }) => {
+      const services = testServiceBuilder();
+
+      onCleanup(async () => {
+        await services.testDao().cleanupGeneratedData(start);
+      });
+
+      return services;
+    },
+  )
+  .extend('$fetch', ({ services: { serverTestService } }) => {
+    return serverTestService().fetch;
+  })
+  .extend('user', async ({ services: { userTestService } }, { onCleanup }) => {
     const user = aRandomTestUser();
-    await userService.createUser(user);
+    await userTestService().createUser(user);
 
     onCleanup(async () => {
-      await userService.deleteUser(user).catch((error: unknown) => {
-        console.warn(`Could not delete generated user ${user.email}:`, error);
-      });
+      await userTestService()
+        .deleteUser(user)
+        .catch((error: unknown) => {
+          console.warn(`Could not delete generated user ${user.email}:`, error);
+        });
     });
 
     return user;
-  },
-);
+  });

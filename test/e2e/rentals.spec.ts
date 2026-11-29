@@ -6,12 +6,7 @@ import {
   RentalItemType,
 } from '#shared/api/rest/rental/rentalItem';
 import { sleep, uuidRegex } from '#shared/utils/utils';
-import {
-  authStateFile,
-  cleanDatabase,
-  navigateTo,
-  test,
-} from '#test/e2e/fixtures';
+import { authStateFile, navigateTo, test } from '#test/e2e/fixtures';
 import { RentalDetailsPage } from '#test/e2e/pages/rental/details.page';
 import {
   RentalFormPage,
@@ -26,10 +21,6 @@ test.use({ storageState: authStateFile('boardMember') });
 test.describe('create a new rental', () => {
   test.beforeEach(async ({ page }) => {
     await navigateTo(page, '/board/rentals/form');
-  });
-
-  test.beforeAll(async () => {
-    await cleanDatabase();
   });
 
   test('create - defaults should be filled in', async ({ page }) => {

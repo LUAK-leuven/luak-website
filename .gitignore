@@ -30,3 +30,6 @@ logs
 /test-results/
 /playwright-report/
 test/e2e/.auth/
+
+# Sentry Config File
+.env.sentry-build-plugin

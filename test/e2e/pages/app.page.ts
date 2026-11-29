@@ -4,7 +4,7 @@ import { ForgotPasswordPage } from '#test/e2e/pages/forgot-password.page';
 import { LoginPage } from '#test/e2e/pages/login.page';
 import { ProfileOverviewPage } from '#test/e2e/pages/profile/overview.page';
 import { ProfileSettingsPage } from '#test/e2e/pages/profile/settings.page';
-import type { TestUser } from '#test/TestUser';
+import { type TestUser, type TestUserKey, testUsers } from '#test/TestUser';
 
 export class AppPage {
   readonly toastMessage: Locator;
@@ -26,7 +26,12 @@ export class AppPage {
   readonly toForgotPasswordPage = async () =>
     await ForgotPasswordPage.navigate(this.page);
 
-  async login(user: TestUser) {
+  readonly toLogin = async () => await LoginPage.navigate(this.page);
+
+  async login(user: TestUser | TestUserKey) {
+    if (typeof user === 'string') {
+      user = testUsers[user];
+    }
     const loginPage = await LoginPage.navigate(this.page);
     const profilePage = await loginPage.loginAsserted(
       user.email,

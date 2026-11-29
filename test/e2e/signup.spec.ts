@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import dayjs from 'dayjs';
 
 import { findBy } from '#shared/utils/utils';
-import { login, navigateTo, test } from '#test/e2e/fixtures';
+import { navigateTo, test } from '#test/e2e/fixtures';
 import { ProfileOverviewPage } from '#test/e2e/pages/profile/overview.page';
 import { SignupPage } from '#test/e2e/pages/signup.page';
 import { testServiceBuilder } from '#test/testServices';
@@ -52,7 +52,7 @@ test('Can sign up a new user', async ({ page, luakPage }) => {
   );
 
   await profilePage.logout();
-  await login(page, newUser);
+  await luakPage.login(newUser);
   await profilePage.logout();
 
   // Show error when confirmation link is not valid
