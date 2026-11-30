@@ -1,5 +1,13 @@
 import { expect } from 'vitest';
 
+import {
+  createPlaceInLibrary,
+  createTitle,
+  TopoCondition,
+} from '#shared/api/rest/topo';
+import { aRandomRentalItemId } from '#test/builders/rental';
+import { anUnsavedRentalItem } from '#test/builders/RentalItem';
+import { anUnsavedTopo } from '#test/builders/topo';
 import type { TestDao } from '#test/testDao';
 import { integrationTest } from '#test/vitest/fixtures';
 
@@ -154,3 +162,92 @@ integrationTest.describe('SupabaseTopoRepository topo mapping', () => {
     },
   );
 });
+
+integrationTest(
+  'create - inserts a new record in Inventory and Topos tables',
+  async ({
+    services: {
+      prodServices: { topoRepo, rentalItemRepo, topoService },
+    },
+  }) => {
+    const rentalItemId = await rentalItemRepo().create(anUnsavedRentalItem());
+
+    const topoId = await topoRepo().create(
+      anUnsavedTopo({
+        rentalItemId,
+        title: 'A new topo',
+        authors: ['Me'],
+        yearPublished: 2012,
+        condition: TopoCondition.asGoodAsNew,
+        typesOfClimbing: ['Sport climbing'],
+        placeInLibrary: 'Belgium',
+        details: 'A very good topo',
+        languages: ['nl'],
+      }),
+    );
+
+    const topo = await topoService().getDetails(topoId);
+    expect(topo.title).toBe('A new topo');
+    expect(topo.authors).toStrictEqual(['Me']);
+    expect(topo.yearPublished).toBe(2012);
+    expect(topo.condition).toBe(TopoCondition.asGoodAsNew);
+    expect(topo.typesOfClimbing).toStrictEqual(['Sport climbing']);
+    expect(topo.placeInLibrary).toBe('Belgium');
+    expect(topo.details).toBe('A very good topo');
+    expect(topo.languages).toStrictEqual(['nl']);
+  },
+);
+
+integrationTest(
+  'create - throws when no rental item with the given rentalItemId exists',
+  async ({
+    services: {
+      prodServices: { topoRepo },
+    },
+  }) => {
+    const create = async () =>
+      await topoRepo().create(
+        anUnsavedTopo({
+          rentalItemId: aRandomRentalItemId(),
+          title: 'A new topo',
+          authors: ['Me'],
+          yearPublished: 2012,
+          condition: TopoCondition.asGoodAsNew,
+          typesOfClimbing: ['Sport climbing'],
+          placeInLibrary: 'Belgium',
+          details: 'A very good topo',
+          languages: ['nl'],
+        }),
+      );
+
+    await expect(create).rejects.toThrow(
+      'insert or update on table "Inventory" violates foreign key constraint "Inventory_rental_item_id_fkey"',
+    );
+  },
+);
+
+integrationTest(
+  'create - throws when the UnsavedTopoIs invalid',
+  async ({
+    services: {
+      prodServices: { topoRepo },
+    },
+  }) => {
+    const create = async () =>
+      await topoRepo().create({
+        rentalItemId: aRandomRentalItemId(),
+        title: createTitle('A new topo'),
+        authors: [],
+        yearPublished: undefined,
+        condition: TopoCondition.asGoodAsNew,
+        typesOfClimbing: [],
+        placeInLibrary: createPlaceInLibrary('Belgium'),
+        details: undefined,
+        languages: [],
+        countries: [],
+        tags: [],
+      });
+
+    await expect(create).rejects.toThrow(new Error('Invalid topo'));
+  },
+);

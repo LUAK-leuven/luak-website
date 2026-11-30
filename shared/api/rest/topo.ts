@@ -2,10 +2,13 @@ import {
   type $brand as ZodBrand,
   enum as zodEnum,
   type infer as ZodInfer,
+  object as zodObject,
   string as zodString,
+  undefined as zodUndefined,
 } from 'zod';
 
 import type { TotalAmount as InventoryItemTotalAmount } from '#shared/api/rest/inventory';
+import { rentalItemIdSchema } from '#shared/api/rest/rental/rentalItem';
 import { yearSchema } from '#shared/types/common';
 import { entityIdSchema } from '#shared/types/ddd';
 
@@ -126,3 +129,18 @@ export const TopoCondition = {
   damaged: asTopoCondition('damaged'),
   fallingApart: asTopoCondition('fallingApart'),
 } as const;
+
+export const unsavedTopoSchema = zodObject({
+  rentalItemId: rentalItemIdSchema,
+  title: titleSchema,
+  authors: authorSchema.array(),
+  countries: countrySchema.array(),
+  yearPublished: yearPublishedSchema.or(zodUndefined()),
+  condition: topoConditionSchema.nonoptional(),
+  typesOfClimbing: climbingTypeSchema.array().nonempty(),
+  tags: tagSchema.array(),
+  placeInLibrary: placeInLibrarySchema,
+  details: detailsSchema.or(zodUndefined()),
+  languages: languageSchema.array().nonempty(),
+});
+export type UnsavedTopo = ZodInfer<typeof unsavedTopoSchema>;
