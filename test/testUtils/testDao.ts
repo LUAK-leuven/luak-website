@@ -2,20 +2,28 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import dayjs, { type Dayjs } from 'dayjs';
 
 import type { ItemEvent } from '#shared/api/rest/inventory';
-import type { RentalId } from '#shared/api/rest/rental';
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
-import type { TopoId } from '#shared/api/rest/topo';
+import { createDepositFee, type RentalId } from '#shared/api/rest/rental';
+import {
+  createRentalItemName,
+  type RentalItemId,
+  RentalItemType,
+} from '#shared/api/rest/rental/rentalItem';
+import type { TopoId, UnsavedTopo } from '#shared/api/rest/topo';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
+import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
+import type { TopoRepository } from '#shared/domain/topo/repository';
 import type { Database } from '#shared/types/database.types';
 import type { UnsavedRental } from '#shared/types/rental';
-import { aRandomRentalItemId } from '#test/builders/rental';
-import { aRandomTopoId } from '#test/builders/topo';
+import { repeat } from '#shared/utils/utils';
+import { anUnsavedTopo } from '#test/builders/topo';
 import type { RentalService } from '~/services/rentalService';
 
 export class TestDao {
   constructor(
     private readonly supabase: SupabaseClient<Database>,
     private readonly rentalService: RentalService,
+    private readonly topoRepository: TopoRepository,
+    private readonly rentalItemRepository: RentalItemRepository,
   ) {}
 
   readonly addRental = async (rental: UnsavedRental): Promise<RentalId> => {
@@ -54,41 +62,31 @@ export class TestDao {
 
   // TODO LUAK-44: insert topos atomically with rental items
   readonly addTopo = async (
-    args: Partial<
-      Omit<Database['public']['Tables']['Topos']['Insert'], 'id'>
-    > = {},
+    args: Partial<Omit<UnsavedTopo, 'rentalItemId'> & { amount: number }> = {},
   ): Promise<{ topoId: TopoId; rentalItemId: RentalItemId }> => {
-    const rentalItemId = aRandomRentalItemId();
-    const topoId = aRandomTopoId();
-    await this.supabase
-      .from('RentalItems')
-      .insert({
-        id: rentalItemId,
-        name: `Test topo - ${dayjs().toISOString()}`,
-        deposit_fee: 0,
-        item_type: 'topo',
-      })
-      .throwOnError();
-    await this.supabase
-      .from('Inventory')
-      .insert({ id: topoId, rental_item_id: rentalItemId })
-      .throwOnError();
-    await this.supabase
-      .from('Topos')
-      .insert({
-        id: topoId,
-        title: 'Test topo',
-        amount: 1,
-        authors: [],
-        countries: [],
-        languages: [],
-        place_in_library: 'test',
-        tags: [],
-        types_of_climbing: [],
+    const amount = args.amount ?? 1;
+    if (amount <= 0) throw new Error(`Invalid amount: ${amount.toFixed()}`);
+
+    const rentalItemId = await this.rentalItemRepository.create({
+      name: createRentalItemName(`Test topo - ${dayjs().toISOString()}`),
+      depositFee: createDepositFee(0),
+      type: RentalItemType.topo,
+    });
+
+    const defaultTopo = anUnsavedTopo({
+      rentalItemId,
+    });
+
+    let topoId: TopoId | undefined;
+    await repeat(args.amount ?? 1, async () => {
+      topoId = await this.topoRepository.create({
+        ...defaultTopo,
         ...args,
-      })
-      .throwOnError();
-    return { topoId, rentalItemId };
+        rentalItemId,
+      });
+    });
+
+    return { topoId: topoId!, rentalItemId };
   };
 
   readonly cleanupGeneratedData = async (after: Dayjs) => {

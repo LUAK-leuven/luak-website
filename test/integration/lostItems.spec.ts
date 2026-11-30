@@ -79,11 +79,11 @@ integrationTest.describe('marking a topo as lost', () => {
         app: { gearService, rentalService },
       },
     }) => {
-      const { topoId, rentalItemId } = await testDao().addTopo({ amount: 2 });
+      const { topoId, rentalItemId } = await testDao().addTopo();
       const boardMemberId = await userTestService().getUserId('boardMember');
       const memberId = await userTestService().getUserId('unpaidMembership');
       const rentalId = await testDao().addRental(
-        aRentalInput({ boardMemberId, memberId, topos: { [rentalItemId]: 2 } }),
+        aRentalInput({ boardMemberId, memberId, topos: { [rentalItemId]: 1 } }),
       );
 
       const { error } = await gearService().markAsLost({

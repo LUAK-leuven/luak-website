@@ -152,3 +152,13 @@ export const createRecord = <K extends PropertyKey, V>(
 
 export const regexEscape = (value: string): string =>
   value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export const repeat = async (
+  times: number,
+  fn: () => Promise<void>,
+): Promise<void> => {
+  if (times <= 0) return;
+  for (let i = 0; i < times; i++) {
+    await fn();
+  }
+};
