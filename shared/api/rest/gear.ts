@@ -2,7 +2,9 @@ import {
   type infer as ZodInfer,
   literal as zodLiteral,
   number as zodNumber,
+  object as zodObject,
   string as zodString,
+  undefined as zodUndefined,
   union as zodUnion,
 } from 'zod';
 
@@ -23,7 +25,7 @@ import {
   type RentalItemName,
   type TotalAmount as RentalItemTotalAmount,
 } from '#shared/api/rest/rental/rentalItem';
-import { dateSchema } from '#shared/types/common';
+import { amountSchema, dateSchema } from '#shared/types/common';
 import { entityIdSchema } from '#shared/types/ddd';
 
 declare const _gearItemIdBrand: unique symbol;
@@ -121,3 +123,13 @@ export type GearRetirementInfo = {
   amount: InventoryItemTotalAmount;
   retirementDate: RetirementDate;
 };
+
+export const unsavedGearItemSchema = zodObject({
+  rentalItemId: rentalItemIdSchema,
+  details: detailsSchema,
+  purchaseDate: purchaseDateSchema,
+  productionDate: productionDateSchema.or(zodUndefined()),
+  amount: amountSchema,
+  lifeSpan: lifeSpanInYearsSchema,
+});
+export type UnsavedGearItem = ZodInfer<typeof unsavedGearItemSchema>;
