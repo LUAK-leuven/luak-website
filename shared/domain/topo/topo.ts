@@ -1,4 +1,3 @@
-import type { InitialAmount } from '#shared/api/rest/inventory';
 import type {
   Author,
   ClimbingType,
@@ -24,6 +23,5 @@ export type TopoLibraryRecord = {
   title: Title;
   typesOfClimbing: ClimbingType[];
   yearPublished: YearPublished | undefined;
-  amount: InitialAmount;
   languages: Language[];
 };

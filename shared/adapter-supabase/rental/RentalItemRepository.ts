@@ -5,11 +5,6 @@ import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repositor
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
 import * as RentalItemTable from '#shared/adapter-supabase/rental/RentalItemTable';
 import * as RentedItemsTable from '#shared/adapter-supabase/rental/RentedItemsTable';
-import {
-  createInitialAmount,
-  type InitialAmount,
-  type TotalAmount,
-} from '#shared/api/rest/inventory';
 import { createDepositFee } from '#shared/api/rest/rental';
 import {
   createAvailableAmount,
@@ -23,7 +18,7 @@ import {
   type UnsavedRentalItem,
 } from '#shared/api/rest/rental/rentalItem';
 import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
-import type { Database, Json } from '#shared/types/database.types';
+import type { Database } from '#shared/types/database.types';
 import { sum } from '#shared/utils/utils';
 
 export class SupabaseRentalItemRepository implements RentalItemRepository {
@@ -37,7 +32,7 @@ export class SupabaseRentalItemRepository implements RentalItemRepository {
           ${RentalItemTable.id},
           ${RentalItemTable.name},
           ${RentalItemTable.depositFee},
-          ${InventoryTable.table}(id, GearInventory(amount), ${InventoryTable.events}),
+          ${InventoryTable.entity},
           ${RentedItemsTable.availability}
         `,
       )
@@ -56,7 +51,7 @@ export class SupabaseRentalItemRepository implements RentalItemRepository {
           ${RentalItemTable.id},
           ${RentalItemTable.name},
           ${RentalItemTable.depositFee},
-          ${InventoryTable.table}(Topos(amount), ${InventoryTable.events}),
+          ${InventoryTable.entity},
           ${RentedItemsTable.availability}
         `,
       )
@@ -87,18 +82,14 @@ const mapRentalItemWithAvailability = (item: {
   id: string;
   name: string;
   deposit_fee: number;
-  Inventory: {
-    Topos?: { amount: number } | null;
-    GearInventory?: { amount: number } | null;
-    InventoryItemEvents: { event: NonNullable<Json> }[];
-  }[];
+  Inventory: InventoryTable.InventoryEntity[];
   RentedItems: {
     rented_amount: number;
     returned_amount: number;
     lost_amount: number;
   }[];
 }): RentalItemWithAvailability => {
-  const totalAmount = sum(item.Inventory.map(_mapInventoryAmount));
+  const totalAmount = sum(item.Inventory.map(mapInventoryAmount));
   const outstandingAmount = sum(item.RentedItems.map(outstandingAmountOf));
   return {
     id: createRentalItemId(item.id),
@@ -107,27 +98,4 @@ const mapRentalItemWithAvailability = (item: {
     availableAmount: createAvailableAmount(totalAmount - outstandingAmount),
     totalAmount: createTotalAmount(totalAmount),
   };
-};
-
-const _mapInventoryAmount = (inventoryItem: {
-  Topos?: { amount: number } | null;
-  GearInventory?: { amount: number } | null;
-  InventoryItemEvents: { event: NonNullable<Json> }[];
-}): TotalAmount => {
-  const initialAmount = getInitialAmount(inventoryItem);
-  return mapInventoryAmount({ initialAmount, inventoryItem: inventoryItem });
-};
-
-const getInitialAmount = (inventoryItem: {
-  Topos?: { amount: number } | null;
-  GearInventory?: { amount: number } | null;
-}): InitialAmount => {
-  const initialAmount =
-    inventoryItem.Topos?.amount ?? inventoryItem.GearInventory?.amount;
-  if (initialAmount === undefined) {
-    throw new Error(
-      'Inventory item is not linked to any topo or gear inventory',
-    );
-  }
-  return createInitialAmount(initialAmount);
 };

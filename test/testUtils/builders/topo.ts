@@ -1,4 +1,4 @@
-import { createInitialAmount } from '#shared/api/rest/inventory';
+import { createTotalAmount } from '#shared/api/rest/inventory';
 import {
   createRentalItemId,
   type RentalItemId,
@@ -15,19 +15,16 @@ import {
   createTopoId,
   createYearPublished,
   TopoCondition,
+  type TopoDetails,
   type TopoId,
   type UnsavedTopo,
   unsavedTopoSchema,
 } from '#shared/api/rest/topo';
-import type { TopoLibraryRecord } from '#shared/domain/topo/topo';
 
 export const aRandomTopoId = (): TopoId => createTopoId(crypto.randomUUID());
 
-export const aTopoLibraryRecord = (
-  args: Partial<TopoLibraryRecord> = {},
-): TopoLibraryRecord => {
-  const defaultTopoRecord: TopoLibraryRecord = {
-    amount: createInitialAmount(1),
+export const aTopo = (args: Partial<TopoDetails> = {}): TopoDetails => {
+  const defaultTopoRecord: TopoDetails = {
     authors: [createAuthor('Marc Bott')],
     condition: undefined,
     countries: [createCountry('Belgium')],
@@ -42,6 +39,7 @@ export const aTopoLibraryRecord = (
     yearPublished: createYearPublished(2022),
     details: createDetails('The epicenter of the universe'),
     languages: [createLanguage('French'), createLanguage('Dutch')],
+    amount: createTotalAmount(1),
   };
   return {
     ...defaultTopoRecord,

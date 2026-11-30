@@ -1,15 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import type { InventoryItemEvent } from '#shared/api/rest/inventory';
-import {
-  createInitialAmount,
-  createOccurredOn,
-  itemEventSchema,
-} from '#shared/api/rest/inventory';
+import * as InventoryTable from '#shared/adapter-supabase/inventory/InventoryTable';
+import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repository';
 import {
   type PlaceInLibrary,
   TopoCondition,
+  type TopoDetails,
   type TopoId,
+  type TopoLibraryItem,
   type UnsavedTopo,
   unsavedTopoSchema,
 } from '#shared/api/rest/topo';
@@ -26,7 +24,6 @@ import {
   createYearPublished,
 } from '#shared/api/rest/topo';
 import type { TopoRepository } from '#shared/domain/topo/repository';
-import type { TopoLibraryRecord } from '#shared/domain/topo/topo';
 import type { Database } from '#shared/types/database.types';
 
 type TopoRow = Database['public']['Tables']['Topos']['Row'];
@@ -34,43 +31,24 @@ type TopoRow = Database['public']['Tables']['Topos']['Row'];
 export class SupabaseTopoRepository implements TopoRepository {
   constructor(private readonly supabaseClient: SupabaseClient<Database>) {}
 
-  async getDetails(topoId: TopoId): Promise<TopoLibraryRecord> {
+  async getDetails(topoId: TopoId): Promise<TopoDetails> {
     const { data: topo } = await this.supabaseClient
       .from('Topos')
-      .select('*')
+      .select(`*, ${InventoryTable.entity}`)
       .eq('id', topoId)
       .single()
       .throwOnError();
 
-    return mapTopoLibraryRecord(topo);
+    return mapTopo(topo);
   }
 
-  async getTopoLibrary(): Promise<TopoLibraryRecord[]> {
+  async getTopoLibrary(): Promise<TopoLibraryItem[]> {
     const { data } = await this.supabaseClient
       .from('Topos')
-      .select('*')
+      .select(`*, ${InventoryTable.entity}`)
       .throwOnError();
 
-    return data.map(mapTopoLibraryRecord);
-  }
-
-  async getAllTopoInventoryItemEvents(): Promise<
-    Partial<Record<TopoId, InventoryItemEvent[]>>
-  > {
-    const { data } = await this.supabaseClient
-      .from('Topos')
-      .select('id, Inventory(InventoryItemEvents(occured_on, event))')
-      .throwOnError();
-
-    const x: [TopoId, InventoryItemEvent[]][] = data.map((it) => [
-      createTopoId(it.id),
-      it.Inventory.InventoryItemEvents.map((event) => ({
-        occurredOn: createOccurredOn(event.occured_on),
-        ...itemEventSchema.parse(event.event),
-      })),
-    ]);
-
-    return objectFrom(x);
+    return data.map(mapTopo);
   }
 
   async create(topo: UnsavedTopo): Promise<TopoId> {
@@ -99,21 +77,6 @@ export class SupabaseTopoRepository implements TopoRepository {
     return createTopoId(data);
   }
 }
-
-const mapTopoLibraryRecord = (topo: TopoRow): TopoLibraryRecord => ({
-  id: createTopoId(topo.id),
-  title: createTitle(topo.title),
-  authors: mapAuthors(topo.authors),
-  details: mapDetails(topo.details),
-  condition: mapTopoCondition(topo.condition),
-  countries: mapCountries(topo.countries),
-  tags: mapTags(topo.tags),
-  placeInLibrary: mapPlaceInLibrary(topo.place_in_library),
-  typesOfClimbing: mapClimbingTypes(topo.types_of_climbing),
-  yearPublished: mapYearPublished(topo.year_published),
-  amount: createInitialAmount(topo.amount),
-  languages: mapLanguages(topo.languages),
-});
 
 const mapAuthors = (authors: TopoRow['authors']) =>
   authors.map((it) => createAuthor(it));
@@ -185,4 +148,25 @@ const mapTopoConditionToDb = (
       // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
       throw new Error(`Unsupported TopoCondition value: ${value}`);
   }
+};
+
+const mapTopo = (
+  topo: TopoRow & {
+    Inventory: InventoryTable.InventoryEntity;
+  },
+): TopoDetails => {
+  return {
+    id: createTopoId(topo.id),
+    title: createTitle(topo.title),
+    authors: mapAuthors(topo.authors),
+    details: mapDetails(topo.details),
+    condition: mapTopoCondition(topo.condition),
+    countries: mapCountries(topo.countries),
+    tags: mapTags(topo.tags),
+    placeInLibrary: mapPlaceInLibrary(topo.place_in_library),
+    typesOfClimbing: mapClimbingTypes(topo.types_of_climbing),
+    yearPublished: mapYearPublished(topo.year_published),
+    languages: mapLanguages(topo.languages),
+    amount: mapInventoryAmount(topo.Inventory),
+  };
 };

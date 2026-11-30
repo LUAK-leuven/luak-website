@@ -18,9 +18,6 @@ export interface InventoryRepository {
   getInventoryItemEvents(
     inventoryItemId: InventoryItemId,
   ): Promise<InventoryItemEvent[]>;
-  getAllGearInventoryItemEvents(): Promise<
-    (InventoryItemEvent & { gearInventoryId: GearInventoryId })[]
-  >;
 
   getRetirements(): Promise<GearRetirementInfo[]>;
 

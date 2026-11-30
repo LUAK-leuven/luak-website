@@ -8,7 +8,6 @@ export const topoRepositoryMock = (
 ): TopoRepository => ({
   getDetails: unused,
   getTopoLibrary: unused,
-  getAllTopoInventoryItemEvents: unused,
   create: unused,
   ...overrides,
 });
@@ -19,7 +18,6 @@ export const inventoryRepositoryMock = (
   getInventoryDetails: unused,
   getGearItem: unused,
   getInventoryItemEvents: unused,
-  getAllGearInventoryItemEvents: unused,
   getRetirements: unused,
   create: unused,
   ...overrides,

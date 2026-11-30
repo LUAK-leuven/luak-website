@@ -1,3 +1,25 @@
+-- Move amount column from Topos and GearInventory to Inventory
+
+alter table "public"."Inventory" add column "amount" int2;
+
+update only "public"."Inventory" i
+set amount = t.amount
+from only "public"."Topos" t
+where i.id = t.id;
+
+update only "public"."Inventory" i
+set amount = gi.amount
+from only "public"."GearInventory" gi
+where i.id = gi.id;
+
+alter table "public"."Topos" drop column amount;
+alter table "public"."GearInventory" drop column amount;
+
+alter table "public"."Inventory" alter column "amount" set not null;
+
+
+-- Functions for creating inventory items
+
 CREATE OR REPLACE FUNCTION "public"."create_topo" (
   p_rental_item_id uuid,
   p_title text,
@@ -57,8 +79,8 @@ BEGIN
   end if;
   
   -- Inventory Row
-  insert into "public"."Inventory" ("rental_item_id")
-  values (p_rental_item_id)
+  insert into "public"."Inventory" ("rental_item_id", "amount")
+  values (p_rental_item_id, 1)
   returning "id" into v_inventory_item_id;
 
   -- Topos Row
@@ -73,8 +95,7 @@ BEGIN
     "tags",
     "place_in_library",
     "details",
-    "languages",
-    "amount"
+    "languages"
   )
   values (
     v_inventory_item_id,
@@ -87,8 +108,7 @@ BEGIN
     p_tags,
     p_place_in_library,
     p_details,
-    p_languages,
-    1
+    p_languages
   );
   
   return v_inventory_item_id;
@@ -131,8 +151,8 @@ BEGIN
   end if;
   
   -- Inventory Row
-  insert into "public"."Inventory" ("rental_item_id")
-  values (p_rental_item_id)
+  insert into "public"."Inventory" ("rental_item_id", "amount")
+  values (p_rental_item_id, p_amount)
   returning "id" into v_inventory_item_id;
 
   -- Topos Row
@@ -141,7 +161,6 @@ BEGIN
     "details",
     "purchase_date",
     "production_date",
-    "amount",
     "lifespan"
   )
   values (
@@ -149,7 +168,6 @@ BEGIN
     p_details,
     p_purchase_date,
     p_production_date,
-    p_amount,
     p_lifespan_in_years
   );
   
