@@ -297,6 +297,7 @@ const insertTestItem = async (
       .insert({
         id: inventoryItem.id,
         rental_item_id: rentalItemId,
+        amount: inventoryItem.amount,
       })
       .select('id')
       .single()
@@ -306,7 +307,6 @@ const insertTestItem = async (
 
     await supabase.from('GearInventory').insert({
       id: inventoryId,
-      amount: inventoryItem.amount,
       lifespan:
         inventoryItem.lifeSpan === 'infinite' ? 0 : inventoryItem.lifeSpan,
       purchase_date: inventoryItem.purchaseDate,

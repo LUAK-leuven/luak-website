@@ -24,10 +24,10 @@ export type TopoDetails = {
   authors: Author[];
   condition: TopoCondition;
   countries: Country[];
+  placeInLibrary: PlaceInLibrary | undefined;
   typesOfClimbing: ClimbingType[];
   details: Details | undefined;
   languages: Language[];
-  placeInLibrary: PlaceInLibrary | undefined;
   tags: Tag[];
   yearPublished: YearPublished | undefined;
   amount: InventoryItemTotalAmount;
@@ -35,13 +35,13 @@ export type TopoDetails = {
 
 export type TopoLibraryItem = {
   id: TopoId;
+  title: Title;
   authors: Author[];
   condition: TopoCondition;
   countries: Country[];
   placeInLibrary: PlaceInLibrary | undefined;
-  tags: Tag[];
-  title: Title;
   typesOfClimbing: ClimbingType[];
+  tags: Tag[];
   yearPublished: YearPublished | undefined;
   amount: InventoryItemTotalAmount;
 };

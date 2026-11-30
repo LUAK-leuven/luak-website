@@ -110,7 +110,6 @@ export type Database = {
       };
       GearInventory: {
         Row: {
-          amount: number;
           created_at: string;
           details: string;
           id: string;
@@ -120,7 +119,6 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          amount: number;
           created_at?: string;
           details?: string;
           id?: string;
@@ -129,7 +127,6 @@ export type Database = {
           purchase_date?: string | null;
         };
         Update: {
-          amount?: number;
           created_at?: string;
           details?: string;
           id?: string;
@@ -149,17 +146,20 @@ export type Database = {
       };
       Inventory: {
         Row: {
+          amount: number;
           created_at: string;
           id: string;
           rental_item_id: string | null;
         };
         ComputedFields: never;
         Insert: {
+          amount: number;
           created_at?: string;
           id?: string;
           rental_item_id?: string | null;
         };
         Update: {
+          amount?: number;
           created_at?: string;
           id?: string;
           rental_item_id?: string | null;
@@ -404,7 +404,6 @@ export type Database = {
       };
       Topos: {
         Row: {
-          amount: number;
           authors: string[];
           condition: Database['public']['Enums']['topo_condition'] | null;
           countries: string[];
@@ -419,7 +418,6 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          amount: number;
           authors: string[];
           condition?: Database['public']['Enums']['topo_condition'] | null;
           countries: string[];
@@ -433,7 +431,6 @@ export type Database = {
           year_published?: number | null;
         };
         Update: {
-          amount?: number;
           authors?: string[];
           condition?: Database['public']['Enums']['topo_condition'] | null;
           countries?: string[];
