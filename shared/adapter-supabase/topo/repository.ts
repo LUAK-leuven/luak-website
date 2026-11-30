@@ -11,6 +11,8 @@ import {
   type PlaceInLibrary,
   TopoCondition,
   type TopoId,
+  type UnsavedTopo,
+  unsavedTopoSchema,
 } from '#shared/api/rest/topo';
 import {
   createAuthor,
@@ -86,6 +88,32 @@ export class SupabaseTopoRepository implements TopoRepository {
 
     return objectFrom(x);
   }
+
+  async create(topo: UnsavedTopo): Promise<TopoId> {
+    const validation = unsavedTopoSchema.safeParse(topo);
+    if (validation.error)
+      throw new Error('Invalid topo', { cause: validation.error });
+
+    const { data } = await this.supabaseClient
+      .rpc('create_topo', {
+        p_rental_item_id: topo.rentalItemId,
+        p_title: topo.title,
+        p_authors: topo.authors,
+        p_countries: topo.countries,
+        // @ts-expect-error: type generation doesn't work for nullable function types
+        p_year_published: topo.yearPublished ?? null,
+        p_condition: mapTopoConditionToDb(topo.condition),
+        p_types_of_climbing: topo.typesOfClimbing,
+        p_tags: topo.tags,
+        p_place_in_library: topo.placeInLibrary,
+        // @ts-expect-error: type generation doesn't work for nullable function types
+        p_details: topo.details ?? null,
+        p_languages: topo.languages,
+      })
+      .throwOnError();
+
+    return createTopoId(data);
+  }
 }
 
 const mapTopoLibraryRecord = (topo: TopoRow): TopoLibraryRecord => ({
@@ -147,10 +175,30 @@ const mapDetails = (details: TopoRow['details']) => {
 const mapLanguages = (languages: TopoRow['languages']) =>
   languages.map((it) => createLanguage(it));
 
-function mapPlaceInLibrary(
+const mapPlaceInLibrary = (
   place_in_library: string,
-): PlaceInLibrary | undefined {
+): PlaceInLibrary | undefined => {
   const trimmedPlace = place_in_library.trim();
   if (trimmedPlace === '') return undefined;
   return createPlaceInLibrary(trimmedPlace);
-}
+};
+
+const mapTopoConditionToDb = (
+  value: TopoCondition,
+): Database['public']['Enums']['topo_condition'] => {
+  switch (value) {
+    case TopoCondition.asGoodAsNew:
+      return 'as_good_as_new';
+    case TopoCondition.good:
+      return 'good';
+    case TopoCondition.used:
+      return 'used';
+    case TopoCondition.damaged:
+      return 'damaged';
+    case TopoCondition.fallingApart:
+      return 'falling_appart';
+    default:
+      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+      throw new Error(`Unsupported TopoCondition value: ${value}`);
+  }
+};

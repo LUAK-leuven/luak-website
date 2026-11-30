@@ -1,5 +1,5 @@
 import type { InventoryItemEvent } from '#shared/api/rest/inventory';
-import type { TopoId } from '#shared/api/rest/topo';
+import type { TopoId, UnsavedTopo } from '#shared/api/rest/topo';
 import type { TopoLibraryRecord, TopoSummary } from '#shared/domain/topo/topo';
 
 export interface TopoRepository {
@@ -9,4 +9,6 @@ export interface TopoRepository {
   getAllTopoInventoryItemEvents(): Promise<
     Partial<Record<TopoId, InventoryItemEvent[]>>
   >;
+
+  create(topo: UnsavedTopo): Promise<TopoId>;
 }

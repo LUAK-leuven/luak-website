@@ -10,7 +10,7 @@
     "preview": "nuxt preview --dotenv .env.local",
     "postinstall": "nuxt prepare",
     "sb:start": "supabase start -x edge-runtime,imgproxy,logflare,realtime,storage-api,supavisor,vector",
-    "sb:gentypes": "yarn --silent supabase gen types --lang typescript --local > shared/types/database.types.ts && yarn --silent prettier --write shared/types/database.types.ts",
+    "sb:gentypes": "yarn --silent supabase gen types --lang typescript > shared/types/database.types.ts && yarn --silent prettier --write shared/types/database.types.ts",
     "sb:backup:roles": "supabase db dump --remote -f supabase/.backup/roles.sql --role-only",
     "sb:backup:schema": "supabase db dump --remote -f supabase/.backup/schema.sql",
     "sb:backup:data": "supabase db dump --remote -f supabase/.backup/data.sql --data-only",
