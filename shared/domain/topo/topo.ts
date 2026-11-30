@@ -1,5 +1,4 @@
 import type { InitialAmount } from '#shared/api/rest/inventory';
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import type {
   Author,
   ClimbingType,
@@ -27,12 +26,4 @@ export type TopoLibraryRecord = {
   yearPublished: YearPublished | undefined;
   amount: InitialAmount;
   languages: Language[];
-};
-
-export type TopoSummary = {
-  id: TopoId;
-  rentalItemId: RentalItemId;
-  title: Title;
-  initialAmount: InitialAmount;
-  yearPublished: YearPublished | undefined;
 };

@@ -19,7 +19,7 @@ import {
   type UnsavedTopo,
   unsavedTopoSchema,
 } from '#shared/api/rest/topo';
-import type { TopoLibraryRecord, TopoSummary } from '#shared/domain/topo/topo';
+import type { TopoLibraryRecord } from '#shared/domain/topo/topo';
 
 export const aRandomTopoId = (): TopoId => createTopoId(crypto.randomUUID());
 
@@ -45,20 +45,6 @@ export const aTopoLibraryRecord = (
   };
   return {
     ...defaultTopoRecord,
-    ...args,
-  };
-};
-
-export const aTopoSummary = (args: Partial<TopoSummary>): TopoSummary => {
-  const defaultTopoSummary: TopoSummary = {
-    id: createTopoId(crypto.randomUUID()),
-    rentalItemId: createRentalItemId(crypto.randomUUID()),
-    title: createTitle('Freyr'),
-    initialAmount: createInitialAmount(1),
-    yearPublished: createYearPublished(2022),
-  };
-  return {
-    ...defaultTopoSummary,
     ...args,
   };
 };

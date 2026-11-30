@@ -6,7 +6,6 @@ import {
   createOccurredOn,
   itemEventSchema,
 } from '#shared/api/rest/inventory';
-import { createRentalItemId } from '#shared/api/rest/rental/rentalItem';
 import {
   type PlaceInLibrary,
   TopoCondition,
@@ -27,7 +26,7 @@ import {
   createYearPublished,
 } from '#shared/api/rest/topo';
 import type { TopoRepository } from '#shared/domain/topo/repository';
-import type { TopoLibraryRecord, TopoSummary } from '#shared/domain/topo/topo';
+import type { TopoLibraryRecord } from '#shared/domain/topo/topo';
 import type { Database } from '#shared/types/database.types';
 
 type TopoRow = Database['public']['Tables']['Topos']['Row'];
@@ -53,21 +52,6 @@ export class SupabaseTopoRepository implements TopoRepository {
       .throwOnError();
 
     return data.map(mapTopoLibraryRecord);
-  }
-
-  async getTopos(): Promise<TopoSummary[]> {
-    const { data } = await this.supabaseClient
-      .from('Topos')
-      .select('id, title, amount, year_published, Inventory(rental_item_id)')
-      .throwOnError();
-
-    return data.map((topo) => ({
-      id: createTopoId(topo.id),
-      rentalItemId: createRentalItemId(topo.Inventory.rental_item_id!),
-      title: createTitle(topo.title),
-      initialAmount: createInitialAmount(topo.amount),
-      yearPublished: mapYearPublished(topo.year_published),
-    }));
   }
 
   async getAllTopoInventoryItemEvents(): Promise<

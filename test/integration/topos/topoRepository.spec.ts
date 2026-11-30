@@ -13,19 +13,37 @@ import { integrationTest } from '#test/vitest/fixtures';
 
 const addFullTopo = (testDao: TestDao) =>
   testDao.addTopo({
-    amount: 2,
-    title: 'Mapping topo',
-    authors: ['Marc Bott', 'Jane Doe'],
-    condition: 'good',
-    countries: ['Belgium'],
-    details: 'A detailed description',
-    place_in_library: 'France',
-    tags: [' Epicenter '],
-    types_of_climbing: ['Sport climbing', 'Multipitch'],
-    year_published: 2021,
+    ...anUnsavedTopo({
+      title: 'Mapping topo',
+      authors: ['Marc Bott', 'Jane Doe'],
+      condition: TopoCondition.good,
+      countries: ['Belgium'],
+      details: 'A detailed description',
+      placeInLibrary: 'France',
+      tags: [' Epicenter '],
+      typesOfClimbing: ['Sport climbing', 'Multipitch'],
+      yearPublished: 2021,
+      languages: ['Dutch', 'English'],
+    }),
+    amount: 1,
   });
 
-const addMinimalTopo = (testDao: TestDao) => testDao.addTopo();
+const addMinimalTopo = (testDao: TestDao) =>
+  testDao.addTopo({
+    ...anUnsavedTopo({
+      title: 'Minimal topo',
+      authors: [],
+      condition: TopoCondition.good,
+      countries: [],
+      details: undefined,
+      placeInLibrary: 'France',
+      tags: [],
+      typesOfClimbing: ['Sport climbing'],
+      yearPublished: 2021,
+      languages: ['nl'],
+    }),
+    amount: 1,
+  });
 
 integrationTest.describe('SupabaseTopoRepository topo mapping', () => {
   integrationTest(
@@ -42,12 +60,12 @@ integrationTest.describe('SupabaseTopoRepository topo mapping', () => {
 
       expect(details).toStrictEqual({
         id: topoId,
-        amount: 2,
+        amount: 1,
         authors: ['Marc Bott', 'Jane Doe'],
         condition: 'good',
         countries: ['Belgium'],
         details: 'A detailed description',
-        languages: [],
+        languages: ['Dutch', 'English'],
         placeInLibrary: 'France',
         tags: ['Epicenter'],
         title: 'Mapping topo',
@@ -73,15 +91,15 @@ integrationTest.describe('SupabaseTopoRepository topo mapping', () => {
         id: topoId,
         amount: 1,
         authors: [],
-        condition: undefined,
+        condition: TopoCondition.good,
         countries: [],
         details: undefined,
-        languages: [],
-        placeInLibrary: 'test',
+        languages: ['nl'],
+        placeInLibrary: 'France',
         tags: [],
-        title: 'Test topo',
-        typesOfClimbing: [],
-        yearPublished: undefined,
+        title: 'Minimal topo',
+        typesOfClimbing: ['Sport climbing'],
+        yearPublished: 2021,
       });
     },
   );
@@ -109,55 +127,23 @@ integrationTest.describe('SupabaseTopoRepository topo mapping', () => {
         title: 'Mapping topo',
         typesOfClimbing: ['Sport climbing', 'Multipitch'],
         yearPublished: 2021,
-        amount: 2,
+        amount: 1,
         details: 'A detailed description',
-        languages: [],
+        languages: ['Dutch', 'English'],
       });
       expect(library.find((topo) => topo.id === bareTopoId)).toStrictEqual({
         id: bareTopoId,
         authors: [],
-        condition: undefined,
+        condition: TopoCondition.good,
         countries: [],
-        placeInLibrary: 'test',
+        placeInLibrary: 'France',
         tags: [],
-        title: 'Test topo',
-        typesOfClimbing: [],
-        yearPublished: undefined,
+        title: 'Minimal topo',
+        typesOfClimbing: ['Sport climbing'],
+        yearPublished: 2021,
         amount: 1,
         details: undefined,
-        languages: [],
-      });
-    },
-  );
-
-  integrationTest(
-    'getTopos maps year_published and rental item id',
-    async ({
-      services: {
-        testDao,
-        prodServices: { topoRepo },
-      },
-    }) => {
-      const { topoId: fullTopoId, rentalItemId: fullRentalItemId } =
-        await addFullTopo(testDao());
-      const { topoId: bareTopoId, rentalItemId } =
-        await addMinimalTopo(testDao());
-
-      const topos = await topoRepo().getTopos();
-
-      expect(topos.find((topo) => topo.id === fullTopoId)).toStrictEqual({
-        id: fullTopoId,
-        rentalItemId: fullRentalItemId,
-        title: 'Mapping topo',
-        initialAmount: 2,
-        yearPublished: 2021,
-      });
-      expect(topos.find((topo) => topo.id === bareTopoId)).toStrictEqual({
-        id: bareTopoId,
-        rentalItemId,
-        title: 'Test topo',
-        initialAmount: 1,
-        yearPublished: undefined,
+        languages: ['nl'],
       });
     },
   );
