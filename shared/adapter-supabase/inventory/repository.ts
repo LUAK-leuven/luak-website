@@ -8,9 +8,12 @@ import {
   createLifeSpanInYears,
   createProductionDate,
   createPurchaseDate,
+  type GearInventoryId,
   type GearItemId,
   type GearRetirementInfo,
   type LifeSpanInYears,
+  type UnsavedGearItem,
+  unsavedGearItemSchema,
 } from '#shared/api/rest/gear';
 import {
   createInitialAmount,
@@ -111,6 +114,26 @@ export class SupabaseInventoryRepository implements InventoryRepository {
       .throwOnError();
 
     return data.map(mapGearRetirementInfo).filter((it) => it.amount !== 0);
+  }
+
+  async create(item: UnsavedGearItem): Promise<GearInventoryId> {
+    const validatedItem = unsavedGearItemSchema.safeParse(item);
+    if (!validatedItem.success)
+      throw new Error('Invalid gear item', { cause: validatedItem.error });
+
+    const { data } = await this.supabaseClient
+      .rpc('create_gear_item', {
+        p_rental_item_id: item.rentalItemId,
+        p_details: item.details,
+        p_purchase_date: item.purchaseDate,
+        // @ts-expect-error: type generation doesn't work for nullable function types
+        p_production_date: item.productionDate ?? null,
+        p_amount: item.amount,
+        p_lifespan_in_years: lifeSpanToDb(item.lifeSpan),
+      })
+      .throwOnError();
+
+    return createGearInventoryId(data);
   }
 }
 
@@ -221,4 +244,8 @@ export const mapInventoryAmount = (args: {
       itemEventSchema.parse(event),
     ),
   );
+};
+
+const lifeSpanToDb = (lifespan: LifeSpanInYears): number => {
+  return lifespan === 'infinite' ? 0 : lifespan;
 };

@@ -209,14 +209,6 @@ integrationTest(
       await topoRepo().create(
         anUnsavedTopo({
           rentalItemId: aRandomRentalItemId(),
-          title: 'A new topo',
-          authors: ['Me'],
-          yearPublished: 2012,
-          condition: TopoCondition.asGoodAsNew,
-          typesOfClimbing: ['Sport climbing'],
-          placeInLibrary: 'Belgium',
-          details: 'A very good topo',
-          languages: ['nl'],
         }),
       );
 

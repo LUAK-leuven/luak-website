@@ -94,3 +94,65 @@ BEGIN
   return v_inventory_item_id;
 END;$function$
 ;
+
+CREATE OR REPLACE FUNCTION "public"."create_gear_item" (
+  p_rental_item_id uuid,
+  p_details text,
+  p_purchase_date date,
+  p_production_date date,
+  p_amount int2,
+  p_lifespan_in_years int2
+) RETURNS uuid LANGUAGE plpgsql
+AS $function$
+DECLARE
+  v_inventory_item_id uuid;
+BEGIN
+  -- Validation
+  if p_rental_item_id is null then
+    raise exception 'Rental item ID cannot be null';
+  end if;
+  if p_details is null then
+    raise exception 'Details cannot be null';
+  end if;
+  if p_purchase_date is null then
+    raise exception 'Purchase date cannot be null';
+  end if;
+  if p_amount is null then
+    raise exception 'Amount cannot be null';
+  end if;
+  if p_amount <= 0 then
+    raise exception 'Amount must be greater than zero';
+  end if;
+  if p_lifespan_in_years is null then
+    raise exception 'Lifespan in years cannot be null';
+  end if;
+  if p_lifespan_in_years <= 0 then
+    raise exception 'Lifespan in years must be greater than zero';
+  end if;
+  
+  -- Inventory Row
+  insert into "public"."Inventory" ("rental_item_id")
+  values (p_rental_item_id)
+  returning "id" into v_inventory_item_id;
+
+  -- Topos Row
+  insert into "public"."GearInventory" (
+    "id",
+    "details",
+    "purchase_date",
+    "production_date",
+    "amount",
+    "lifespan"
+  )
+  values (
+    v_inventory_item_id,
+    p_details,
+    p_purchase_date,
+    p_production_date,
+    p_amount,
+    p_lifespan_in_years
+  );
+  
+  return v_inventory_item_id;
+END;$function$
+;

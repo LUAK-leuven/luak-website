@@ -495,6 +495,17 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      create_gear_item: {
+        Args: {
+          p_amount: number;
+          p_details: string;
+          p_lifespan_in_years: number;
+          p_production_date: string;
+          p_purchase_date: string;
+          p_rental_item_id: string;
+        };
+        Returns: string;
+      };
       create_rental: {
         Args: {
           p_board_member_id: string;
