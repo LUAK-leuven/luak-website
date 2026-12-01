@@ -15,12 +15,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #subtitle>
-      <h2>{{ data?.title ?? 'Topo' }}</h2>
-      <i class="text-sm">{{ data ? data.authors.join(', ') : '' }}</i>
-    </template>
-
+  <FullPageCard :title="undefined">
     <BackButton class="absolute top-10 left-10" :to="undefined" />
 
     <div class="h-2"></div>
@@ -30,6 +25,13 @@
       :data="data"
       :is-loading="pending"
       :error="error?.message">
+      <div class="flex flex-col items-center mb-4">
+        <h2>{{ topo.title }}</h2>
+        <i class="text-sm">{{ topo.authors.join(', ') }}</i>
+      </div>
+
+      <hr />
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-3 mt-2 mb-4">
         <p v-if="topo.details" class="sm:col-span-2">{{ topo.details }}</p>
         <TopoLibraryTopoDetailItem name="Types of climbing">

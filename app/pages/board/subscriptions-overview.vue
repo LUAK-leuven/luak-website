@@ -167,9 +167,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title>👥 Members Overview </template>
-
+  <FullPageCard title="👥 Members Overview">
     <BackButton class="absolute -top-10 left-5" :to="{ name: 'board' }" />
 
     <!-- Error message -->

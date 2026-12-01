@@ -4,10 +4,7 @@
   defineProps<{ doc: T }>();
 </script>
 <template>
-  <FullPageCard>
-    <template #title>
-      {{ doc.title }}
-    </template>
+  <FullPageCard :title="doc.title">
     <ContentRenderer class="nuxt-content w-full" :value="doc" />
   </FullPageCard>
 </template>

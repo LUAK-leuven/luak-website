@@ -4,8 +4,7 @@
   import BackButton from '~/components/shared/BackButton.vue';
 </script>
 <template>
-  <FullPageCard>
-    <template #title> Profile settings </template>
+  <FullPageCard title="Profile settings">
     <BackButton :to="{ name: 'profile-overview' }" />
     <UpdatePassword />
     <div class="divider" />

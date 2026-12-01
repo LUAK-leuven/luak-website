@@ -1,8 +1,6 @@
 <script setup lang="ts"></script>
 <template>
-  <FullPageCard>
-    <template #title> Board section </template>
-
+  <FullPageCard title="Board Section">
     <div class="flex flex-wrap justify-evenly gap-5">
       <ActionCard image="IMG_20240410_125659.jpg">
         <template #title> Create Rental 🧗 </template>

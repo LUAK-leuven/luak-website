@@ -73,15 +73,16 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title>Edit rental 🧗</template>
-    <template #subtitle>
-      Rental-id: <i>{{ rental?.id }}</i>
-    </template>
-
+  <FullPageCard title="Edit rental 🧗">
     <BackButton
       class="absolute top-10 left-10"
       :to="{ name: 'board-rentals-id', params: { id: rentalId } }" />
+
+    <p class="text-center">
+      Rental-id: <i>{{ rental?.id }}</i>
+    </p>
+
+    <hr />
 
     <div
       v-if="rentalStatus === 'pending' || pending"

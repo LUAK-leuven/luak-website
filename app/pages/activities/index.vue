@@ -12,8 +12,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title> Activities </template>
+  <FullPageCard title="Activities">
     <div v-if="!data || data.length === 0" class="flex justify-center">
       <h2>Activities coming soon!</h2>
     </div>
