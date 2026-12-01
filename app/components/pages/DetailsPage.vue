@@ -6,7 +6,7 @@
   withDefaults(
     defineProps<{
       title?: string | undefined;
-      subTitle?: string | undefined;
+      subTitle: (data: NonNullable<T>) => string;
       data: T;
       isLoading: boolean;
       error?: string | undefined;
@@ -16,23 +16,13 @@
     {
       defaultError: undefined,
       title: undefined,
-      subTitle: undefined,
       error: undefined,
       backTo: undefined,
     },
   );
 </script>
 <template>
-  <FullPageCard>
-    <template v-if="title" #title>
-      {{ title }}
-    </template>
-
-    <template v-if="subTitle" #subtitle>
-      <h2 class="mt-0">{{ subTitle }}</h2>
-      <i class="text-sm" data-testId="detailsPage.id">{{ data?.id }}</i>
-    </template>
-
+  <FullPageCard :title="title">
     <BackButton v-if="backTo" class="absolute top-10 left-10" :to="backTo" />
 
     <PagesWithLazyResource
@@ -41,6 +31,11 @@
       :is-loading="isLoading"
       :error="error"
       :default-error="defaultError">
+      <div class="flex flex-col items-center mb-4">
+        <h2 class="mt-0">{{ subTitle(data_) }}</h2>
+        <i class="text-sm" data-testId="detailsPage.id">{{ data_.id }}</i>
+      </div>
+      <hr class="my-3" />
       <slot :data="data_" />
     </PagesWithLazyResource>
   </FullPageCard>

@@ -12,8 +12,7 @@
   );
 </script>
 <template>
-  <FullPageCard>
-    <template #title> My Profile </template>
+  <FullPageCard title="My Profile">
     <div v-if="!user" class="text-center">
       <p>Not logged in yet</p>
       <NuxtLink class="btn btn-primary" :to="{ name: 'login' }">

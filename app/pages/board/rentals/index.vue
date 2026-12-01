@@ -2,12 +2,9 @@
   import { refDebounced } from '@vueuse/core';
 
   import Text from '~/components/input/Text.vue';
+  import Title from '~/components/pages/Title.vue';
   import BackButton from '~/components/shared/BackButton.vue';
   import { useRentalService } from '~/composables/useRentalService';
-
-  definePageMeta({
-    layout: false,
-  });
 
   const { rentals: data, status } = await useRentalService().getAllRentals();
 
@@ -61,38 +58,40 @@
 </script>
 
 <template>
-  <NuxtLayout name="page-with-title">
-    <template #title>Rental Overview</template>
-    <div
-      class="flex flex-row w-full sm:w-3/4 md:w-4/5 lg:w-2/3 items-center gap-3 mb-5">
-      <BackButton :to="{ name: 'board' }" />
-      <Text
-        v-model="searchInput"
-        class="w-full"
-        type="text"
-        placeholder="Search by name ..."
-        round />
-      <div class="flex flex-col items-center">
-        <label class="italic text-xs w-max" for="showReturned">
-          show returned
-        </label>
-        <SharedInputBool
-          id="showReturned"
-          v-model="showReturned"
-          class="toggle toggle-lg toggle-primary" />
+  <div class="flex flex-col items-center">
+    <Title title="Rental Overview" />
+    <div class="flex flex-col items-center md:w-9/12 sm:w-11/12 w-[95%]">
+      <div
+        class="flex flex-row w-full sm:w-3/4 md:w-4/5 lg:w-2/3 items-center gap-3 mb-5">
+        <BackButton :to="{ name: 'board' }" />
+        <Text
+          v-model="searchInput"
+          class="w-full"
+          type="text"
+          placeholder="Search by name ..."
+          round />
+        <div class="flex flex-col items-center">
+          <label class="italic text-xs w-max" for="showReturned">
+            show returned
+          </label>
+          <SharedInputBool
+            id="showReturned"
+            v-model="showReturned"
+            class="toggle toggle-lg toggle-primary" />
+        </div>
       </div>
+      <span
+        v-if="status === 'pending'"
+        class="loading loading-dots loading-lg"></span>
+      <NuxtLink
+        v-for="rental in filteredRentals"
+        v-else
+        :key="rental.id"
+        class="bg-base-100 shadow-md w-full shrink-0 grow-0 rounded-xl px-8 py-6 md:p-5 hover:shadow-lg hover:bg-base-200 active:bg-base-300"
+        :to="{ name: 'board-rentals-id', params: { id: rental.id } }"
+        :data-testId="`rental-${rental.id}`">
+        <BoardRentalSummary :rental="rental" />
+      </NuxtLink>
     </div>
-    <span
-      v-if="status === 'pending'"
-      class="loading loading-dots loading-lg"></span>
-    <NuxtLink
-      v-for="rental in filteredRentals"
-      v-else
-      :key="rental.id"
-      class="bg-base-100 shadow-md w-full shrink-0 grow-0 rounded-xl px-8 py-6 md:p-5 hover:shadow-lg hover:bg-base-200 active:bg-base-300"
-      :to="{ name: 'board-rentals-id', params: { id: rental.id } }"
-      :data-testId="`rental-${rental.id}`">
-      <BoardRentalSummary :rental="rental" />
-    </NuxtLink>
-  </NuxtLayout>
+  </div>
 </template>

@@ -20,12 +20,12 @@
   <DetailsPage
     v-slot="{ data: gearItems }"
     title="Gear Details"
-    :sub-title="data?.name"
+    :sub-title="(data) => data.name"
     :data="data"
     :is-loading="pending"
     :error="error?.message"
     :back-to="{ name: 'board-inventory' }">
-    <div class="flex flex-row flex-wrap justify-between gap-3 mt-3">
+    <div class="flex flex-row flex-wrap justify-between gap-3">
       <span data-testId="gearItem-amount">
         Available: {{ gearItems.availableAmount }} /
         {{ gearItems.totalAmount }}

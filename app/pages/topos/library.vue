@@ -97,9 +97,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title>Topo Library</template>
-
+  <FullPageCard title="Topo Library">
     <PagesWithLazyResource
       v-slot="{ data: filteredTopos }"
       :data="filteredTopos_"
