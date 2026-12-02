@@ -1,5 +1,5 @@
 export type StepId =
-  'ChooseItemType' | 'TopoNewOrExisting' | 'GearNewOrExisting';
+  'ChooseItemType' | 'TopoNewOrExisting' | 'GearNewOrExisting' | 'WIP';
 export type Progress = 1 | 2 | 3 | 4;
 
 export type Step = {
@@ -23,6 +23,12 @@ export const steps = {
   GearNewOrExisting: {
     id: 'GearNewOrExisting',
     progress: 2,
+    previous: 'ChooseItemType',
+  },
+
+  WIP: {
+    id: 'WIP',
+    progress: 4,
     previous: 'ChooseItemType',
   },
 } as const satisfies Record<StepId, Step>;
