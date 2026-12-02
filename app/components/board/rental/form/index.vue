@@ -4,7 +4,7 @@
   import type { UserId } from '#shared/api/rest/user.ts';
   import type { RentalItem } from '#shared/types/board/form/RentalItem';
   import DepositFeeField from '~/components/board/rental/form/DepositFeeField.vue';
-  import Text from '~/components/input/Text.vue';
+  import Text from '~/components/form-input/Text.vue';
   import { useRentalForm } from '~/composables/board/rental/useRentalForm';
   import { useToast } from '~/composables/useToast';
 

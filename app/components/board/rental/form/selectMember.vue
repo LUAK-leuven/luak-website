@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import type { UserId } from '#shared/api/rest/user.ts';
   import SelectMemberItem from '~/components/board/rental/form/selectMemberItem/SelectMemberItem.vue';
-  import Text from '~/components/input/Text.vue';
+  import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
+  import Text from '~/components/form-input/Text.vue';
   import type { MembershipStatus } from '~/model/Membership';
 
   withDefaults(
@@ -66,7 +67,7 @@
 
 <template>
   <div class="flex flex-col">
-    <InputSearchableSelect
+    <SearchableSelect
       label="Member name *"
       placeholder="select member"
       :options-provider="filterUser"
@@ -80,7 +81,7 @@
           class="px-3 py-1 rounded-md w-full min-w-max"
           :user="data" />
       </template>
-    </InputSearchableSelect>
+    </SearchableSelect>
     <div v-if="selectedUserId === 'non-user'">
       <Text
         v-model="fullName"

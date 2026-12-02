@@ -8,3 +8,13 @@ export const yup_phone = yup
   .matches(phoneRegExp, 'Format of the phone number is incorrect.');
 
 export const yup_password = yup.string().min(8);
+
+export const nonEmptyString = (label: string) =>
+  yup
+    .string()
+    .required(`${label} is required`)
+    .test(
+      'not-empty',
+      `${label} cannot be empty`,
+      (value) => !!value && value.trim().length > 0,
+    );

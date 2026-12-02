@@ -11,7 +11,7 @@
   } from '#shared/api/rest/gear';
   import type { RentalId } from '#shared/api/rest/rental.ts';
   import GearInventorySelection from '~/components/board/lost-gear/GearInventorySelection.vue';
-  import Number from '~/components/input/NumberCompact.vue';
+  import Number from '~/components/form-input/NumberCompact.vue';
   import WithLazyResource from '~/components/pages/WithLazyResource.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
   import type { RentalItem } from '~/model/Rental.js';

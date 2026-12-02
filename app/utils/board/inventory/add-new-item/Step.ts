@@ -1,17 +1,22 @@
 export type StepId =
-  'ChooseItemType' | 'TopoNewOrExisting' | 'GearNewOrExisting' | 'WIP';
-export type Progress = 1 | 2 | 3 | 4;
+  | 'ChooseItemType'
+  | 'TopoNewOrExisting'
+  | 'GearNewOrExisting'
+  | 'NewTopo'
+  | 'WIP';
+export type Progress = 1 | 2 | 3 | 4 | 5;
 
-export type Step = {
+type BaseStep = {
   id: StepId;
   progress: Progress;
-  previous?: StepId;
+  previous: StepId | undefined;
 };
 
 export const steps = {
   ChooseItemType: {
     id: 'ChooseItemType',
     progress: 1,
+    previous: undefined,
   },
 
   TopoNewOrExisting: {
@@ -26,9 +31,17 @@ export const steps = {
     previous: 'ChooseItemType',
   },
 
+  NewTopo: {
+    id: 'NewTopo',
+    progress: 4,
+    previous: 'TopoNewOrExisting',
+  },
+
   WIP: {
     id: 'WIP',
-    progress: 4,
+    progress: 5,
     previous: 'ChooseItemType',
   },
-} as const satisfies Record<StepId, Step>;
+} as const satisfies Record<StepId, BaseStep>;
+
+export type Step = (typeof steps)[StepId];

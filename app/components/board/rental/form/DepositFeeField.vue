@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import NumberField from '~/components/input/NumberField.vue';
+  import NumberField from '~/components/form-input/NumberField.vue';
 
   const props = defineProps<{
     computedDeposit: number;

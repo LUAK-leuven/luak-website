@@ -1,6 +1,8 @@
 <script setup lang="ts">
-  import BoolField from '~/components/input/BoolField.vue';
+  import BoolField from '~/components/form-input/vee-validate/BoolField.vue';
   import createMembershipSchema from '~/components/profile/overview/membership/BuyMembership/createMembershipSchema';
+  import KbfSelect from '~/components/profile/overview/membership/BuyMembership/KbfSelect.vue';
+  import StudentSelect from '~/components/profile/overview/membership/BuyMembership/StudentSelect.vue';
   import Button from '~/components/shared/Button.vue';
   import Modal from '~/components/shared/Modal.vue';
   import { Membership } from '~/model/Membership';
@@ -72,8 +74,8 @@
       }}
       <br />
     </h2>
-    <InputKbfSelect />
-    <InputStudentSelect />
+    <KbfSelect />
+    <StudentSelect />
     <BoolField name="sportscard" data-testId="sportscard">
       Do you have a sportscard?
     </BoolField>

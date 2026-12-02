@@ -2,7 +2,7 @@
   import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
   import { RentalItemType } from '#shared/api/rest/rental/rentalItem';
   import RentalItem from '~/components/board/rental/return/RentalItem.vue';
-  import TextField from '~/components/input/TextField.vue';
+  import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import { useRentalReturnForm } from '~/composables/board/rental/useRentalReturnForm';
   import type { RentalDetails } from '~/model/Rental';
 

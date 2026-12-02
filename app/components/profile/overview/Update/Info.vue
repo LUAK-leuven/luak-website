@@ -1,8 +1,8 @@
 <script lang="ts" setup>
   import * as yup from 'yup';
 
-  import BoolField from '~/components/input/BoolField.vue';
-  import TextField from '~/components/input/TextField.vue';
+  import BoolField from '~/components/form-input/vee-validate/BoolField.vue';
+  import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import Button from '~/components/shared/Button.vue';
   import { yup_phone } from '~/utils/yup';
 
