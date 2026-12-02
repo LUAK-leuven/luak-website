@@ -1,6 +1,6 @@
 <script setup lang="ts">
+  import Choose from '~/components/board/inventory/add-new-item/Choose.vue';
   import GearNewOrExistingExtraInfo from '~/components/board/inventory/add-new-item/steps/GearNewOrExistingExtraInfo.vue';
-  import Button from '~/components/shared/Button.vue';
   import type { Step } from '~/utils/board/inventory/add-new-item/Step';
 
   const step = defineModel<Step>('step', { required: true });
@@ -25,9 +25,11 @@
         <GearNewOrExistingExtraInfo />
       </div>
     </div>
-    <div class="flex flex-row justify-evenly flex-wrap gap-2 w-full">
-      <Button class="btn btn-neutral"> Select existing </Button>
-      <Button class="btn btn-neutral"> Create new </Button>
-    </div>
+    <Choose
+      v-model:step="step"
+      :choices="[
+        { label: 'Create new', nextStep: 'WIP' },
+        { label: 'Select existing', nextStep: 'WIP' },
+      ]" />
   </div>
 </template>

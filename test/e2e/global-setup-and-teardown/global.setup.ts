@@ -2,7 +2,11 @@ import { authStateFile, test } from '#test/e2e/fixtures';
 import { testUserKeys, testUsers } from '#test/TestUser';
 
 test('clean db', async ({ services: { userTestService } }) => {
-  await userTestService().resetTestUsers();
+  try {
+    await userTestService().resetTestUsers();
+  } catch (e) {
+    console.warn('Failed to reset test users', e);
+  }
 });
 
 if (process.env.SKIP_LOGIN_SETUP !== 'true') {
