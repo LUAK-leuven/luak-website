@@ -21,7 +21,7 @@
     <GearNewOrExisting
       v-else-if="step.id === 'GearNewOrExisting'"
       @update-step="step = $event" />
-    <NewTopo v-else-if="step.id === 'NewTopo'" />
+    <NewTopo v-else-if="step.id === 'NewTopo'" @next="step = steps.WIP" />
     <WIP v-else />
   </Layout>
 </template>

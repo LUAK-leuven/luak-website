@@ -63,8 +63,7 @@ export class SupabaseTopoRepository implements TopoRepository {
         p_title: topo.title,
         p_authors: topo.authors,
         p_countries: topo.countries,
-        // @ts-expect-error: type generation doesn't work for nullable function types
-        p_year_published: topo.yearPublished ?? null,
+        p_year_published: topo.yearPublished,
         p_condition: mapTopoConditionToDb(topo.condition),
         p_types_of_climbing: topo.typesOfClimbing,
         p_tags: topo.tags,
