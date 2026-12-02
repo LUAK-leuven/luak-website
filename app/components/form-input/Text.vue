@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import FormInput from '~/components/input/FormInput.vue';
+  import FormInput from '~/components/form-input/FormInput.vue';
   import type { TextType } from '~/components/shared/input/TextType.ts';
 
   withDefaults(

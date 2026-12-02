@@ -7,7 +7,7 @@
     formatKbfUiaaStatus,
     formatStudentStatus,
   } from '~/components/board/subscriptions-overview/helpers';
-  import Text from '~/components/input/Text.vue';
+  import Text from '~/components/form-input/Text.vue';
   import BackButton from '~/components/shared/BackButton.vue';
   import { getCurrentMembershipYear } from '~/model/Membership';
 

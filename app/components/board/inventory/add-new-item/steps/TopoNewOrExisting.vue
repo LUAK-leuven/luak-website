@@ -11,6 +11,6 @@
     v-model:step="step"
     :choices="[
       { label: 'Existing copy', nextStep: 'WIP' },
-      { label: 'New topo', nextStep: 'WIP' },
+      { label: 'New topo', nextStep: 'NewTopo' },
     ]" />
 </template>

@@ -79,7 +79,7 @@ export default defineNuxtConfig({
       branch: 'studio',
       private: true,
     },
-    dev: true,
+    dev: false,
   },
 
   supabase: {

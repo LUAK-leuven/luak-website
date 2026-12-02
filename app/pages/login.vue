@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { object as yupObject, string as yupString } from 'yup';
 
-  import TextField from '~/components/input/TextField.vue';
+  import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
   import { useWaitForAuthUser } from '~/composables/useWaitForAuthUser';
 

@@ -6,8 +6,8 @@
     string as yupString,
   } from 'yup';
 
-  import BoolField from '~/components/input/BoolField.vue';
-  import TextField from '~/components/input/TextField.vue';
+  import BoolField from '~/components/form-input/vee-validate/BoolField.vue';
+  import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
   import { useWaitForAuthUser } from '~/composables/useWaitForAuthUser';
   import { yup_password, yup_phone } from '~/utils/yup';

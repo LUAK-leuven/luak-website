@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { refDebounced } from '@vueuse/core';
 
-  import Text from '~/components/input/Text.vue';
+  import Text from '~/components/form-input/Text.vue';
   import Title from '~/components/pages/Title.vue';
   import BackButton from '~/components/shared/BackButton.vue';
   import { useRentalService } from '~/composables/useRentalService';

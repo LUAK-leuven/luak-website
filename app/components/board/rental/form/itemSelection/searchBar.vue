@@ -4,6 +4,7 @@
     RentalItemId,
     RentalItemName,
   } from '#shared/api/rest/rental/rentalItem';
+  import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
 
   const props = defineProps<{
     availableItems: {
@@ -28,7 +29,7 @@
   };
 </script>
 <template>
-  <InputSearchableSelect
+  <SearchableSelect
     :placeholder="placeholder"
     :options-provider="filterItemsByName"
     @on-select="(item) => emit('onSelect', item.id)">
@@ -48,5 +49,5 @@
         </span>
       </div>
     </template>
-  </InputSearchableSelect>
+  </SearchableSelect>
 </template>
