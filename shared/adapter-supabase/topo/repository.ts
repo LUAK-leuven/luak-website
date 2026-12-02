@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import * as InventoryTable from '#shared/adapter-supabase/inventory/InventoryTable';
 import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repository';
 import {
+  type ExistingTopoLibraryValues,
   type PlaceInLibrary,
   TopoCondition,
   type TopoDetails,
@@ -75,6 +76,31 @@ export class SupabaseTopoRepository implements TopoRepository {
       .throwOnError();
 
     return createTopoId(data);
+  }
+
+  async getDistinctTopoLibraryValues(): Promise<ExistingTopoLibraryValues> {
+    const { data } = await this.supabaseClient
+      .from('Topos')
+      .select(`countries, types_of_climbing, place_in_library, languages`)
+      .throwOnError();
+
+    const countries = Array.from(new Set(data.flatMap((it) => it.countries)));
+    const typesOfClimbing = Array.from(
+      new Set(data.flatMap((it) => it.types_of_climbing)),
+    );
+    const placesInLibrary = Array.from(
+      new Set(data.map((it) => it.place_in_library)),
+    );
+    const languages = Array.from(new Set(data.flatMap((it) => it.languages)));
+
+    return {
+      countries: countries.map(createCountry),
+      typesOfClimbing: typesOfClimbing.map(createClimbingType),
+      placesInLibrary: placesInLibrary
+        .map(mapPlaceInLibrary)
+        .filter((it) => it !== undefined),
+      languages: languages.map(createLanguage),
+    };
   }
 }
 

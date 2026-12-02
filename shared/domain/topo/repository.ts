@@ -1,4 +1,5 @@
 import type {
+  ExistingTopoLibraryValues,
   TopoDetails,
   TopoId,
   TopoLibraryItem,
@@ -10,4 +11,6 @@ export interface TopoRepository {
   getTopoLibrary(): Promise<TopoLibraryItem[]>;
 
   create(topo: UnsavedTopo): Promise<TopoId>;
+
+  getDistinctTopoLibraryValues(): Promise<ExistingTopoLibraryValues>;
 }
