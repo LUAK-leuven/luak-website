@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { type Country, createCountry } from '#shared/api/rest/topo';
-  import ArrayInput from '~/components/board/inventory/add-new-item/ArrayInput.vue';
+  import VeeValidateArrayInput from '~/components/board/inventory/add-new-item/VeeValidateArrayInput.vue';
 
   defineProps<{
     readonly existingCountries: Country[];
@@ -8,7 +8,8 @@
 </script>
 
 <template>
-  <ArrayInput
+  <VeeValidateArrayInput
+    name="countries"
     :existing-values="existingCountries"
     label="Country *"
     :create-value="createCountry" />

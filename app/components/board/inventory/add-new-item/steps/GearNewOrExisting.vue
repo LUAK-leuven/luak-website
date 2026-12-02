@@ -1,9 +1,11 @@
 <script setup lang="ts">
   import Choose from '~/components/board/inventory/add-new-item/Choose.vue';
   import GearNewOrExistingExtraInfo from '~/components/board/inventory/add-new-item/steps/GearNewOrExistingExtraInfo.vue';
-  import type { Step } from '~/utils/board/inventory/add-new-item/Step';
+  import { type Step, steps } from '~/utils/board/inventory/add-new-item/Step';
 
-  const step = defineModel<Step>('step', { required: true });
+  const emit = defineEmits<{
+    updateStep: [Step];
+  }>();
 </script>
 <template>
   <div class="py-6 flex flex-col w-full items-center">
@@ -26,10 +28,10 @@
       </div>
     </div>
     <Choose
-      v-model:step="step"
       :choices="[
-        { label: 'Create new', nextStep: 'WIP' },
-        { label: 'Select existing', nextStep: 'WIP' },
-      ]" />
+        { label: 'Create new', nextStep: steps.WIP },
+        { label: 'Select existing', nextStep: steps.WIP },
+      ]"
+      @select-step="emit('updateStep', $event)" />
   </div>
 </template>

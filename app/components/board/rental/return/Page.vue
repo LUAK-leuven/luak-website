@@ -169,7 +169,11 @@
           :status="updatedRental.status"
           data-testId="status" />
       </div>
-      <TextArea class="col-span-full" label="Comments" name="comments" />
+      <TextArea
+        class="col-span-full"
+        label="Comments"
+        name="comments"
+        data-testId="editComments" />
     </div>
     <hr class="my-3" />
     <div

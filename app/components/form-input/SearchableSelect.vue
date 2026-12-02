@@ -140,6 +140,6 @@
         </ul>
       </Teleport>
     </label>
-    <p v-if="errorMessage" class="text-error">{{ errorMessage }}</p>
+    <p v-if="errorMessage" class="m-0 text-error">{{ errorMessage }}</p>
   </div>
 </template>

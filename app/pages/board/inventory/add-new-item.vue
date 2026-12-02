@@ -12,14 +12,16 @@
 </script>
 <template>
   <Layout v-model:step="step">
-    <ChooseItemType v-if="step.id === 'ChooseItemType'" v-model:step="step" />
+    <ChooseItemType
+      v-if="step.id === 'ChooseItemType'"
+      @update-step="step = $event" />
     <TopoNewOrExisting
       v-else-if="step.id === 'TopoNewOrExisting'"
-      v-model:step="step" />
+      @update-step="step = $event" />
     <GearNewOrExisting
       v-else-if="step.id === 'GearNewOrExisting'"
-      v-model:step="step" />
-    <NewTopo v-else-if="step.id === 'NewTopo'" v-model:step="step" />
+      @update-step="step = $event" />
+    <NewTopo v-else-if="step.id === 'NewTopo'" />
     <WIP v-else />
   </Layout>
 </template>

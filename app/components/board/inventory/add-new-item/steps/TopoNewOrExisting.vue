@@ -1,16 +1,18 @@
 <script setup lang="ts">
   import Choose from '~/components/board/inventory/add-new-item/Choose.vue';
-  import type { Step } from '~/utils/board/inventory/add-new-item/Step';
+  import { type Step, steps } from '~/utils/board/inventory/add-new-item/Step';
 
-  const step = defineModel<Step>('step', { required: true });
+  const emit = defineEmits<{
+    updateStep: [Step];
+  }>();
 </script>
 <template>
   <p class="text-center">A new topo or a copy of an existing one?</p>
 
   <Choose
-    v-model:step="step"
     :choices="[
-      { label: 'Existing copy', nextStep: 'WIP' },
-      { label: 'New topo', nextStep: 'NewTopo' },
-    ]" />
+      { label: 'Existing copy', nextStep: steps.WIP },
+      { label: 'New topo', nextStep: steps.NewTopo },
+    ]"
+    @select-step="emit('updateStep', $event)" />
 </template>

@@ -1,19 +1,17 @@
 <script setup lang="ts">
   import Button from '~/components/shared/Button.vue';
-  import {
-    type Step,
-    type StepId,
-    steps,
-  } from '~/utils/board/inventory/add-new-item/Step';
+  import type { Step } from '~/utils/board/inventory/add-new-item/Step';
 
   defineProps<{
     choices: {
       label: string;
-      nextStep: StepId;
+      nextStep: Step;
     }[];
   }>();
 
-  const step = defineModel<Step>('step', { required: true });
+  const emit = defineEmits<{
+    selectStep: [Step];
+  }>();
 </script>
 <template>
   <div class="flex flex-row justify-evenly w-full">
@@ -21,7 +19,7 @@
       v-for="choice of choices"
       :key="choice.label"
       class="btn btn-neutral"
-      @click="step = steps[choice.nextStep]">
+      @click="emit('selectStep', choice.nextStep)">
       {{ choice.label }}
     </Button>
   </div>
