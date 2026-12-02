@@ -38,6 +38,8 @@
 
   const options = computed(() => props.optionsProvider(textValue.value));
   const newOption = computed(() => {
+    // Something seems to be wrong with eslint
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (props.addNewOption === undefined || textValue.value == undefined)
       return undefined;
     else {

@@ -2,14 +2,19 @@
   import dayjs from 'dayjs';
   import * as yup from 'yup';
 
-  import { createCountry, TopoCondition } from '#shared/api/rest/topo';
+  import { TopoCondition } from '#shared/api/rest/topo';
   import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
+  import { useTopoService } from '~/composables/useTopoService';
   import type { Step } from '~/utils/board/inventory/add-new-item/Step';
   import { nonEmptyString } from '~/utils/yup';
 
   const step = defineModel<Step>('step', { required: true });
+
+  const topoService = useTopoService();
+  const distinctTopoLibraryValues =
+    await topoService.getDistinctTopoLibraryValues();
 
   const newTopoSchema = yup.object({
     title: nonEmptyString('Title'),
@@ -59,11 +64,7 @@
         name="yearPublished" />
 
       <SelectCountry
-        :existing-countries="[
-          createCountry('Belgium'),
-          createCountry('France'),
-          createCountry('Switzerland'),
-        ]" />
+        :existing-countries="distinctTopoLibraryValues.countries" />
     </div>
   </Form>
 </template>

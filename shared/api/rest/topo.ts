@@ -144,3 +144,10 @@ export const unsavedTopoSchema = zodObject({
   languages: languageSchema.array().nonempty(),
 });
 export type UnsavedTopo = ZodInfer<typeof unsavedTopoSchema>;
+
+export type ExistingTopoLibraryValues = {
+  countries: Country[];
+  typesOfClimbing: ClimbingType[];
+  placesInLibrary: PlaceInLibrary[];
+  languages: Language[];
+};

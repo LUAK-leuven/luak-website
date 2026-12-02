@@ -9,6 +9,7 @@ export const topoRepositoryMock = (
   getDetails: unused,
   getTopoLibrary: unused,
   create: unused,
+  getDistinctTopoLibraryValues: unused,
   ...overrides,
 });
 
