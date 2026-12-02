@@ -2,25 +2,14 @@
   import dayjs from 'dayjs';
   import * as yup from 'yup';
 
-  import { TopoCondition } from '#shared/api/rest/topo';
+  import { createCountry, TopoCondition } from '#shared/api/rest/topo';
+  import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import type { Step } from '~/utils/board/inventory/add-new-item/Step';
   import { nonEmptyString } from '~/utils/yup';
 
   const step = defineModel<Step>('step', { required: true });
-
-  // rentalItemId: rentalItemIdSchema,
-  // title: titleSchema,
-  // authors: authorSchema.array(),
-  // countries: countrySchema.array(),
-  // yearPublished: yearPublishedSchema.or(zodUndefined()),
-  // condition: topoConditionSchema.nonoptional(),
-  // typesOfClimbing: climbingTypeSchema.array().nonempty(),
-  // tags: tagSchema.array(),
-  // placeInLibrary: placeInLibrarySchema,
-  // details: detailsSchema.or(zodUndefined()),
-  // languages: languageSchema.array().nonempty(),
 
   const newTopoSchema = yup.object({
     title: nonEmptyString('Title'),
@@ -55,8 +44,6 @@
       .required(),
   });
 
-  type NewTopo = yup.InferType<typeof newTopoSchema>;
-
   const submit = () => {
     console.log('submit!');
   };
@@ -70,6 +57,13 @@
         label="Publication year *"
         placeholder=""
         name="yearPublished" />
+
+      <SelectCountry
+        :existing-countries="[
+          createCountry('Belgium'),
+          createCountry('France'),
+          createCountry('Switzerland'),
+        ]" />
     </div>
   </Form>
 </template>

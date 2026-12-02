@@ -13,6 +13,8 @@
     defineProps<{
       label?: string | undefined;
       optionsProvider: (searchTerm: string | undefined) => T[] | undefined;
+      // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
+      addNewOption?: ((searchTerm: string) => T | undefined) | undefined;
       placeholder: string;
       // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
       selectedItem?: T | undefined;
@@ -26,6 +28,7 @@
       selectedItem: undefined,
       errorMessage: undefined,
       disable: false,
+      addNewOption: undefined,
     },
   );
 
@@ -34,6 +37,17 @@
   }>();
 
   const options = computed(() => props.optionsProvider(textValue.value));
+  const newOption = computed(() => {
+    if (props.addNewOption === undefined || textValue.value == undefined)
+      return undefined;
+    else {
+      try {
+        return props.addNewOption(textValue.value);
+      } catch {
+        return undefined;
+      }
+    }
+  });
 
   const textValue = ref<string>();
   const hidden = ref(true);
@@ -109,8 +123,16 @@
                 <slot name="item" :data="option" />
               </Button>
             </li>
-            <li v-if="options.length === 0">
-              <p>No results found</p>
+            <li v-if="newOption">
+              <Button
+                class="grid-cols-1 p-0"
+                type="button"
+                @click="onSelect(newOption)">
+                <slot name="item" :data="newOption" />
+              </Button>
+            </li>
+            <li v-else-if="options.length === 0">
+              <p class="m-0">No results found</p>
             </li>
           </template>
         </ul>
