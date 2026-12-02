@@ -5,6 +5,7 @@
   import type { RentalItem } from '#shared/types/board/form/RentalItem';
   import DepositFeeField from '~/components/board/rental/form/DepositFeeField.vue';
   import Text from '~/components/form-input/Text.vue';
+  import TextArea from '~/components/form-input/TextArea.vue';
   import { useRentalForm } from '~/composables/board/rental/useRentalForm';
   import { useToast } from '~/composables/useToast';
 
@@ -143,13 +144,10 @@
         data-testId="rental.form.dateReturn"
         v-bind="dateReturnAttr" />
 
-      <div class="flex flex-col w-full col-span-full">
-        <span class="label label-text">Comments:</span>
-        <textarea
-          v-model="comments"
-          class="textarea textarea-bordered"
-          data-testId="rental.form.comments" />
-      </div>
+      <TextArea
+        v-model="comments"
+        label="Comments"
+        data-testId="rental.form.comments" />
     </div>
 
     <hr />
