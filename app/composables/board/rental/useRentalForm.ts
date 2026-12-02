@@ -134,7 +134,7 @@ export function useRentalForm(
 
   const comments = computed({
     get: () => values.comments,
-    set: (value: string) => {
+    set: (value: string | undefined) => {
       setFieldValue('comments', value);
     },
   });

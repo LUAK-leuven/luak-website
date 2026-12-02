@@ -2,9 +2,20 @@
   import dayjs from 'dayjs';
   import * as yup from 'yup';
 
-  import { TopoCondition } from '#shared/api/rest/topo';
+  import {
+    createAuthor,
+    createClimbingType,
+    createLanguage,
+    createPlaceInLibrary,
+    createTag,
+    TopoCondition,
+  } from '#shared/api/rest/topo';
+  import ArrayInput from '~/components/board/inventory/add-new-item/ArrayInput.vue';
   import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
+  import TopoConditionField from '~/components/board/inventory/add-new-item/steps/new-topo/TopoCondition.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
+  import Select from '~/components/form-input/vee-validate/Select.vue';
+  import TextArea from '~/components/form-input/vee-validate/TextArea.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import { useTopoService } from '~/composables/useTopoService';
   import type { Step } from '~/utils/board/inventory/add-new-item/Step';
@@ -63,8 +74,44 @@
         placeholder=""
         name="yearPublished" />
 
+      <ArrayInput
+        :existing-values="[]"
+        label="Authors"
+        :create-value="createAuthor" />
       <SelectCountry
         :existing-countries="distinctTopoLibraryValues.countries" />
+
+      <TopoConditionField />
+      <ArrayInput
+        :existing-values="distinctTopoLibraryValues.typesOfClimbing"
+        label="Types of climbing *"
+        :create-value="createClimbingType" />
+
+      <ArrayInput
+        :existing-values="[]"
+        label="Tags"
+        :create-value="createTag" />
+      <Select
+        :default-option="undefined"
+        :disabled-option="createPlaceInLibrary('Place in Library')"
+        :values="
+          distinctTopoLibraryValues.placesInLibrary.map((place) => [
+            place,
+            place,
+          ])
+        "
+        label="Place in Library *"
+        name="placeInLibrary" />
+
+      <TextArea
+        label="Details"
+        name="details"
+        placeholder="Enter details here" />
+
+      <ArrayInput
+        :existing-values="distinctTopoLibraryValues.languages"
+        label="Languages *"
+        :create-value="createLanguage" />
     </div>
   </Form>
 </template>

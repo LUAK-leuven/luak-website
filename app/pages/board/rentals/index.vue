@@ -62,7 +62,7 @@
     <Title title="Rental Overview" />
     <div class="flex flex-col items-center md:w-9/12 sm:w-11/12 w-[95%]">
       <div
-        class="flex flex-row w-full sm:w-3/4 md:w-4/5 lg:w-2/3 items-center gap-3 mb-5">
+        class="flex flex-row w-full sm:w-3/4 md:w-4/5 lg:w-2/3 items-center gap-3 mb-6">
         <BackButton :to="{ name: 'board' }" />
         <Text
           v-model="searchInput"
@@ -83,15 +83,16 @@
       <span
         v-if="status === 'pending'"
         class="loading loading-dots loading-lg"></span>
-      <NuxtLink
-        v-for="rental in filteredRentals"
-        v-else
-        :key="rental.id"
-        class="bg-base-100 shadow-md w-full shrink-0 grow-0 rounded-xl px-8 py-6 md:p-5 hover:shadow-lg hover:bg-base-200 active:bg-base-300"
-        :to="{ name: 'board-rentals-id', params: { id: rental.id } }"
-        :data-testId="`rental-${rental.id}`">
-        <BoardRentalSummary :rental="rental" />
-      </NuxtLink>
+      <div v-else class="flex flex-col gap-3">
+        <NuxtLink
+          v-for="rental in filteredRentals"
+          :key="rental.id"
+          class="bg-base-100 shadow-md w-full shrink-0 grow-0 rounded-xl px-8 py-6 md:p-5 hover:shadow-lg hover:bg-base-200 active:bg-base-300"
+          :to="{ name: 'board-rentals-id', params: { id: rental.id } }"
+          :data-testId="`rental-${rental.id}`">
+          <BoardRentalSummary :rental="rental" />
+        </NuxtLink>
+      </div>
     </div>
   </div>
 </template>
