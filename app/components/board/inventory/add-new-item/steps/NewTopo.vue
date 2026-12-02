@@ -5,9 +5,13 @@
   import {
     createAuthor,
     createClimbingType,
+    createCountry,
+    createDetails,
     createLanguage,
     createPlaceInLibrary,
     createTag,
+    createTitle,
+    createYearPublished,
     TopoCondition,
   } from '#shared/api/rest/topo';
   import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
@@ -20,6 +24,10 @@
   import Button from '~/components/shared/Button.vue';
   import { useTopoService } from '~/composables/useTopoService';
   import { nonEmptyString } from '~/utils/yup';
+
+  const emit = defineEmits<{
+    next: [];
+  }>();
 
   const topoService = useTopoService();
   const distinctTopoLibraryValues =
@@ -62,9 +70,35 @@
     validationSchema: toTypedSchema(newTopoSchema),
   });
 
+  const { show: showToast } = useToast();
+
   const onSubmit = handleSubmit(
-    (values) => {
-      console.log('submit!', values);
+    async (values) => {
+      const trimmedDetails = values.details?.trim() ?? '';
+      const details =
+        trimmedDetails === '' ? undefined : createDetails(trimmedDetails);
+
+      try {
+        await topoService.saveNewTopo({
+          title: createTitle(values.title),
+          placeInLibrary: createPlaceInLibrary(values.placeInLibrary),
+          authors: values.authors.map(createAuthor),
+          countries: values.countries.map(createCountry),
+          yearPublished: createYearPublished(values.yearPublished),
+          condition: values.topoCondition,
+          typesOfClimbing: values.typesOfClimbing.map(createClimbingType),
+          tags: values.tags.map(createTag),
+          details,
+          languages: values.languages.map(createLanguage),
+        });
+
+        showToast('success', 'New topo saved successfully');
+
+        emit('next');
+      } catch (error) {
+        console.error('Error saving new topo:', error);
+        showToast('error', 'Error saving new topo');
+      }
     },
     (errors) => {
       console.log('validation errors:', errors);

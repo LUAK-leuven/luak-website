@@ -3,6 +3,7 @@ import { expect } from 'vitest';
 import {
   createPlaceInLibrary,
   createTitle,
+  createYearPublished,
   TopoCondition,
 } from '#shared/api/rest/topo';
 import { aRandomRentalItemId } from '#test/builders/rental';
@@ -216,7 +217,7 @@ integrationTest(
         rentalItemId: aRandomRentalItemId(),
         title: createTitle('A new topo'),
         authors: [],
-        yearPublished: undefined,
+        yearPublished: createYearPublished(2012),
         condition: TopoCondition.asGoodAsNew,
         typesOfClimbing: [],
         placeInLibrary: createPlaceInLibrary('Belgium'),

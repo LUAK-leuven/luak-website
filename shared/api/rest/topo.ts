@@ -135,7 +135,7 @@ export const unsavedTopoSchema = zodObject({
   title: titleSchema,
   authors: authorSchema.array(),
   countries: countrySchema.array(),
-  yearPublished: yearPublishedSchema.or(zodUndefined()),
+  yearPublished: yearPublishedSchema,
   condition: topoConditionSchema.nonoptional(),
   typesOfClimbing: climbingTypeSchema.array().nonempty(),
   tags: tagSchema.array(),
