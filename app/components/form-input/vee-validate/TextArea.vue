@@ -7,11 +7,14 @@
     placeholder?: string;
   }>();
 
-  // TODO: Show error message
   const { value, errorMessage } = useField<string | undefined>(
     () => props.name,
   );
 </script>
 <template>
-  <TextArea v-model="value" :label="label" :placeholder="placeholder" />
+  <TextArea
+    v-model="value"
+    :label="label"
+    :placeholder="placeholder"
+    :error-message="errorMessage" />
 </template>

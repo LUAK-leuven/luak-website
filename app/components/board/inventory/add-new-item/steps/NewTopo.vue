@@ -10,18 +10,16 @@
     createTag,
     TopoCondition,
   } from '#shared/api/rest/topo';
-  import ArrayInput from '~/components/board/inventory/add-new-item/ArrayInput.vue';
   import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
   import TopoConditionField from '~/components/board/inventory/add-new-item/steps/new-topo/TopoCondition.vue';
+  import VeeValidateArrayInput from '~/components/board/inventory/add-new-item/VeeValidateArrayInput.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
   import Select from '~/components/form-input/vee-validate/Select.vue';
   import TextArea from '~/components/form-input/vee-validate/TextArea.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
+  import Button from '~/components/shared/Button.vue';
   import { useTopoService } from '~/composables/useTopoService';
-  import type { Step } from '~/utils/board/inventory/add-new-item/Step';
   import { nonEmptyString } from '~/utils/yup';
-
-  const step = defineModel<Step>('step', { required: true });
 
   const topoService = useTopoService();
   const distinctTopoLibraryValues =
@@ -41,7 +39,7 @@
       .min(0, 'Year must be a positive number')
       .max(dayjs().year(), 'Year cannot be in the future')
       .required('Year is required'),
-    condition: nonEmptyString('Condition').oneOf(
+    topoCondition: nonEmptyString('Condition').oneOf(
       Object.values(TopoCondition),
       'Condition must be one of the allowed values',
     ),
@@ -52,7 +50,7 @@
       .required(),
     tags: yup.array().of(nonEmptyString('Tag')).required(),
     placeInLibrary: nonEmptyString('Place in Library'),
-    details: nonEmptyString('Details').optional(),
+    details: yup.string(),
     languages: yup
       .array()
       .of(nonEmptyString('Language'))
@@ -60,21 +58,30 @@
       .required(),
   });
 
-  const submit = () => {
-    console.log('submit!');
-  };
+  const { handleSubmit } = useForm({
+    validationSchema: toTypedSchema(newTopoSchema),
+  });
+
+  const onSubmit = handleSubmit(
+    (values) => {
+      console.log('submit!', values);
+    },
+    (errors) => {
+      console.log('validation errors:', errors);
+    },
+  );
 </script>
 <template>
-  <Form :validation-schema="newTopoSchema" @submit="submit">
-    <div
-      class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 mb-3 w-full max-w-[768px]">
+  <form class="w-full" @submit="onSubmit">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 mb-3">
       <TextField label="Title *" name="title" placeholder="Grimper a Beez" />
       <NumberField
         label="Publication year *"
         placeholder=""
         name="yearPublished" />
 
-      <ArrayInput
+      <VeeValidateArrayInput
+        name="authors"
         :existing-values="[]"
         label="Authors"
         :create-value="createAuthor" />
@@ -82,12 +89,14 @@
         :existing-countries="distinctTopoLibraryValues.countries" />
 
       <TopoConditionField />
-      <ArrayInput
+      <VeeValidateArrayInput
+        name="typesOfClimbing"
         :existing-values="distinctTopoLibraryValues.typesOfClimbing"
         label="Types of climbing *"
         :create-value="createClimbingType" />
 
-      <ArrayInput
+      <VeeValidateArrayInput
+        name="tags"
         :existing-values="[]"
         label="Tags"
         :create-value="createTag" />
@@ -108,10 +117,12 @@
         name="details"
         placeholder="Enter details here" />
 
-      <ArrayInput
+      <VeeValidateArrayInput
+        name="languages"
         :existing-values="distinctTopoLibraryValues.languages"
         label="Languages *"
         :create-value="createLanguage" />
     </div>
-  </Form>
+    <Button class="btn btn-primary" type="submit"> Submit </Button>
+  </form>
 </template>

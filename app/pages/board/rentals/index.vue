@@ -83,7 +83,7 @@
       <span
         v-if="status === 'pending'"
         class="loading loading-dots loading-lg"></span>
-      <div v-else class="flex flex-col gap-3">
+      <div v-else class="flex flex-col gap-3 w-full">
         <NuxtLink
           v-for="rental in filteredRentals"
           :key="rental.id"

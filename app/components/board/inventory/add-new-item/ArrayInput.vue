@@ -6,6 +6,7 @@
     readonly label: string;
     readonly existingValues: T[];
     readonly createValue: (text: string) => T;
+    readonly errorMessage?: string | undefined;
   }>();
 
   const existingValuesSet = computed<ReadonlySet<T>>(
@@ -46,6 +47,7 @@
       :options-provider="filteredOptions"
       placeholder=""
       :add-new-option="newValue"
+      :error-message="errorMessage"
       @on-select="addSelection">
       <template #item="{ data }">
         <div class="flex flex-row justify-start w-full">

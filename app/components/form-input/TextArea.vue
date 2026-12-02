@@ -1,5 +1,9 @@
 <script setup lang="ts">
-  defineProps<{ label: string; placeholder?: string | undefined }>();
+  defineProps<{
+    label: string;
+    placeholder?: string | undefined;
+    errorMessage?: string | undefined;
+  }>();
 
   const model = defineModel<string | undefined>({ required: true });
 </script>
@@ -11,6 +15,8 @@
     <textarea
       v-model="model"
       class="textarea textarea-bordered"
+      :class="{ 'textarea-error': errorMessage }"
       :placeholder="placeholder" />
+    <p v-if="errorMessage" class="m-0 text-error">{{ errorMessage }}</p>
   </div>
 </template>

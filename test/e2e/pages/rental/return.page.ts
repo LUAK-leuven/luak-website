@@ -23,7 +23,7 @@ export class RentalReturnPage {
     this.page = page;
 
     this.depositReturned = page.getByTestId('depositReturned');
-    this.comments = page.getByTestId('editComments');
+    this.comments = page.getByTestId('editComments').getByRole('textbox');
 
     this.saveButton = page.getByTestId('saveButton');
   }
