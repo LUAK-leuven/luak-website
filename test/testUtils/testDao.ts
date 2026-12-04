@@ -2,13 +2,13 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import dayjs, { type Dayjs } from 'dayjs';
 
 import type { ItemEvent } from '#shared/api/rest/inventory';
-import { createDepositFee, type RentalId } from '#shared/api/rest/rental';
+import type { RentalId } from '#shared/api/rest/rental';
+import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import {
-  createRentalItemName,
-  type RentalItemId,
-  RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
-import type { TopoId, UnsavedTopo } from '#shared/api/rest/topo';
+  createTitle,
+  type TopoId,
+  type UnsavedTopo,
+} from '#shared/api/rest/topo';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
 import type { TopoRepository } from '#shared/domain/topo/repository';
@@ -67,26 +67,25 @@ export class TestDao {
     const amount = args.amount ?? 1;
     if (amount <= 0) throw new Error(`Invalid amount: ${amount.toFixed()}`);
 
-    const rentalItemId = await this.rentalItemRepository.create({
-      name: createRentalItemName(`Test topo - ${dayjs().toISOString()}`),
-      depositFee: createDepositFee(0),
-      type: RentalItemType.topo,
-    });
-
     const defaultTopo = anUnsavedTopo({
-      rentalItemId,
+      title: createTitle(`Test topo - ${dayjs().toISOString()}`),
     });
 
-    let topoId: TopoId | undefined;
-    await repeat(args.amount ?? 1, async () => {
-      topoId = await this.topoRepository.create({
+    const result = await this.topoRepository.createWithNewRentalItem({
+      ...defaultTopo,
+      ...args,
+    });
+
+    let topoId: TopoId = result.topoId;
+    await repeat((args.amount ?? 1) - 1, async () => {
+      topoId = await this.topoRepository.createForExistingRentalItem({
         ...defaultTopo,
         ...args,
-        rentalItemId,
+        rentalItemId: result.rentalItemId,
       });
     });
 
-    return { topoId: topoId!, rentalItemId };
+    return { topoId: topoId, rentalItemId: result.rentalItemId };
   };
 
   readonly cleanupGeneratedData = async (after: Dayjs) => {

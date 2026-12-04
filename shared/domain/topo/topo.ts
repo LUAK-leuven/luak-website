@@ -1,3 +1,4 @@
+import { createRentalItemName } from '#shared/api/rest/rental/rentalItem';
 import type {
   Author,
   ClimbingType,
@@ -25,3 +26,8 @@ export type TopoLibraryRecord = {
   yearPublished: YearPublished | undefined;
   languages: Language[];
 };
+
+export const createRentalItemNameForTopo = (
+  title: Title,
+  yearPublished: YearPublished,
+) => createRentalItemName(`${title} (${yearPublished.toFixed()})`);

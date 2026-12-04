@@ -1,3 +1,4 @@
+import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import type {
   ExistingTopoLibraryValues,
   TopoDetails,
@@ -10,7 +11,10 @@ export interface TopoRepository {
   getDetails(topoId: TopoId): Promise<TopoDetails>;
   getTopoLibrary(): Promise<TopoLibraryItem[]>;
 
-  create(topo: UnsavedTopo): Promise<TopoId>;
+  createForExistingRentalItem(topo: UnsavedTopo): Promise<TopoId>;
+  createWithNewRentalItem(
+    topo: Omit<UnsavedTopo, 'rentalItemId'>,
+  ): Promise<{ topoId: TopoId; rentalItemId: RentalItemId }>;
 
   getDistinctTopoLibraryValues(): Promise<ExistingTopoLibraryValues>;
 }

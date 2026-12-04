@@ -151,7 +151,7 @@ integrationTest.describe('SupabaseTopoRepository topo mapping', () => {
 });
 
 integrationTest(
-  'create - inserts a new record in Inventory and Topos tables',
+  'createForExistingRentalItem - inserts a new record in Inventory and Topos tables',
   async ({
     services: {
       prodServices: { topoRepo, rentalItemRepo, topoService },
@@ -159,7 +159,7 @@ integrationTest(
   }) => {
     const rentalItemId = await rentalItemRepo().create(anUnsavedRentalItem());
 
-    const topoId = await topoRepo().create(
+    const topoId = await topoRepo().createForExistingRentalItem(
       anUnsavedTopo({
         rentalItemId,
         title: 'A new topo',
@@ -186,14 +186,14 @@ integrationTest(
 );
 
 integrationTest(
-  'create - throws when no rental item with the given rentalItemId exists',
+  'createForExistingRentalItem - throws when no rental item with the given rentalItemId exists',
   async ({
     services: {
       prodServices: { topoRepo },
     },
   }) => {
     const create = async () =>
-      await topoRepo().create(
+      await topoRepo().createForExistingRentalItem(
         anUnsavedTopo({
           rentalItemId: aRandomRentalItemId(),
         }),
@@ -206,14 +206,14 @@ integrationTest(
 );
 
 integrationTest(
-  'create - throws when the UnsavedTopoIs invalid',
+  'createForExistingRentalItem - throws when the UnsavedTopoIs invalid',
   async ({
     services: {
       prodServices: { topoRepo },
     },
   }) => {
     const create = async () =>
-      await topoRepo().create({
+      await topoRepo().createForExistingRentalItem({
         rentalItemId: aRandomRentalItemId(),
         title: createTitle('A new topo'),
         authors: [],
@@ -228,5 +228,69 @@ integrationTest(
       });
 
     await expect(create).rejects.toThrow(new Error('Invalid topo'));
+  },
+);
+
+integrationTest(
+  'createWithNewRentalItem - inserts a new record in Inventory and Topos tables',
+  async ({
+    services: {
+      prodServices: { topoRepo, rentalItemRepo, topoService },
+    },
+  }) => {
+    const rentalItemId = await rentalItemRepo().create(anUnsavedRentalItem());
+
+    const { topoId } = await topoRepo().createWithNewRentalItem(
+      anUnsavedTopo({
+        rentalItemId,
+        title: 'A new topo',
+        authors: ['Me'],
+        yearPublished: 2012,
+        condition: TopoCondition.asGoodAsNew,
+        typesOfClimbing: ['Sport climbing'],
+        placeInLibrary: 'Belgium',
+        details: 'A very good topo',
+        languages: ['nl'],
+      }),
+    );
+
+    const topo = await topoService().getDetails(topoId);
+    expect(topo.title).toBe('A new topo');
+    expect(topo.authors).toStrictEqual(['Me']);
+    expect(topo.yearPublished).toBe(2012);
+    expect(topo.condition).toBe(TopoCondition.asGoodAsNew);
+    expect(topo.typesOfClimbing).toStrictEqual(['Sport climbing']);
+    expect(topo.placeInLibrary).toBe('Belgium');
+    expect(topo.details).toBe('A very good topo');
+    expect(topo.languages).toStrictEqual(['nl']);
+  },
+);
+
+integrationTest(
+  'createWithNewRentalItem - throws when a topo with the same RentalItemName (title & publication year) exists',
+  async ({
+    services: {
+      prodServices: { topoRepo },
+    },
+  }) => {
+    await topoRepo().createWithNewRentalItem(
+      anUnsavedTopo({
+        title: createTitle('A new topo'),
+        yearPublished: createYearPublished(2012),
+      }),
+    );
+
+    const create = async () =>
+      await topoRepo().createWithNewRentalItem(
+        anUnsavedTopo({
+          title: createTitle('A new topo'),
+          yearPublished: createYearPublished(2012),
+        }),
+      );
+
+    // TODO: map to custom error for duplicate rental item name
+    await expect(create).rejects.toThrow(
+      'duplicate key value violates unique constraint "unique_rental_item_name"',
+    );
   },
 );
