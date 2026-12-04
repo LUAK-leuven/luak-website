@@ -130,8 +130,7 @@ export const TopoCondition = {
   fallingApart: asTopoCondition('fallingApart'),
 } as const;
 
-export const unsavedTopoSchema = zodObject({
-  rentalItemId: rentalItemIdSchema,
+const newTopoTopoPartialSchema = {
   title: titleSchema,
   authors: authorSchema.array(),
   countries: countrySchema.array(),
@@ -142,8 +141,22 @@ export const unsavedTopoSchema = zodObject({
   placeInLibrary: placeInLibrarySchema,
   details: detailsSchema.or(zodUndefined()),
   languages: languageSchema.array().nonempty(),
+};
+
+export const newTopoForExistingRentalItemSchema = zodObject({
+  rentalItemId: rentalItemIdSchema,
+  ...newTopoTopoPartialSchema,
 });
-export type UnsavedTopo = ZodInfer<typeof unsavedTopoSchema>;
+export type NewTopoForExistingRentalItem = ZodInfer<
+  typeof newTopoForExistingRentalItemSchema
+>;
+
+export const newTopoWithNewRentalItemSchema = zodObject({
+  ...newTopoTopoPartialSchema,
+});
+export type NewTopoWithNewRentalItem = ZodInfer<
+  typeof newTopoWithNewRentalItemSchema
+>;
 
 export type ExistingTopoLibraryValues = {
   countries: Country[];

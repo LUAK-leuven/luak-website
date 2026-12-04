@@ -170,19 +170,15 @@
   <FullPageCard title="👥 Members Overview">
     <BackButton class="absolute -top-10 left-5" :to="{ name: 'board' }" />
 
-    <!-- Error message -->
     <div v-if="error" class="alert alert-error">
       <span>{{ error }}</span>
     </div>
 
-    <!-- Loading state -->
     <div v-else-if="isLoading" class="flex justify-center items-center py-10">
       <span class="loading loading-spinner loading-lg"></span>
     </div>
 
-    <!-- Data display -->
     <div v-else>
-      <!-- Filters -->
       <div class="flex flex-col md:flex-row gap-4 mb-6">
         <Text
           v-model="searchInput"
@@ -222,7 +218,6 @@
         </div>
       </div>
 
-      <!-- Subscription count and export button -->
       <div class="flex justify-between items-center mb-4">
         <p>Total active subscriptions: {{ filteredSubscriptions.length }}</p>
         <!-- TODO: add has_paid to export -->
@@ -232,7 +227,6 @@
           :disabled="filteredSubscriptions.length === 0" />
       </div>
 
-      <!-- Table -->
       <div class="overflow-x-auto max-w-[90vw]">
         <table class="table table-zebra">
           <thead>
@@ -325,7 +319,6 @@
         </table>
       </div>
 
-      <!-- No results message -->
       <div v-if="filteredSubscriptions.length === 0" class="text-center py-10">
         <p>No subscriptions found matching your criteria.</p>
       </div>

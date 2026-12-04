@@ -1,8 +1,15 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { expect } from 'vitest';
 
+import { mapInventoryItemEvent } from '#shared/adapter-supabase/inventory/repository';
 import { createGearItemId } from '#shared/api/rest/gear';
-import { createItemLostAmount } from '#shared/api/rest/inventory';
+import {
+  createItemLostAmount,
+  type InventoryItemEvent,
+} from '#shared/api/rest/inventory';
 import type { RentalId } from '#shared/api/rest/rental';
+import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
+import type { Database } from '#shared/types/database.types';
 import { aRentalInput } from '#test/builders/rental';
 import { integrationTest } from '#test/vitest/fixtures';
 import {
@@ -24,6 +31,7 @@ integrationTest.describe('marking gear as lost', () => {
         testDao,
         prodServices: { inventoryRepo },
         app: { gearService, rentalService },
+        supabase,
       },
     }) => {
       // Seeded gear item 'BD C4 .5' with one inventory item
@@ -40,8 +48,10 @@ integrationTest.describe('marking gear as lost', () => {
       )[0]?.id;
       if (inventoryItemId === undefined)
         throw new Error('Seeded gear item has no inventory item');
-      const eventsBefore =
-        await inventoryRepo().getInventoryItemEvents(inventoryItemId);
+      const eventsBefore = await getInventoryItemEvents(
+        supabase(),
+        inventoryItemId,
+      );
 
       const { error } = await gearService().markAsLost({
         rentalItemId: gearItemId,
@@ -55,8 +65,10 @@ integrationTest.describe('marking gear as lost', () => {
       expect(
         rental.gear.find((item) => item.id === gearItemId)?.lostAmount,
       ).toBe(1);
-      const eventsAfter =
-        await inventoryRepo().getInventoryItemEvents(inventoryItemId);
+      const eventsAfter = await getInventoryItemEvents(
+        supabase(),
+        inventoryItemId,
+      );
       expect(eventsAfter).toHaveLength(eventsBefore.length + 1);
       expect(eventsAfter).toContainEqual(
         expect.objectContaining({
@@ -75,7 +87,7 @@ integrationTest.describe('marking a topo as lost', () => {
       services: {
         userTestService,
         testDao,
-        prodServices: { inventoryRepo },
+        supabase,
         app: { gearService, rentalService },
       },
     }) => {
@@ -99,7 +111,7 @@ integrationTest.describe('marking a topo as lost', () => {
       expect(
         rental.topos.find((item) => item.id === rentalItemId)?.lostAmount,
       ).toBe(1);
-      const events = await inventoryRepo().getInventoryItemEvents(topoId);
+      const events = await getInventoryItemEvents(supabase(), topoId);
       expect(events).toEqual([
         expect.objectContaining({
           eventName: 'ItemLostEvent',
@@ -109,3 +121,15 @@ integrationTest.describe('marking a topo as lost', () => {
     },
   );
 });
+
+const getInventoryItemEvents = async (
+  supabase: SupabaseClient<Database>,
+  inventoryItemId: InventoryItemId,
+): Promise<InventoryItemEvent[]> => {
+  const { data } = await supabase
+    .from('InventoryItemEvents')
+    .select('*')
+    .eq('item_id', inventoryItemId)
+    .throwOnError();
+  return data.map(mapInventoryItemEvent);
+};

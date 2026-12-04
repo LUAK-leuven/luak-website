@@ -8,13 +8,16 @@ import {
 } from '#shared/api/rest/topo';
 import { aRandomRentalItemId } from '#test/builders/rental';
 import { anUnsavedRentalItem } from '#test/builders/RentalItem';
-import { anUnsavedTopo } from '#test/builders/topo';
+import {
+  aNewTopoForExistingRentalItem,
+  aNewTopoWithNewRentalItem,
+} from '#test/builders/topo';
 import type { TestDao } from '#test/testDao';
 import { integrationTest } from '#test/vitest/fixtures';
 
 const addFullTopo = (testDao: TestDao) =>
   testDao.addTopo({
-    ...anUnsavedTopo({
+    ...aNewTopoForExistingRentalItem({
       title: 'Mapping topo',
       authors: ['Marc Bott', 'Jane Doe'],
       condition: TopoCondition.good,
@@ -31,7 +34,7 @@ const addFullTopo = (testDao: TestDao) =>
 
 const addMinimalTopo = (testDao: TestDao) =>
   testDao.addTopo({
-    ...anUnsavedTopo({
+    ...aNewTopoForExistingRentalItem({
       title: 'Minimal topo',
       authors: [],
       condition: TopoCondition.good,
@@ -160,7 +163,7 @@ integrationTest(
     const rentalItemId = await rentalItemRepo().create(anUnsavedRentalItem());
 
     const topoId = await topoRepo().createForExistingRentalItem(
-      anUnsavedTopo({
+      aNewTopoForExistingRentalItem({
         rentalItemId,
         title: 'A new topo',
         authors: ['Me'],
@@ -194,7 +197,7 @@ integrationTest(
   }) => {
     const create = async () =>
       await topoRepo().createForExistingRentalItem(
-        anUnsavedTopo({
+        aNewTopoForExistingRentalItem({
           rentalItemId: aRandomRentalItemId(),
         }),
       );
@@ -206,7 +209,7 @@ integrationTest(
 );
 
 integrationTest(
-  'createForExistingRentalItem - throws when the UnsavedTopoIs invalid',
+  'createForExistingRentalItem - throws when the UnsavedTopo is invalid',
   async ({
     services: {
       prodServices: { topoRepo },
@@ -235,14 +238,11 @@ integrationTest(
   'createWithNewRentalItem - inserts a new record in Inventory and Topos tables',
   async ({
     services: {
-      prodServices: { topoRepo, rentalItemRepo, topoService },
+      prodServices: { topoRepo, topoService },
     },
   }) => {
-    const rentalItemId = await rentalItemRepo().create(anUnsavedRentalItem());
-
     const { topoId } = await topoRepo().createWithNewRentalItem(
-      anUnsavedTopo({
-        rentalItemId,
+      aNewTopoWithNewRentalItem({
         title: 'A new topo',
         authors: ['Me'],
         yearPublished: 2012,
@@ -274,7 +274,7 @@ integrationTest(
     },
   }) => {
     await topoRepo().createWithNewRentalItem(
-      anUnsavedTopo({
+      aNewTopoWithNewRentalItem({
         title: createTitle('A new topo'),
         yearPublished: createYearPublished(2012),
       }),
@@ -282,15 +282,40 @@ integrationTest(
 
     const create = async () =>
       await topoRepo().createWithNewRentalItem(
-        anUnsavedTopo({
+        aNewTopoWithNewRentalItem({
           title: createTitle('A new topo'),
           yearPublished: createYearPublished(2012),
         }),
       );
 
-    // TODO: map to custom error for duplicate rental item name
+    // TODO: LUAK-44 map to custom error for duplicate rental item name
     await expect(create).rejects.toThrow(
       'duplicate key value violates unique constraint "unique_rental_item_name"',
     );
+  },
+);
+
+integrationTest(
+  'createWithNewRentalItem - throws when the UnsavedTopo is invalid',
+  async ({
+    services: {
+      prodServices: { topoRepo },
+    },
+  }) => {
+    const create = async () =>
+      await topoRepo().createWithNewRentalItem({
+        title: createTitle('A new topo'),
+        authors: [],
+        yearPublished: createYearPublished(2012),
+        condition: TopoCondition.asGoodAsNew,
+        typesOfClimbing: [],
+        placeInLibrary: createPlaceInLibrary('Belgium'),
+        details: undefined,
+        languages: [],
+        countries: [],
+        tags: [],
+      });
+
+    await expect(create).rejects.toThrow(new Error('Invalid topo'));
   },
 );

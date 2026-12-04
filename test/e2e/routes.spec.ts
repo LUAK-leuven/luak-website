@@ -37,7 +37,7 @@ const accessGraph: {
       unauthenticated: 'redirect',
       nonMember: 'abort',
       unpaidMembership: 'abort',
-      paidLastYear: 'allow', // TODO: I guess we want to allow this.
+      paidLastYear: 'allow',
       paidMembership: 'allow',
       boardMember: 'allow',
     },
