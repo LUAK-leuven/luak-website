@@ -174,3 +174,55 @@ BEGIN
   return v_inventory_item_id;
 END;$function$
 ;
+
+create or replace function "public"."create_topo_with_rental_item" (
+  p_rental_item_name text,
+  p_title text,
+  p_authors text[],
+  p_countries text[],
+  p_year_published int2,
+  p_condition topo_condition,
+  p_types_of_climbing text[],
+  p_tags text[],
+  p_place_in_library text,
+  p_details text,
+  p_languages text[]
+)
+returns JSON
+language plpgsql
+as $function$
+declare
+  v_inventory_item_id uuid;
+  v_rental_item_id uuid;
+begin
+  -- Validation for rental item
+  if p_rental_item_name is null then
+    raise exception 'Rental item name cannot be null';
+  end if;
+
+  -- Rental Item Row
+  insert into "public"."RentalItems" ("name", "deposit_fee", "item_type")
+  values (p_rental_item_name, 500, 'topo')
+  returning "id" into v_rental_item_id;
+
+  -- Inventory Row
+  v_inventory_item_id := create_topo(
+    v_rental_item_id,
+    p_title,
+    p_authors,
+    p_countries,
+    p_year_published,
+    p_condition,
+    p_types_of_climbing,
+    p_tags,
+    p_place_in_library,
+    p_details,
+    p_languages
+  );
+
+  return json_build_object(
+        'r_inventory_item_id', v_inventory_item_id,
+        'r_rental_item_id', v_rental_item_id
+    );
+end;$function$
+;

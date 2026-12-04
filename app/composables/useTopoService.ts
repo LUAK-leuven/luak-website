@@ -1,15 +1,9 @@
-import { createDepositFee } from '#shared/api/rest/rental';
-import {
-  createRentalItemName,
-  RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
 import type { UnsavedTopo } from '#shared/api/rest/topo';
 import { serviceBuilder } from '#shared/serviceBuilder';
 
 export const useTopoService = () => {
   const supabase = useSupabaseClient();
-  const { topoRepo: topoRepository, rentalItemRepo: rentalItemRepository } =
-    serviceBuilder(supabase);
+  const { topoRepo: topoRepository } = serviceBuilder(supabase);
 
   const getDistinctTopoLibraryValues = async () =>
     await useRequiredAsyncData('distinctTopoLibraryValues', async () => {
@@ -19,16 +13,7 @@ export const useTopoService = () => {
   const saveNewTopo = async (topo: Omit<UnsavedTopo, 'rentalItemId'>) => {
     console.log('Saving new topo:', topo);
 
-    const rentalItemId = await rentalItemRepository().create({
-      name: createRentalItemName(
-        `${topo.title} (${topo.yearPublished.toFixed()})`,
-      ),
-      depositFee: createDepositFee(500),
-      type: RentalItemType.topo,
-    });
-
-    await topoRepository().create({
-      rentalItemId,
+    await topoRepository().createWithNewRentalItem({
       title: topo.title,
       authors: topo.authors,
       countries: topo.countries,

@@ -533,6 +533,22 @@ export type Database = {
         };
         Returns: string;
       };
+      create_topo_with_rental_item: {
+        Args: {
+          p_authors: string[];
+          p_condition: Database['public']['Enums']['topo_condition'];
+          p_countries: string[];
+          p_details: string;
+          p_languages: string[];
+          p_place_in_library: string;
+          p_rental_item_name: string;
+          p_tags: string[];
+          p_title: string;
+          p_types_of_climbing: string[];
+          p_year_published: number;
+        };
+        Returns: Json;
+      };
       edit_rental: {
         Args: {
           p_comments: string;

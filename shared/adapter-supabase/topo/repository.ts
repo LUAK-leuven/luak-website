@@ -1,7 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { object as zodObject, string as zodString } from 'zod';
 
 import * as InventoryTable from '#shared/adapter-supabase/inventory/InventoryTable';
 import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repository';
+import {
+  createRentalItemId,
+  type RentalItemId,
+} from '#shared/api/rest/rental/rentalItem';
 import {
   type ExistingTopoLibraryValues,
   type PlaceInLibrary,
@@ -25,6 +30,7 @@ import {
   createYearPublished,
 } from '#shared/api/rest/topo';
 import type { TopoRepository } from '#shared/domain/topo/repository';
+import { createRentalItemNameForTopo } from '#shared/domain/topo/topo';
 import type { Database } from '#shared/types/database.types';
 
 type TopoRow = Database['public']['Tables']['Topos']['Row'];
@@ -52,7 +58,7 @@ export class SupabaseTopoRepository implements TopoRepository {
     return data.map(mapTopo);
   }
 
-  async create(topo: UnsavedTopo): Promise<TopoId> {
+  async createForExistingRentalItem(topo: UnsavedTopo): Promise<TopoId> {
     const validation = unsavedTopoSchema.safeParse(topo);
     if (validation.error)
       throw new Error('Invalid topo', { cause: validation.error });
@@ -75,6 +81,41 @@ export class SupabaseTopoRepository implements TopoRepository {
       .throwOnError();
 
     return createTopoId(data);
+  }
+
+  async createWithNewRentalItem(
+    topo: Omit<UnsavedTopo, 'rentalItemId'>,
+  ): Promise<{ topoId: TopoId; rentalItemId: RentalItemId }> {
+    // TODO LUAK-44
+    // const validation = unsavedTopoSchema.safeParse(topo);
+    // if (validation.error)
+    //   throw new Error('Invalid topo', { cause: validation.error });
+
+    const { data } = await this.supabaseClient
+      .rpc('create_topo_with_rental_item', {
+        p_rental_item_name: createRentalItemNameForTopo(
+          topo.title,
+          topo.yearPublished,
+        ),
+        p_title: topo.title,
+        p_authors: topo.authors,
+        p_countries: topo.countries,
+        p_year_published: topo.yearPublished,
+        p_condition: mapTopoConditionToDb(topo.condition),
+        p_types_of_climbing: topo.typesOfClimbing,
+        p_tags: topo.tags,
+        p_place_in_library: topo.placeInLibrary,
+        // @ts-expect-error: type generation doesn't work for nullable function types
+        p_details: topo.details ?? null,
+        p_languages: topo.languages,
+      })
+      .throwOnError();
+
+    const result = parseCreateTopoWithRentalItem(data);
+    return {
+      topoId: createTopoId(result.r_inventory_item_id),
+      rentalItemId: createRentalItemId(result.r_rental_item_id),
+    };
   }
 
   async getDistinctTopoLibraryValues(): Promise<ExistingTopoLibraryValues> {
@@ -195,3 +236,10 @@ const mapTopo = (
     amount: mapInventoryAmount(topo.Inventory),
   };
 };
+
+const create_topo_with_rental_item_ReturnSchema = zodObject({
+  r_inventory_item_id: zodString(),
+  r_rental_item_id: zodString(),
+});
+const parseCreateTopoWithRentalItem = (data: unknown) =>
+  create_topo_with_rental_item_ReturnSchema.parse(data);

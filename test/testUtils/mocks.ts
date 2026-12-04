@@ -8,7 +8,8 @@ export const topoRepositoryMock = (
 ): TopoRepository => ({
   getDetails: unused,
   getTopoLibrary: unused,
-  create: unused,
+  createForExistingRentalItem: unused,
+  createWithNewRentalItem: unused,
   getDistinctTopoLibraryValues: unused,
   ...overrides,
 });
