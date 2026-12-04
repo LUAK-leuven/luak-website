@@ -7,7 +7,9 @@
   }>();
 </script>
 <template>
-  <p class="text-center">A new topo or a copy of an existing one?</p>
+  <p class="text-center" data-testId="topo-new-or-existing-description">
+    A new topo or a copy of an existing one?
+  </p>
 
   <Choose
     :choices="[
