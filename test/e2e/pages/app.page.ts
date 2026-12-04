@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
+import { BoardSectionPage } from '#test/e2e/pages/board/BoardSection.page';
 import { ForgotPasswordPage } from '#test/e2e/pages/forgot-password.page';
 import { LoginPage } from '#test/e2e/pages/login.page';
 import { ProfileOverviewPage } from '#test/e2e/pages/profile/overview.page';
@@ -11,10 +12,6 @@ export class AppPage {
 
   constructor(private readonly page: Page) {
     this.toastMessage = page.getByTestId('toast').first();
-  }
-
-  toastAt(index: number): Locator {
-    return this.page.getByTestId('toast').nth(index);
   }
 
   readonly toMyProfile = async () =>
@@ -40,4 +37,7 @@ export class AppPage {
     await expect(profilePage.hiUserName).toBeVisible();
     return profilePage;
   }
+
+  readonly toBoardSection = async () =>
+    await BoardSectionPage.navigate(this.page);
 }

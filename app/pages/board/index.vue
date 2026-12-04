@@ -79,7 +79,9 @@
         </template>
       </ActionCard>
 
-      <ActionCard image="rimpfischhorn-allalinhorn.jpg">
+      <ActionCard
+        image="rimpfischhorn-allalinhorn.jpg"
+        data-testId="add-inventory-item-card">
         <template #title>
           <span class="text-primary inline">⊕</span> Add a new item
         </template>

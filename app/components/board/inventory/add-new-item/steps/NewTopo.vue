@@ -14,6 +14,7 @@
     createYearPublished,
     TopoCondition,
   } from '#shared/api/rest/topo';
+  import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
   import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
   import TopoConditionField from '~/components/board/inventory/add-new-item/steps/new-topo/TopoCondition.vue';
   import VeeValidateArrayInput from '~/components/board/inventory/add-new-item/VeeValidateArrayInput.vue';
@@ -39,7 +40,7 @@
     countries: yup
       .array()
       .of(nonEmptyString('Country'))
-      .length(1, 'At least one country is required')
+      .min(1, 'At least one country is required')
       .required(),
     yearPublished: yup
       .number()
@@ -97,7 +98,12 @@
         emit('next');
       } catch (error) {
         console.error('Error saving new topo:', error);
-        showToast('error', 'Error saving new topo');
+        if (error instanceof DuplicateRentalItemNameException)
+          showToast(
+            'error',
+            "A topo with this title and publication year already exists. Use the 'existing topo' flow to add a new copy instead.",
+          );
+        else showToast('error', 'Error saving new topo.');
       }
     },
     (errors) => {
@@ -106,34 +112,43 @@
   );
 </script>
 <template>
-  <form class="w-full" @submit="onSubmit">
+  <form class="w-full" data-testId="new-topo-form" @submit="onSubmit">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 mb-3">
-      <TextField label="Title *" name="title" placeholder="Grimper a Beez" />
+      <TextField
+        label="Title *"
+        name="title"
+        placeholder="Grimper a Beez"
+        data-testId="title" />
       <NumberField
         label="Publication year *"
         placeholder=""
-        name="yearPublished" />
+        name="yearPublished"
+        data-testId="year-published" />
 
       <VeeValidateArrayInput
         name="authors"
         :existing-values="[]"
         label="Authors"
-        :create-value="createAuthor" />
+        :create-value="createAuthor"
+        data-testId="authors" />
       <SelectCountry
-        :existing-countries="distinctTopoLibraryValues.countries" />
+        :existing-countries="distinctTopoLibraryValues.countries"
+        data-testId="countries" />
 
-      <TopoConditionField />
+      <TopoConditionField data-testId="topo-condition" />
       <VeeValidateArrayInput
         name="typesOfClimbing"
         :existing-values="distinctTopoLibraryValues.typesOfClimbing"
         label="Types of climbing *"
-        :create-value="createClimbingType" />
+        :create-value="createClimbingType"
+        data-testId="typesOfClimbing" />
 
       <VeeValidateArrayInput
         name="tags"
         :existing-values="[]"
         label="Tags"
-        :create-value="createTag" />
+        :create-value="createTag"
+        data-testId="tags" />
       <Select
         :default-option="undefined"
         :disabled-option="createPlaceInLibrary('Place in Library')"
@@ -144,18 +159,21 @@
           ])
         "
         label="Place in Library *"
-        name="placeInLibrary" />
+        name="placeInLibrary"
+        data-testId="place-in-library" />
 
       <TextArea
         label="Details"
         name="details"
-        placeholder="Enter details here" />
+        placeholder="Enter details here"
+        data-testId="details" />
 
       <VeeValidateArrayInput
         name="languages"
         :existing-values="distinctTopoLibraryValues.languages"
         label="Languages *"
-        :create-value="createLanguage" />
+        :create-value="createLanguage"
+        data-testId="languages" />
     </div>
     <Button class="btn btn-primary" type="submit"> Submit </Button>
   </form>

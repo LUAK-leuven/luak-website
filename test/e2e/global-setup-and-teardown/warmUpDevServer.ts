@@ -1,7 +1,6 @@
 import { chromium, type Page } from '@playwright/test';
 
 const warmUpRoutes = ['/', '/login', '/board/rentals/form'];
-const quietPeriodMs = 500;
 const pageTimeoutMs = 30_000;
 const maxReloadsPerPage = 5;
 
@@ -14,7 +13,6 @@ async function loadUntilStable(page: Page, route: string) {
   for (let attempt = 0; attempt <= maxReloadsPerPage; attempt++) {
     const loadsBefore = loads;
     await page.waitForLoadState('networkidle', { timeout: pageTimeoutMs });
-    await page.waitForTimeout(quietPeriodMs);
     if (loads === loadsBefore) return;
   }
   throw new Error(

@@ -11,6 +11,6 @@
   <VeeValidateArrayInput
     name="countries"
     :existing-values="existingCountries"
-    label="Country *"
+    label="Countries *"
     :create-value="createCountry" />
 </template>
