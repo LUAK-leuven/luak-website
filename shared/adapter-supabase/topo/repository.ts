@@ -31,7 +31,10 @@ import {
   createTopoId,
   createYearPublished,
 } from '#shared/api/rest/topo';
-import type { TopoRepository } from '#shared/domain/topo/repository';
+import {
+  DuplicateRentalItemNameException,
+  type TopoRepository,
+} from '#shared/domain/topo/repository';
 import { createRentalItemNameForTopo } from '#shared/domain/topo/topo';
 import type { Database } from '#shared/types/database.types';
 
@@ -94,12 +97,15 @@ export class SupabaseTopoRepository implements TopoRepository {
     if (validation.error)
       throw new Error('Invalid topo', { cause: validation.error });
 
-    const { data } = await this.supabaseClient
-      .rpc('create_topo_with_rental_item', {
-        p_rental_item_name: createRentalItemNameForTopo(
-          topo.title,
-          topo.yearPublished,
-        ),
+    const rentalItemName = createRentalItemNameForTopo(
+      topo.title,
+      topo.yearPublished,
+    );
+
+    const { data, error } = await this.supabaseClient.rpc(
+      'create_topo_with_rental_item',
+      {
+        p_rental_item_name: rentalItemName,
         p_title: topo.title,
         p_authors: topo.authors,
         p_countries: topo.countries,
@@ -111,8 +117,15 @@ export class SupabaseTopoRepository implements TopoRepository {
         // @ts-expect-error: type generation doesn't work for nullable function types
         p_details: topo.details ?? null,
         p_languages: topo.languages,
-      })
-      .throwOnError();
+      },
+    );
+
+    if (error) {
+      if (error.message === 'Duplicate rental item name') {
+        throw new DuplicateRentalItemNameException(rentalItemName);
+      }
+      throw error;
+    }
 
     const result = parseCreateTopoWithRentalItem(data);
     return {

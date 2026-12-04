@@ -70,21 +70,21 @@ export class TestDao {
       title: createTitle(`Test topo - ${dayjs().toISOString()}`),
     });
 
-    const result = await this.topoRepository.createWithNewRentalItem({
-      ...defaultTopo,
-      ...args,
-    });
-
-    let topoId: TopoId = result.topoId;
-    await repeat((args.amount ?? 1) - 1, async () => {
-      topoId = await this.topoRepository.createForExistingRentalItem({
+    const { topoId, rentalItemId } =
+      await this.topoRepository.createWithNewRentalItem({
         ...defaultTopo,
         ...args,
-        rentalItemId: result.rentalItemId,
+      });
+
+    await repeat((args.amount ?? 1) - 1, async () => {
+      await this.topoRepository.createForExistingRentalItem({
+        ...defaultTopo,
+        ...args,
+        rentalItemId,
       });
     });
 
-    return { topoId: topoId, rentalItemId: result.rentalItemId };
+    return { topoId, rentalItemId };
   };
 
   readonly cleanupGeneratedData = async (after: Dayjs) => {

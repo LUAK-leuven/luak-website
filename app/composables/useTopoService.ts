@@ -1,4 +1,4 @@
-import type { NewTopoForExistingRentalItem } from '#shared/api/rest/topo';
+import type { NewTopoWithNewRentalItem } from '#shared/api/rest/topo';
 import { serviceBuilder } from '#shared/serviceBuilder';
 
 export const useTopoService = () => {
@@ -10,9 +10,7 @@ export const useTopoService = () => {
       return await topoRepository().getDistinctTopoLibraryValues();
     });
 
-  const saveNewTopo = async (
-    topo: Omit<NewTopoForExistingRentalItem, 'rentalItemId'>,
-  ) => {
+  const saveNewTopo = async (topo: NewTopoWithNewRentalItem) => {
     console.log('Saving new topo:', topo);
 
     await topoRepository().createWithNewRentalItem({
