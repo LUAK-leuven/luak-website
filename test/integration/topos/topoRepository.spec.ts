@@ -6,6 +6,7 @@ import {
   createYearPublished,
   TopoCondition,
 } from '#shared/api/rest/topo';
+import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
 import { aRandomRentalItemId } from '#test/builders/rental';
 import { anUnsavedRentalItem } from '#test/builders/RentalItem';
 import {
@@ -280,7 +281,7 @@ integrationTest(
       }),
     );
 
-    const create = async () =>
+    const createTopo = async () =>
       await topoRepo().createWithNewRentalItem(
         aNewTopoWithNewRentalItem({
           title: createTitle('A new topo'),
@@ -288,10 +289,7 @@ integrationTest(
         }),
       );
 
-    // TODO: LUAK-44 map to custom error for duplicate rental item name
-    await expect(create).rejects.toThrow(
-      'duplicate key value violates unique constraint "unique_rental_item_name"',
-    );
+    await expect(createTopo).rejects.toThrow(DuplicateRentalItemNameException);
   },
 );
 

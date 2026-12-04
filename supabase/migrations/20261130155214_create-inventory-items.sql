@@ -200,6 +200,11 @@ begin
     raise exception 'Rental item name cannot be null';
   end if;
 
+  -- Verify that the rental item name doesn't already exist
+  if exists (select 1 from "public"."RentalItems" where "name" = p_rental_item_name) then
+    raise exception 'Duplicate rental item name';
+  end if;
+
   -- Rental Item Row
   insert into "public"."RentalItems" ("name", "deposit_fee", "item_type")
   values (p_rental_item_name, 500, 'topo')

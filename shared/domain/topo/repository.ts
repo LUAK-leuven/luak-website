@@ -1,4 +1,7 @@
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import type {
+  RentalItemId,
+  RentalItemName,
+} from '#shared/api/rest/rental/rentalItem';
 import type {
   ExistingTopoLibraryValues,
   NewTopoForExistingRentalItem,
@@ -19,4 +22,11 @@ export interface TopoRepository {
   ): Promise<{ topoId: TopoId; rentalItemId: RentalItemId }>;
 
   getDistinctTopoLibraryValues(): Promise<ExistingTopoLibraryValues>;
+}
+
+export class DuplicateRentalItemNameException extends Error {
+  constructor(rentalItemName: RentalItemName) {
+    super(`Rental item with name '${rentalItemName}' already exists`);
+    this.name = 'DuplicateRentalItemNameError';
+  }
 }
