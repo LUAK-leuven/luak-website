@@ -6,8 +6,8 @@ import type { RentalId } from '#shared/api/rest/rental';
 import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import {
   createTitle,
+  type NewTopoWithNewRentalItem,
   type TopoId,
-  type UnsavedTopo,
 } from '#shared/api/rest/topo';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
@@ -15,7 +15,7 @@ import type { TopoRepository } from '#shared/domain/topo/repository';
 import type { Database } from '#shared/types/database.types';
 import type { UnsavedRental } from '#shared/types/rental';
 import { repeat } from '#shared/utils/utils';
-import { anUnsavedTopo } from '#test/builders/topo';
+import { aNewTopoWithNewRentalItem } from '#test/builders/topo';
 import type { RentalService } from '~/services/rentalService';
 
 export class TestDao {
@@ -60,14 +60,13 @@ export class TestDao {
     });
   };
 
-  // TODO LUAK-44: insert topos atomically with rental items
   readonly addTopo = async (
-    args: Partial<Omit<UnsavedTopo, 'rentalItemId'> & { amount: number }> = {},
+    args: Partial<NewTopoWithNewRentalItem & { amount: number }> = {},
   ): Promise<{ topoId: TopoId; rentalItemId: RentalItemId }> => {
     const amount = args.amount ?? 1;
     if (amount <= 0) throw new Error(`Invalid amount: ${amount.toFixed()}`);
 
-    const defaultTopo = anUnsavedTopo({
+    const defaultTopo = aNewTopoWithNewRentalItem({
       title: createTitle(`Test topo - ${dayjs().toISOString()}`),
     });
 

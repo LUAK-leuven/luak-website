@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { object as zodObject, string as zodString } from 'zod';
 
+import { mapContactInfo } from '#shared/adapter-supabase/rental/repository';
 import { createGearItemId } from '#shared/api/rest/gear';
 import {
   createDepositFee,
@@ -235,7 +235,7 @@ export const rentalSummaryFromDb = (args: RentalSummaryVo): RentalSummary => {
 type RentalDetailsVo = Awaited<ReturnType<RentalService['getRental']>>;
 
 export const rentalDetailsFromDb = (args: RentalDetailsVo): RentalDetails => {
-  const contactInfo: ContactInfo = contactInfoFromDb(args);
+  const contactInfo: ContactInfo = mapContactInfo(args);
 
   return new RentalDetails({
     id: createRentalId(args.id),
@@ -273,52 +273,6 @@ export const publicRentalDetailsFromDb = (
     paymentMethod: args.payment_method,
   });
 };
-
-export const contactInfoFromDb = (args: {
-  member: {
-    first_name: string;
-    last_name: string;
-    email?: string;
-    phone_number?: string | null;
-  } | null;
-  contact_info: string | null;
-}): ContactInfo => {
-  if (args.member) return contactInfoFromMember(args.member);
-  if (args.contact_info) return contactInfoFromJsonString(args.contact_info);
-  return {
-    fullName: 'Failed to get contact info',
-    email: undefined,
-    phoneNumber: undefined,
-  };
-};
-
-const contactInfoFromMember = (member: {
-  first_name: string;
-  last_name: string;
-  email?: string;
-  phone_number?: string | null;
-}): ContactInfo => {
-  return {
-    fullName: getFullName(member),
-    email: member.email,
-    phoneNumber: member.phone_number ?? undefined,
-  };
-};
-
-const contactInfoFromJsonString = (jsonString: string): ContactInfo => {
-  const parsed = contactInfoSchema.parse(JSON.parse(jsonString));
-  return {
-    fullName: parsed.fullName,
-    email: parsed.email,
-    phoneNumber: parsed.phoneNumber,
-  };
-};
-
-const contactInfoSchema = zodObject({
-  fullName: zodString().nonempty(),
-  email: zodString().nonempty().optional(),
-  phoneNumber: zodString().nonempty().optional(),
-});
 
 type RentalItemDb = {
   rented_amount: number;

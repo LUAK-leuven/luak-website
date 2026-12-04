@@ -19,7 +19,6 @@ export const inventoryRepositoryMock = (
 ): InventoryRepository => ({
   getInventoryDetails: unused,
   getGearItem: unused,
-  getInventoryItemEvents: unused,
   getRetirements: unused,
   create: unused,
   ...overrides,

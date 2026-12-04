@@ -32,7 +32,6 @@ import {
   foldInventoryItemEvents,
   type GearInventoryRecord,
   type GearItemRecord,
-  type InventoryItemId,
 } from '#shared/domain/inventory/InventoryItem';
 import type { InventoryRepository } from '#shared/domain/inventory/repository';
 import type { Database } from '#shared/types/database.types';
@@ -64,18 +63,6 @@ export class SupabaseInventoryRepository implements InventoryRepository {
       .single()
       .throwOnError();
     return mapGearItem(data);
-  }
-
-  // TODO only used for tests
-  async getInventoryItemEvents(
-    inventoryItemId: InventoryItemId,
-  ): Promise<InventoryItemEvent[]> {
-    const { data } = await this.supabaseClient
-      .from('InventoryItemEvents')
-      .select('*')
-      .eq('item_id', inventoryItemId)
-      .throwOnError();
-    return data.map(mapInventoryItemEvent);
   }
 
   async getRetirements(): Promise<GearRetirementInfo[]> {

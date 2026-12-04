@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { object as zodObject, string as zodString } from 'zod';
 
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
 import * as RentedItems from '#shared/adapter-supabase/rental/RentedItemsTable';
@@ -10,6 +11,7 @@ import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import type { RentalForItem } from '#shared/domain/rental/rental';
 import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { Database } from '#shared/types/database.types';
+import { getFullName } from '~/services/userService';
 
 export class SupabaseRentalRepository implements RentalRepository {
   constructor(private readonly supabaseClient: SupabaseClient<Database>) {}
@@ -45,34 +47,51 @@ export const mapRental = (rental: {
 }): RentalForItem => ({
   id: createRentalId(rental.Rentals.id),
   rentedAmount: outstandingAmountOf(rental),
-  memberName: createRentalMemberName(getMemberName(rental.Rentals)),
+  memberName: createRentalMemberName(mapContactInfo(rental.Rentals).fullName),
 });
 
-const getMemberName = (rental: {
-  member: { first_name: string; last_name: string } | null;
+export const mapContactInfo = (args: {
+  member: {
+    first_name: string;
+    last_name: string;
+    email?: string;
+    phone_number?: string | null;
+  } | null;
   contact_info: string | null;
-}): string => {
-  if (rental.member) {
-    return `${rental.member.first_name} ${rental.member.last_name}`;
-  }
-
-  if (rental.contact_info) {
-    try {
-      // TODO: Use proper schema validation for contact info.
-      const contact: unknown = JSON.parse(rental.contact_info);
-      if (
-        typeof contact === 'object' &&
-        contact !== null &&
-        'fullName' in contact &&
-        typeof contact.fullName === 'string' &&
-        contact.fullName
-      ) {
-        return contact.fullName;
-      }
-    } catch (e) {
-      console.error('Failed to parse contact info:', e);
-    }
-  }
-
-  return 'Failed to get contact info';
+}): ContactInfo => {
+  if (args.member) return contactInfoFromMember(args.member);
+  if (args.contact_info) return contactInfoFromJsonString(args.contact_info);
+  return {
+    fullName: 'Failed to get contact info',
+    email: undefined,
+    phoneNumber: undefined,
+  };
 };
+
+const contactInfoFromMember = (member: {
+  first_name: string;
+  last_name: string;
+  email?: string;
+  phone_number?: string | null;
+}): ContactInfo => {
+  return {
+    fullName: getFullName(member),
+    email: member.email,
+    phoneNumber: member.phone_number ?? undefined,
+  };
+};
+
+const contactInfoFromJsonString = (jsonString: string): ContactInfo => {
+  const parsed = contactInfoSchema.parse(JSON.parse(jsonString));
+  return {
+    fullName: parsed.fullName,
+    email: parsed.email,
+    phoneNumber: parsed.phoneNumber,
+  };
+};
+
+const contactInfoSchema = zodObject({
+  fullName: zodString().nonempty(),
+  email: zodString().nonempty().optional(),
+  phoneNumber: zodString().nonempty().optional(),
+});

@@ -9,13 +9,15 @@ import {
 } from '#shared/api/rest/rental/rentalItem';
 import {
   type ExistingTopoLibraryValues,
+  type NewTopoForExistingRentalItem,
+  newTopoForExistingRentalItemSchema,
+  type NewTopoWithNewRentalItem,
+  newTopoWithNewRentalItemSchema,
   type PlaceInLibrary,
   TopoCondition,
   type TopoDetails,
   type TopoId,
   type TopoLibraryItem,
-  type UnsavedTopo,
-  unsavedTopoSchema,
 } from '#shared/api/rest/topo';
 import {
   createAuthor,
@@ -58,8 +60,10 @@ export class SupabaseTopoRepository implements TopoRepository {
     return data.map(mapTopo);
   }
 
-  async createForExistingRentalItem(topo: UnsavedTopo): Promise<TopoId> {
-    const validation = unsavedTopoSchema.safeParse(topo);
+  async createForExistingRentalItem(
+    topo: NewTopoForExistingRentalItem,
+  ): Promise<TopoId> {
+    const validation = newTopoForExistingRentalItemSchema.safeParse(topo);
     if (validation.error)
       throw new Error('Invalid topo', { cause: validation.error });
 
@@ -84,12 +88,11 @@ export class SupabaseTopoRepository implements TopoRepository {
   }
 
   async createWithNewRentalItem(
-    topo: Omit<UnsavedTopo, 'rentalItemId'>,
+    topo: NewTopoWithNewRentalItem,
   ): Promise<{ topoId: TopoId; rentalItemId: RentalItemId }> {
-    // TODO LUAK-44
-    // const validation = unsavedTopoSchema.safeParse(topo);
-    // if (validation.error)
-    //   throw new Error('Invalid topo', { cause: validation.error });
+    const validation = newTopoWithNewRentalItemSchema.safeParse(topo);
+    if (validation.error)
+      throw new Error('Invalid topo', { cause: validation.error });
 
     const { data } = await this.supabaseClient
       .rpc('create_topo_with_rental_item', {
