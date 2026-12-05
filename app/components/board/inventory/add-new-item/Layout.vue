@@ -1,18 +1,35 @@
 <script setup lang="ts">
-  import PreviousButton from '~/components/board/inventory/add-new-item/PreviousButton.vue';
-  import Progress from '~/components/board/inventory/add-new-item/Progress.vue';
-  import type { Step } from '~/utils/board/inventory/add-new-item/Step';
+  import ProgressComponent from '~/components/board/inventory/add-new-item/Progress.vue';
+  import Button from '~/components/shared/Button.vue';
+  import type {
+    Progress,
+    Step,
+    StepId,
+  } from '~/utils/board/inventory/add-new-item/Step';
+  import { steps } from '~/utils/board/inventory/add-new-item/Step';
 
-  const step = defineModel<Step>('step', { required: true });
+  defineProps<{
+    progress: Progress;
+    previous: StepId | undefined;
+  }>();
+
+  const emit = defineEmits<{
+    updateStep: [Step];
+  }>();
 </script>
 <template>
   <FullPageCard title="Add a new item">
-    <Progress :progress="step.progress" />
+    <ProgressComponent :progress="progress" />
 
     <div class="pt-6 flex flex-col w-full items-center">
       <slot />
 
-      <PreviousButton v-model:step="step" />
+      <div v-if="previous" class="flex flex-row justify-between w-full">
+        <Button class="btn" @click="emit('updateStep', steps[previous])">
+          Previous
+        </Button>
+        <slot name="next" />
+      </div>
     </div>
   </FullPageCard>
 </template>

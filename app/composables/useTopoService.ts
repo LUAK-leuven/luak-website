@@ -13,7 +13,7 @@ export const useTopoService = () => {
   const saveNewTopo = async (topo: NewTopoWithNewRentalItem) => {
     console.log('Saving new topo:', topo);
 
-    await topoRepository().createWithNewRentalItem({
+    return await topoRepository().createWithNewRentalItem({
       title: topo.title,
       authors: topo.authors,
       countries: topo.countries,
