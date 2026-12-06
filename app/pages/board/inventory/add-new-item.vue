@@ -2,6 +2,7 @@
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import ChooseItemType from '~/components/board/inventory/add-new-item/steps/ChooseItemType.vue';
   import GearNewOrExisting from '~/components/board/inventory/add-new-item/steps/GearNewOrExisting.vue';
+  import NewGear from '~/components/board/inventory/add-new-item/steps/NewGear.vue';
   import NewTopo from '~/components/board/inventory/add-new-item/steps/NewTopo.vue';
   import SelectExistingRentalItem from '~/components/board/inventory/add-new-item/steps/SelectExistingRentalItem.vue';
   import TopoNewOrExisting from '~/components/board/inventory/add-new-item/steps/TopoNewOrExisting.vue';
@@ -16,6 +17,7 @@
   <GearNewOrExisting v-else-if="stepId === 'GearNewOrExisting'" />
   <NewTopo v-else-if="stepId === 'NewTopo'" />
   <SelectExistingRentalItem v-else-if="stepId === 'SelectExistingRentalItem'" />
+  <NewGear v-else-if="NewGear" />
   <WIP v-else-if="stepId === 'WIP'" />
   <Layout v-else current-step="InvalidStepId">
     <p>Error: Unknown step</p>

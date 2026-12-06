@@ -7,6 +7,7 @@ const stepIds = [
   'GearNewOrExisting',
   'NewTopo',
   'SelectExistingRentalItem',
+  'NewGear',
   'WIP',
   'InvalidStepId',
 ] as const;
@@ -50,6 +51,12 @@ export const steps = {
     id: 'SelectExistingRentalItem',
     progress: 3,
     previous: 'GearNewOrExisting',
+  },
+
+  NewGear: {
+    id: 'NewGear',
+    progress: 4,
+    previous: 'SelectExistingRentalItem',
   },
 
   WIP: {

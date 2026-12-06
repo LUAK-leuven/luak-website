@@ -7,6 +7,7 @@
   } from '#shared/api/rest/rental/rentalItem';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
+  import Button from '~/components/shared/Button.vue';
   import { useSteps } from '~/composables/board/inventory/add-new-item/useSteps';
 
   type RentalItem = { id: RentalItemId; name: RentalItemName };
@@ -31,10 +32,13 @@
 
   const filteredItems = (searchQuery: string | undefined) =>
     data.value?.filter(({ name }) => search(name, searchQuery));
+
   const { stepId } = useSteps();
 
-  const onSelectItem = (item: RentalItem) => {
-    stepId.value = 'WIP';
+  const selectedItem = ref<RentalItem>();
+
+  const nextStep = () => {
+    stepId.value = 'NewGear';
   };
 </script>
 
@@ -46,12 +50,25 @@
       placeholder="Search ..."
       :options-provider="filteredItems"
       :error-message="error?.message"
-      @on-select="onSelectItem">
+      :selected-item="selectedItem"
+      @on-select="selectedItem = $event">
       <template #item="{ data: rentalItem }">
-        <p class="px-3 py-2 m-0 rounded-md w-full shadow-sm">
+        <span class="px-3 py-2 m-0 rounded-md w-full shadow-sm">
           {{ rentalItem.name }}
-        </p>
+        </span>
+      </template>
+      <template #selected-item="{ item }">
+        <span class="badge badge-neutral">{{ item.name }}</span>
       </template>
     </SearchableSelect>
+
+    <template #next>
+      <Button
+        class="btn btn-primary"
+        :disabled="selectedItem === undefined"
+        @click="nextStep">
+        Next
+      </Button>
+    </template>
   </Layout>
 </template>

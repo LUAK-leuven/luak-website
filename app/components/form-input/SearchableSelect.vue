@@ -86,7 +86,9 @@
       :class="{ 'bg-gray-300': disable, 'input-error': errorMessage }"
       data-testId="searchable-select-input-field">
       <span v-if="hidden && selectedItem !== undefined" class="label w-max">
-        <slot name="item" :data="selectedItem" />
+        <slot name="selected-item" :item="selectedItem">
+          <slot name="item" :data="selectedItem" />
+        </slot>
       </span>
       <SharedInputText
         v-model="textValue"
