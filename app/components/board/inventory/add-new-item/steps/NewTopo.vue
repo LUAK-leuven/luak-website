@@ -25,12 +25,7 @@
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import Button from '~/components/shared/Button.vue';
   import { useTopoService } from '~/composables/useTopoService';
-  import { type Step, steps } from '~/utils/board/inventory/add-new-item/Step';
   import { nonEmptyString } from '~/utils/yup';
-
-  const emit = defineEmits<{
-    updateStep: [Step];
-  }>();
 
   const topoService = useTopoService();
   const distinctTopoLibraryValues =
@@ -114,10 +109,7 @@
   );
 </script>
 <template>
-  <Layout
-    :progress="steps.NewTopo.progress"
-    :previous="steps.NewTopo.previous"
-    @update-step="emit('updateStep', $event)">
+  <Layout current-step="NewTopo">
     <form
       id="new-topo-form"
       class="w-full"

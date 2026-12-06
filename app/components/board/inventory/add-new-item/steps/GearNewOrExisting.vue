@@ -2,17 +2,9 @@
   import Choose from '~/components/board/inventory/add-new-item/Choose.vue';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import GearNewOrExistingExtraInfo from '~/components/board/inventory/add-new-item/steps/GearNewOrExistingExtraInfo.vue';
-  import { type Step, steps } from '~/utils/board/inventory/add-new-item/Step';
-
-  const emit = defineEmits<{
-    updateStep: [Step];
-  }>();
 </script>
 <template>
-  <Layout
-    :progress="steps.GearNewOrExisting.progress"
-    :previous="steps.GearNewOrExisting.previous"
-    @update-step="emit('updateStep', $event)">
+  <Layout current-step="GearNewOrExisting">
     <div class="py-6 flex flex-col w-full items-center">
       <p class="text-center">
         Select an existing
@@ -34,10 +26,12 @@
       </div>
       <Choose
         :choices="[
-          { label: 'Create new', nextStep: steps.WIP },
-          { label: 'Select existing', nextStep: steps.WIP },
-        ]"
-        @select-step="emit('updateStep', $event)" />
+          { label: 'Create new', nextStep: 'WIP' },
+          {
+            label: 'Select existing',
+            nextStep: 'SelectExistingRentalItem',
+          },
+        ]" />
     </div>
   </Layout>
 </template>

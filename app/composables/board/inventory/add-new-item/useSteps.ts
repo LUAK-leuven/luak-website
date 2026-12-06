@@ -1,9 +1,17 @@
-import type { Step } from '~/utils/board/inventory/add-new-item/Step';
+import {
+  type StepId,
+  stepIdSchema,
+} from '~/utils/board/inventory/add-new-item/Step';
 
-export const useSteps = (args: { initialValue: Step }) => {
-  const step = ref<Step>(args.initialValue);
+export const useSteps = () => {
+  const stepId = useUrlState<StepId>('step', (value) => {
+    const result = stepIdSchema.safeParse(value);
+    if (result.success) return result.data;
+    console.warn('Invalid stepId: ', value);
+    return 'InvalidStepId';
+  });
 
   return {
-    step,
+    stepId,
   };
 };

@@ -1,9 +1,18 @@
-export type StepId =
-  | 'ChooseItemType'
-  | 'TopoNewOrExisting'
-  | 'GearNewOrExisting'
-  | 'NewTopo'
-  | 'WIP';
+import type { infer as ZodInfer } from 'zod';
+import { enum as zodEnum } from 'zod';
+
+const stepIds = [
+  'ChooseItemType',
+  'TopoNewOrExisting',
+  'GearNewOrExisting',
+  'NewTopo',
+  'SelectExistingRentalItem',
+  'WIP',
+  'InvalidStepId',
+] as const;
+export const stepIdSchema = zodEnum(stepIds);
+export type StepId = ZodInfer<typeof stepIdSchema>;
+
 export type Progress = 1 | 2 | 3 | 4 | 5;
 
 type BaseStep = {
@@ -37,9 +46,21 @@ export const steps = {
     previous: 'TopoNewOrExisting',
   },
 
+  SelectExistingRentalItem: {
+    id: 'SelectExistingRentalItem',
+    progress: 3,
+    previous: 'GearNewOrExisting',
+  },
+
   WIP: {
     id: 'WIP',
     progress: 5,
+    previous: 'ChooseItemType',
+  },
+
+  InvalidStepId: {
+    id: 'InvalidStepId',
+    progress: 1,
     previous: 'ChooseItemType',
   },
 } as const satisfies Record<StepId, BaseStep>;

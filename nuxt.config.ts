@@ -136,6 +136,7 @@ export default defineNuxtConfig({
   sentry: {
     org: 'luak-si',
     project: 'javascript-nuxt',
+    enabled: Boolean(process.env.ENABLE_SENTRY ?? true),
   },
 
   sourcemap: {
