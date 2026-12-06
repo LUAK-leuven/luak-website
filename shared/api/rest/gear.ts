@@ -21,6 +21,7 @@ import type {
 import type { AvailableAmount } from '#shared/api/rest/rental/availability';
 import {
   type OutstandingAmount,
+  type RentalItemId,
   rentalItemIdSchema,
   type RentalItemName,
   type TotalAmount as RentalItemTotalAmount,
@@ -122,6 +123,7 @@ export type GearRetirementInfo = {
   name: RentalItemName;
   amount: InventoryItemTotalAmount;
   retirementDate: RetirementDate;
+  rentalItemId: RentalItemId;
 };
 
 export const unsavedGearItemSchema = zodObject({

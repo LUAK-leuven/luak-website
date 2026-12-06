@@ -24,7 +24,7 @@
     :data="data"
     :is-loading="pending"
     :error="error?.message"
-    :back-to="{ name: 'board-inventory' }">
+    :back-to="undefined">
     <div class="flex flex-row flex-wrap justify-between gap-3">
       <span data-testId="gearItem-amount">
         Available: {{ gearItems.availableAmount }} /

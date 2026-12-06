@@ -23,7 +23,7 @@
 </script>
 <template>
   <FullPageCard :title="title">
-    <BackButton v-if="backTo" class="absolute top-10 left-10" :to="backTo" />
+    <BackButton class="absolute top-10 left-10" :to="backTo" />
 
     <PagesWithLazyResource
       v-slot="{ data: data_ }"

@@ -24,6 +24,7 @@ import {
 } from '#shared/api/rest/inventory';
 import { createDepositFee } from '#shared/api/rest/rental';
 import {
+  createRentalItemId,
   createRentalItemName,
   type RentalItemName,
 } from '#shared/api/rest/rental/rentalItem';
@@ -72,7 +73,7 @@ export class SupabaseInventoryRepository implements InventoryRepository {
         `
           id, production_date, purchase_date, lifespan,
           ${InventoryTable.table}!inner (
-            RentalItems!inner(name),
+            RentalItems!inner(id, name),
             ${InventoryTable.events},
             ${InventoryTable.amount}
           )
@@ -169,6 +170,7 @@ const mapGearRetirementInfo = (item: {
   lifespan: number;
   Inventory: {
     RentalItems: {
+      id: string;
       name: string;
     };
   } & InventoryTable.InventoryEntity;
@@ -191,6 +193,7 @@ const mapGearRetirementInfo = (item: {
       productionDate,
       lifeSpan,
     }),
+    rentalItemId: createRentalItemId(item.Inventory.RentalItems.id),
   };
 };
 
