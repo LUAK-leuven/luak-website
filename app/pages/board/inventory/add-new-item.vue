@@ -5,7 +5,7 @@
   import NewTopo from '~/components/board/inventory/add-new-item/steps/NewTopo.vue';
   import SelectExistingRentalItem from '~/components/board/inventory/add-new-item/steps/SelectExistingRentalItem.vue';
   import TopoNewOrExisting from '~/components/board/inventory/add-new-item/steps/TopoNewOrExisting.vue';
-  import WIP from '~/components/board/inventory/add-new-item/WIP.vue';
+  import WIP from '~/components/board/inventory/add-new-item/steps/WIP.vue';
   import { useSteps } from '~/composables/board/inventory/add-new-item/useSteps';
 
   const { stepId } = useSteps();

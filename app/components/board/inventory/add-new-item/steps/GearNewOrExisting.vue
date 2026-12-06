@@ -5,7 +5,7 @@
 </script>
 <template>
   <Layout current-step="GearNewOrExisting">
-    <div class="py-6 flex flex-col w-full items-center">
+    <div class="flex flex-col w-full items-center">
       <p class="text-center">
         Select an existing
         <em>rental item</em> for which you want to add a new

@@ -4,6 +4,6 @@
 
 <template>
   <Layout current-step="WIP">
-    <p class="my-3 text-lg">🚧 Work in progress... 🚧</p>
+    <p class="text-lg">🚧 Work in progress... 🚧</p>
   </Layout>
 </template>

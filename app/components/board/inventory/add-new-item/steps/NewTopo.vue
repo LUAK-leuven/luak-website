@@ -115,7 +115,7 @@
       class="w-full"
       data-testId="new-topo-form"
       @submit="onSubmit">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 mb-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2">
         <TextField
           label="Title *"
           name="title"

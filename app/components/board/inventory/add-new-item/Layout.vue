@@ -20,13 +20,15 @@
   <FullPageCard title="Add a new item">
     <ProgressComponent :progress="progress" />
 
-    <div class="pt-6 flex flex-col w-full items-center">
+    <div
+      class="mt-6 flex flex-col w-full items-center"
+      :class="{ 'mb-6': previous !== undefined }">
       <slot />
+    </div>
 
-      <div v-if="previous" class="flex flex-row justify-between w-full">
-        <Button class="btn" @click="stepId = previous"> Previous </Button>
-        <slot name="next" />
-      </div>
+    <div v-if="previous" class="flex flex-row justify-between w-full">
+      <Button class="btn" @click="stepId = previous"> Previous </Button>
+      <slot name="next" />
     </div>
   </FullPageCard>
 </template>
