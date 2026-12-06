@@ -9,7 +9,6 @@
     <input id="my-drawer-3" class="drawer-toggle" type="checkbox" />
 
     <div class="drawer-content flex flex-col min-w-0">
-      <!-- Navbar -->
       <div class="flex justify-center top-3 z-40 w-full fixed">
         <div class="navbar bg-base-200 w-11/12 rounded-xl">
           <div class="flex-1">
@@ -38,7 +37,7 @@
     </div>
 
     <div
-      class="tooltip tooltip-left fixed bottom-4 end-4 z-50"
+      class="tooltip tooltip-left fixed bottom-4 end-4 z-50 lg:hidden"
       data-tip="Board Section">
       <NuxtLink
         v-if="user.permissions.boardSection"

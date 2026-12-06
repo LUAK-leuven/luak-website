@@ -94,7 +94,7 @@
         </ul>
       </details>
     </li>
-    <li v-if="user.permissions.boardSection">
+    <li v-if="user.permissions.boardSection" class="hidden lg:block">
       <NuxtLink :to="{ name: 'board' }"> Board Section </NuxtLink>
     </li>
     <li>
