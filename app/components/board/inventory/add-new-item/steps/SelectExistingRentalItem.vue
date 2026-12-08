@@ -8,6 +8,7 @@
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
   import Button from '~/components/shared/Button.vue';
+  import { useRentalItemId } from '~/composables/board/inventory/add-new-item/steps/useRentalItemId';
   import { useSteps } from '~/composables/board/inventory/add-new-item/useSteps';
 
   type RentalItem = { id: RentalItemId; name: RentalItemName };
@@ -34,10 +35,16 @@
     data.value?.filter(({ name }) => search(name, searchQuery));
 
   const { stepId } = useSteps();
+  const { rentalItemId } = useRentalItemId();
 
   const selectedItem = ref<RentalItem>();
 
   const nextStep = () => {
+    if (selectedItem.value === undefined) {
+      console.error('No rental item selected');
+      return;
+    }
+    rentalItemId.value = selectedItem.value.id;
     stepId.value = 'NewGear';
   };
 </script>

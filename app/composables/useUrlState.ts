@@ -1,19 +1,15 @@
+import { useRouteQuery } from '@vueuse/router';
+
 export const useUrlState = <T extends QueryParam>(
   key: string,
   parse: (x: QueryParam) => T,
 ) => {
-  const router = useRouter();
-  const route = useRoute();
-
-  const data = computed({
-    get: () => parse(route.query[key]),
-    set: (value: T) => {
-      void router.replace({
-        name: route.name,
-        query: { ...route.query, [key]: value },
-      });
+  const data = useRouteQuery(key, undefined, {
+    transform: {
+      get: (x) => {
+        return parse(x);
+      },
     },
   });
-
   return data;
 };

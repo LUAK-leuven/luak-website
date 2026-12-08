@@ -17,7 +17,7 @@
   <GearNewOrExisting v-else-if="stepId === 'GearNewOrExisting'" />
   <NewTopo v-else-if="stepId === 'NewTopo'" />
   <SelectExistingRentalItem v-else-if="stepId === 'SelectExistingRentalItem'" />
-  <NewGear v-else-if="NewGear" />
+  <NewGear v-else-if="stepId === 'NewGear'" />
   <WIP v-else-if="stepId === 'WIP'" />
   <Layout v-else current-step="InvalidStepId">
     <p>Error: Unknown step</p>

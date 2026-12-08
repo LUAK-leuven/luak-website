@@ -5,6 +5,7 @@ import {
 
 export const useSteps = () => {
   const stepId = useUrlState<StepId>('step', (value) => {
+    if (value === undefined) return 'ChooseItemType';
     const result = stepIdSchema.safeParse(value);
     if (result.success) return result.data;
     console.warn('Invalid stepId: ', value);
