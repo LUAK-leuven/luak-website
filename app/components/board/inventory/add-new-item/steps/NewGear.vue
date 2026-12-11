@@ -2,6 +2,7 @@
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
+  import YearMonthField from '~/components/form-input/vee-validate/YearMonthField.vue';
   import Button from '~/components/shared/Button.vue';
   import { useRentalItemId } from '~/composables/board/inventory/add-new-item/steps/useRentalItemId';
 
@@ -31,6 +32,10 @@
           name="quantity"
           placeholder="1"
           data-testId="quantity" />
+
+        <YearMonthField label="Purchase date *" name="purchaseDate" />
+
+        <YearMonthField label="Production date" name="productionDate" />
       </div>
     </form>
 

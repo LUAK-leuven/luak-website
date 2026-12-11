@@ -15,6 +15,7 @@ permissions:
   - { action: shell, resource: "wc *", effect: allow }
   - { action: shell, resource: "find *", effect: allow }
   - { action: shell, resource: "echo *", effect: allow }
+  - { action: shell, resource: "cat *", effect: allow }
 
   - { action: shell, resource: "mkdir* .tmp/debug/*", effect: allow }
   - { action: shell, resource: "cp *", effect: allow }
@@ -24,12 +25,16 @@ permissions:
   - { action: shell, resource: "node --version", effect: allow }
 
   - { action: shell, resource: "yarn typecheck *", effect: allow }
+  - { action: shell, resource: "yarn -s typecheck *", effect: allow }
   - { action: shell, resource: "yarn lint*", effect: allow }
+  - { action: shell, resource: "yarn -s lint*", effect: allow }
   - { action: shell, resource: "yarn test*", effect: allow }
   - { action: shell, resource: "yarn prettier *", effect: allow }
+  - { action: shell, resource: "yarn -s prettier *", effect: allow }
   - { action: shell, resource: "yarn vitest *", effect: allow }
   - { action: shell, resource: "yarn playwright *", effect: allow }
   - { action: shell, resource: "yarn eslint *", effect: allow }
+  - { action: shell, resource: "yarn -s eslint *", effect: allow }
   - { action: shell, resource: "yarn supabase status", effect: allow }
   - { action: shell, resource: "yarn supabase --version", effect: allow }
   - { action: shell, resource: "yarn sb:start", effect: allow }
@@ -52,7 +57,6 @@ permissions:
   - { action: shell, resource: "* /*", effect: ask}
   - { action: shell, resource: "* ../*", effect: ask}
   - { action: shell, resource: "* ~/*", effect: ask}
-  - { action: shell, resource: "*node_modules*", effect: ask}
 
   - { action: edit, resource: ".opencode/**", effect: deny }
   - { action: edit, resource: "AGENTS.md", effect: deny }

@@ -8,10 +8,10 @@
 
   const model = defineModel<number | undefined>();
 
-  function setModel(value: string | null) {
+  const setModel = (value: string | null) => {
     if (value === null || value === '') model.value = undefined;
     else model.value = +value;
-  }
+  };
 </script>
 
 <template>

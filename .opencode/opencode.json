@@ -27,9 +27,7 @@
       "action": "webfetch",
       "resource": "https://refactoring.guru/*",
       "effect": "allow"
-    },
-
-    { "action": "shell", "resource": "cat *", "effect": "deny" }
+    }
   ],
   "policies": [
     {
