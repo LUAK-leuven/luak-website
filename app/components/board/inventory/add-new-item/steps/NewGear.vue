@@ -4,9 +4,9 @@
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import YearMonthField from '~/components/form-input/vee-validate/YearMonthField.vue';
   import Button from '~/components/shared/Button.vue';
-  import { useRentalItemId } from '~/composables/board/inventory/add-new-item/steps/useRentalItemId';
+  import { useRentalItem } from '~/composables/board/inventory/add-new-item/steps/useRentalItem';
 
-  const { rentalItemId } = useRentalItemId();
+  const { rentalItemId, itemName, error } = await useRentalItem().get();
 
   const onSubmit = () => {
     console.log('Submitting new gear with rental item ID:', rentalItemId.value);
@@ -15,32 +15,42 @@
 
 <template>
   <Layout current-step="NewGear">
-    <form
-      id="new-gear-form"
-      class="w-full"
-      data-testId="new-gear-form"
-      @submit.prevent="onSubmit">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2">
-        <TextField
-          label="Description/details"
-          name="description"
-          placeholder="Petzl Attache"
-          data-testId="description" />
+    <p v-if="itemName === undefined"><b>Error:</b> {{ error?.message }}</p>
+    <template v-else>
+      <h2>{{ itemName }}</h2>
+      <form
+        id="new-gear-form"
+        class="w-full"
+        data-testId="new-gear-form"
+        @submit.prevent="onSubmit">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2">
+          <TextField
+            label="Description/details"
+            name="description"
+            placeholder="Petzl Attache"
+            data-testId="description" />
 
-        <NumberField
-          label="Quantity *"
-          name="quantity"
-          placeholder="1"
-          data-testId="quantity" />
+          <NumberField
+            label="Quantity *"
+            name="quantity"
+            placeholder="1"
+            data-testId="quantity" />
 
-        <YearMonthField label="Purchase date *" name="purchaseDate" />
+          <YearMonthField label="Purchase date *" name="purchaseDate" />
 
-        <YearMonthField label="Production date" name="productionDate" />
-      </div>
-    </form>
+          <YearMonthField label="Production date" name="productionDate" />
+
+          <NumberField label="Lifespan (in years) *" name="lifespan" />
+        </div>
+      </form>
+    </template>
 
     <template #next>
-      <Button class="btn btn-primary" type="submit" form="new-gear-form">
+      <Button
+        v-if="itemName !== undefined"
+        class="btn btn-primary"
+        type="submit"
+        form="new-gear-form">
         Submit
       </Button>
     </template>
