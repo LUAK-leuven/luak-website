@@ -1,11 +1,20 @@
 <script setup lang="ts">
   import dayjs from 'dayjs';
   import {
+    type InferType as YupInfer,
     number as yupNumber,
     object as yupObject,
     string as yupString,
   } from 'yup';
 
+  import {
+    createDetails,
+    createLifeSpanInYears,
+    createProductionDate,
+    createPurchaseDate,
+  } from '#shared/api/rest/gear';
+  import { createInitialAmount } from '#shared/api/rest/inventory';
+  import { createRentalItemId } from '#shared/api/rest/rental/rentalItem';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
@@ -13,6 +22,7 @@
   import Button from '~/components/shared/Button.vue';
   import { useRentalItem } from '~/composables/board/inventory/add-new-item/steps/useRentalItem';
 
+  const { show: showToast } = useToast();
   const { rentalItemId, itemName, error } = await useRentalItem().get();
 
   const yearMonthSchema = yupObject({
@@ -23,24 +33,75 @@
       .required('Year is required'),
     month: yupNumber().integer().min(1).max(12).required('Month is required'),
   }).default(undefined);
+  type YupYearMonth = YupInfer<typeof yearMonthSchema>;
 
   const newGearSchema = yupObject({
+    rentalItemId: yupString().uuid().required('Rental item ID is required'),
     description: yupString(),
     quantity: yupNumber().integer().min(1).required('Quantity is required'),
     purchaseDate: yearMonthSchema
       .required('Purchase date is required')
       .default({ year: dayjs().year(), month: dayjs().month() + 1 }),
-    productionDate: yearMonthSchema,
+    productionDate: yearMonthSchema.optional(),
     lifespan: yupNumber().integer().min(0).required('Lifespan is required'),
   });
 
-  const { handleSubmit, values } = useForm({
+  const { handleSubmit, values, setValues } = useForm({
     validationSchema: toTypedSchema(newGearSchema),
   });
 
-  const onSubmit = handleSubmit(() => {
-    console.log('Submitting new gear with rental item ID:', rentalItemId.value);
-  });
+  watch(
+    rentalItemId,
+    (newId) => {
+      if (newId !== undefined) setValues({ rentalItemId: newId });
+    },
+    { immediate: true },
+  );
+
+  const gearService = useGearService();
+
+  const toDate = (value: YupYearMonth): string => {
+    return dayjs(`${value.year.toFixed()}-${value.month.toFixed()}-01`).format(
+      'YYYY-MM-DD',
+    );
+  };
+
+  const onSubmit = handleSubmit(
+    async ({
+      rentalItemId,
+      description,
+      quantity,
+      purchaseDate,
+      productionDate,
+      lifespan,
+    }) => {
+      try {
+        await gearService.saveGearItem({
+          rentalItemId: createRentalItemId(rentalItemId),
+          details: createDetails(description ?? ''),
+          amount: createInitialAmount(quantity),
+          purchaseDate: createPurchaseDate(toDate(purchaseDate)),
+          productionDate: productionDate
+            ? createProductionDate(toDate(productionDate))
+            : undefined,
+          lifeSpan: createLifeSpanInYears(lifespan),
+        });
+
+        showToast('success', 'New gear saved successfully');
+
+        await navigateTo({
+          name: 'board-gear-id',
+          params: { id: rentalItemId },
+        });
+      } catch (error) {
+        console.error('Error submitting new gear:', error);
+        showToast('error', 'Error saving new gear.');
+      }
+    },
+    ({ errors }) => {
+      console.log('Validation errors:', errors);
+    },
+  );
 </script>
 
 <template>
