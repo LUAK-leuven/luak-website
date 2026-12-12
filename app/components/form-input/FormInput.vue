@@ -19,6 +19,9 @@
   <div class="form-control w-full">
     <div v-if="label" class="label">
       <span class="label-text">{{ label }}</span>
+      <span v-if="$slots['label-text-alt']" class="label-text-alt">
+        <slot name="label-text-alt" />
+      </span>
     </div>
     <label
       class="input input-bordered w-full flex items-center"

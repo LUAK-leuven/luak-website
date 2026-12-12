@@ -29,6 +29,9 @@
 
 <template>
   <FormInput :label="label" :error="error" :disabled="disabled" :round="round">
+    <template #label-text-alt>
+      <slot name="label-text-alt" />
+    </template>
     <slot name="label-start" />
     <SharedInputNumber
       v-model="model"

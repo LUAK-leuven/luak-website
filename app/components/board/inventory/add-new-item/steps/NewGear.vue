@@ -1,4 +1,11 @@
 <script setup lang="ts">
+  import dayjs from 'dayjs';
+  import {
+    number as yupNumber,
+    object as yupObject,
+    string as yupString,
+  } from 'yup';
+
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
@@ -8,9 +15,32 @@
 
   const { rentalItemId, itemName, error } = await useRentalItem().get();
 
-  const onSubmit = () => {
+  const yearMonthSchema = yupObject({
+    year: yupNumber()
+      .integer()
+      .min(1900)
+      .max(dayjs().year(), 'Year cannot be in the future')
+      .required('Year is required'),
+    month: yupNumber().integer().min(1).max(12).required('Month is required'),
+  }).default(undefined);
+
+  const newGearSchema = yupObject({
+    description: yupString(),
+    quantity: yupNumber().integer().min(1).required('Quantity is required'),
+    purchaseDate: yearMonthSchema
+      .required('Purchase date is required')
+      .default({ year: dayjs().year(), month: dayjs().month() + 1 }),
+    productionDate: yearMonthSchema,
+    lifespan: yupNumber().integer().min(0).required('Lifespan is required'),
+  });
+
+  const { handleSubmit, values } = useForm({
+    validationSchema: toTypedSchema(newGearSchema),
+  });
+
+  const onSubmit = handleSubmit(() => {
     console.log('Submitting new gear with rental item ID:', rentalItemId.value);
-  };
+  });
 </script>
 
 <template>
@@ -40,9 +70,18 @@
 
           <YearMonthField label="Production date" name="productionDate" />
 
-          <NumberField label="Lifespan (in years) *" name="lifespan" />
+          <NumberField label="Lifespan (in years) *" name="lifespan">
+            <template #label-text-alt>
+              <div
+                class="tooltip tooltip-left sm:tooltip-top"
+                data-tip="Setting the lifespan to '0' means the item has no (or indefinite) lifespan">
+                <span class="material-symbols-outlined"> info </span>
+              </div>
+            </template>
+          </NumberField>
         </div>
       </form>
+      <pre>{{ values }}</pre>
     </template>
 
     <template #next>

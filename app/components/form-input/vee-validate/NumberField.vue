@@ -38,5 +38,8 @@
     <template #label-end>
       <slot name="label-end" />
     </template>
+    <template #label-text-alt>
+      <slot name="label-text-alt" />
+    </template>
   </NumberField>
 </template>
