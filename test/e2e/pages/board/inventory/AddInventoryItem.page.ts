@@ -1,7 +1,58 @@
+import { navigateTo } from '#test/e2e/fixtures';
 import type { Locator, Page } from '@playwright/test';
+import type { StepId } from '~/utils/board/inventory/add-new-item/Step';
+import type { RentalItemId } from '~~/shared/api/rest/rental/rentalItem';
 
 export class AddInventoryItemPage {
-  readonly topoNewOrExistingDescription: Locator;
+  static readonly path = '/board/inventory/add-new-item';
+
+  constructor(private readonly page: Page) {}
+
+  readonly chooseGear = async () => {
+    await this.page.getByRole('button', { name: 'gear' }).click();
+    return new GearNewOrExisting(this.page);
+  };
+
+  readonly chooseTopo = async () => {
+    await this.page.getByRole('button', { name: 'topo' }).click();
+    return new TopoNewOrExisting(this.page);
+  };
+
+  navigateToStep(step: 'NewTopo'): Promise<NewTopo>;
+  async navigateToStep(step: StepId, rentalItemId?: RentalItemId) {
+    let url = `${AddInventoryItemPage.path}?step=${step}`;
+    if (rentalItemId !== undefined) {
+      url += `&rentalItemId=${rentalItemId}`;
+    }
+    await navigateTo(this.page, url);
+
+    switch (step) {
+      case 'NewTopo':
+        return new NewTopo(this.page);
+      default:
+        return;
+    }
+  }
+}
+
+class TopoNewOrExisting {
+  readonly description: Locator;
+
+  constructor(private readonly page: Page) {
+    this.description = page.getByTestId('topo-new-or-existing-description');
+  }
+
+  readonly chooseNewTopo = async () => {
+    await this.page.getByRole('button', { name: 'New topo' }).click();
+    return new NewTopo(this.page);
+  };
+
+  readonly chooseExisting = async () => {
+    await this.page.getByRole('button', { name: 'Existing copy' }).click();
+  };
+}
+
+export class NewTopo {
   readonly newTopoForm: Locator;
 
   private readonly titleField: Locator;
@@ -16,9 +67,6 @@ export class AddInventoryItemPage {
   private readonly languagesField: Locator;
 
   constructor(private readonly page: Page) {
-    this.topoNewOrExistingDescription = page.getByTestId(
-      'topo-new-or-existing-description',
-    );
     this.newTopoForm = page.getByTestId('new-topo-form');
 
     this.titleField = this.newTopoForm.getByTestId('title');
@@ -32,22 +80,6 @@ export class AddInventoryItemPage {
     this.detailsField = this.newTopoForm.getByTestId('details');
     this.languagesField = this.newTopoForm.getByTestId('languages');
   }
-
-  readonly chooseGear = async () => {
-    await this.page.getByRole('button', { name: 'gear' }).click();
-    return new GearNewOrExisting(this.page);
-  };
-
-  readonly chooseTopo = async () => {
-    await this.page.getByRole('button', { name: 'topo' }).click();
-    return new TopoNewOrExisting(this.page);
-  };
-
-  readonly selectTopoNewOrExisting = async (
-    choice: 'Existing copy' | 'New topo',
-  ): Promise<void> => {
-    await this.page.getByRole('button', { name: choice }).click();
-  };
 
   readonly fillNewTopoForm = async (
     args: Partial<{
@@ -121,10 +153,6 @@ export class AddInventoryItemPage {
   readonly submit = async (): Promise<void> => {
     await this.page.getByRole('button', { name: 'Submit' }).click();
   };
-}
-
-class TopoNewOrExisting {
-  constructor(private readonly page: Page) {}
 }
 
 class GearNewOrExisting {

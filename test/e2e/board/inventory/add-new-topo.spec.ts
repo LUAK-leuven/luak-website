@@ -6,34 +6,41 @@ import {
   RentalItemType,
 } from '#shared/api/rest/rental/rentalItem';
 import { authStateFile, test } from '#test/e2e/fixtures';
-import type { AddInventoryItemPage } from '#test/e2e/pages/board/inventory/AddInventoryItem.page';
+import {
+  AddInventoryItemPage,
+  type NewTopo,
+} from '#test/e2e/pages/board/inventory/AddInventoryItem.page';
 
-const newTopoTest = test.extend<{ addNewTopoPage: AddInventoryItemPage }>({
-  // eslint-disable-next-line no-empty-pattern
-  storageState: async ({}, use) => {
-    await use(authStateFile('boardMember'));
+test.use({
+  storageState: authStateFile('boardMember'),
+});
+
+const newTopoTest = test.extend<{ addNewTopoStep: NewTopo }>({
+  addNewTopoStep: async ({ luakPage, page }, use) => {
+    const addInventoryItemPage = new AddInventoryItemPage(page);
+    const newTopoStep = await addInventoryItemPage.navigateToStep('NewTopo');
+
+    await expect(newTopoStep.newTopoForm).toBeVisible();
+
+    await use(newTopoStep);
   },
+});
 
-  addNewTopoPage: async ({ luakPage }, use) => {
-    const boardSectionPage = await luakPage.toBoardSection();
-    const addInventoryItemPage = await boardSectionPage.addInventoryItem();
+test('Navigate to add new topo step', async ({ luakPage }) => {
+  const boardSectionPage = await luakPage.toBoardSection();
+  const addInventoryItemPage = await boardSectionPage.addInventoryItem();
 
-    await addInventoryItemPage.chooseTopo();
-    await expect(
-      addInventoryItemPage.topoNewOrExistingDescription,
-    ).toBeVisible();
+  const topoNewOrExistingStep = await addInventoryItemPage.chooseTopo();
+  await expect(topoNewOrExistingStep.description).toBeVisible();
 
-    await addInventoryItemPage.selectTopoNewOrExisting('New topo');
-    await expect(addInventoryItemPage.newTopoForm).toBeVisible();
-
-    await use(addInventoryItemPage);
-  },
+  const newTopoStep = await topoNewOrExistingStep.chooseNewTopo();
+  await expect(newTopoStep.newTopoForm).toBeVisible();
 });
 
 newTopoTest(
   'Add a new topo to the inventory - minimal case',
-  async ({ addNewTopoPage, luakPage }) => {
-    await addNewTopoPage.fillNewTopoForm({
+  async ({ addNewTopoStep, luakPage }) => {
+    await addNewTopoStep.fillNewTopoForm({
       title: 'A minimal topo',
       publicationYear: 2024,
       placeInLibrary: 'belgie',
@@ -42,7 +49,7 @@ newTopoTest(
       typesOfClimbing: ['Multipitch'],
       languages: ['English'],
     });
-    await addNewTopoPage.submit();
+    await addNewTopoStep.submit();
 
     await expect(luakPage.toastMessage).toContainText('success');
   },
@@ -50,8 +57,8 @@ newTopoTest(
 
 newTopoTest(
   'Add a new topo to the inventory - full case',
-  async ({ addNewTopoPage, luakPage }) => {
-    await addNewTopoPage.fillNewTopoForm({
+  async ({ addNewTopoStep, luakPage }) => {
+    await addNewTopoStep.fillNewTopoForm({
       title: 'A minimal topo',
       publicationYear: 2024,
       authors: ['me', 'and', 'you'],
@@ -63,7 +70,7 @@ newTopoTest(
       details: 'This is a very interesting topo about climbing',
       languages: ['English', 'Dutch', 'German'],
     });
-    await addNewTopoPage.submit();
+    await addNewTopoStep.submit();
 
     await expect(luakPage.toastMessage).toContainText('success');
   },
@@ -72,7 +79,7 @@ newTopoTest(
 newTopoTest(
   'Add a new topo to the inventory - topo already exists',
   async ({
-    addNewTopoPage,
+    addNewTopoStep,
     luakPage,
     services: {
       prodServices: { rentalItemRepo },
@@ -84,7 +91,7 @@ newTopoTest(
       type: RentalItemType.topo,
     });
 
-    await addNewTopoPage.fillNewTopoForm({
+    await addNewTopoStep.fillNewTopoForm({
       title: 'A Topo',
       publicationYear: 2000,
       placeInLibrary: 'belgie',
@@ -93,7 +100,7 @@ newTopoTest(
       typesOfClimbing: ['Multipitch'],
       languages: ['English'],
     });
-    await addNewTopoPage.submit();
+    await addNewTopoStep.submit();
 
     await expect(luakPage.toastMessage).toContainText(
       "A topo with this title and publication year already exists. Use the 'existing topo' flow to add a new copy instead.",
