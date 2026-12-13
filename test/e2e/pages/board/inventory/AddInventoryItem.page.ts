@@ -33,10 +33,14 @@ export class AddInventoryItemPage {
     this.languagesField = this.newTopoForm.getByTestId('languages');
   }
 
-  readonly chooseItemType = async (
-    itemType: 'topo' | 'gear',
-  ): Promise<void> => {
-    await this.page.getByRole('button', { name: itemType }).click();
+  readonly chooseGear = async () => {
+    await this.page.getByRole('button', { name: 'gear' }).click();
+    return new GearNewOrExisting(this.page);
+  };
+
+  readonly chooseTopo = async () => {
+    await this.page.getByRole('button', { name: 'topo' }).click();
+    return new TopoNewOrExisting(this.page);
   };
 
   readonly selectTopoNewOrExisting = async (
@@ -118,3 +122,55 @@ export class AddInventoryItemPage {
     await this.page.getByRole('button', { name: 'Submit' }).click();
   };
 }
+
+class TopoNewOrExisting {
+  constructor(private readonly page: Page) {}
+}
+
+class GearNewOrExisting {
+  readonly description;
+
+  constructor(private readonly page: Page) {
+    const thisStep = page.getByTestId('GearNewOrExisting');
+
+    this.description = thisStep.getByTestId('description');
+  }
+
+  async selectExisting(): Promise<SelectExistingRentalItem> {
+    await this.page.getByRole('button', { name: 'Select existing' }).click();
+    return new SelectExistingRentalItem(this.page);
+  }
+}
+
+class SelectExistingRentalItem {
+  private readonly selectInput: Locator;
+
+  constructor(private readonly page: Page) {
+    const thisStep = page.getByTestId('SelectExistingRentalItem');
+
+    this.selectInput = thisStep.getByTestId('searchable-select-input-field');
+  }
+
+  readonly select = async (rentalItemName: string) => {
+    await selectSearchable({
+      page: this.page,
+      inputLocator: this.selectInput,
+      placeholder: 'Search ...',
+      value: rentalItemName,
+    });
+  };
+}
+
+const selectSearchable = async (args: {
+  page: Page;
+  inputLocator?: Locator;
+  placeholder: string;
+  value: string;
+}) => {
+  const inputLocator = args.inputLocator ?? args.page;
+  await inputLocator.getByRole('textbox').fill(args.value);
+  await args.page
+    .getByTestId(`searchable-select-options-${args.placeholder}`)
+    .getByRole('button', { name: args.value })
+    .click();
+};

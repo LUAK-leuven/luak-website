@@ -18,7 +18,7 @@ const newTopoTest = test.extend<{ addNewTopoPage: AddInventoryItemPage }>({
     const boardSectionPage = await luakPage.toBoardSection();
     const addInventoryItemPage = await boardSectionPage.addInventoryItem();
 
-    await addInventoryItemPage.chooseItemType('topo');
+    await addInventoryItemPage.chooseTopo();
     await expect(
       addInventoryItemPage.topoNewOrExistingDescription,
     ).toBeVisible();

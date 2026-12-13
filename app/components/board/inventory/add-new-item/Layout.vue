@@ -17,7 +17,7 @@
   const progress = computed(() => steps[props.currentStep].progress);
 </script>
 <template>
-  <FullPageCard title="Add a new item">
+  <FullPageCard title="Add a new item" :data-testId="currentStep">
     <ProgressComponent :progress="progress" />
 
     <div

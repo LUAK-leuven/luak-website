@@ -46,7 +46,7 @@
     lifespan: yupNumber().integer().min(0).required('Lifespan is required'),
   });
 
-  const { handleSubmit, values, setValues } = useForm({
+  const { handleSubmit, setValues } = useForm({
     validationSchema: toTypedSchema(newGearSchema),
   });
 
@@ -142,7 +142,6 @@
           </NumberField>
         </div>
       </form>
-      <pre>{{ values }}</pre>
     </template>
 
     <template #next>

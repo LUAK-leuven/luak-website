@@ -6,7 +6,7 @@
 <template>
   <Layout current-step="GearNewOrExisting">
     <div class="flex flex-col w-full items-center">
-      <p class="text-center">
+      <p class="text-center" data-testId="description">
         Select an existing
         <em>rental item</em> for which you want to add a new
         <em>inventory item</em> OR create a new one.
