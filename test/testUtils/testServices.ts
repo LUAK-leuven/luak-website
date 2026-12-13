@@ -44,7 +44,15 @@ export const testServiceBuilder = useSingleton(() => {
   const rentalService = useSingleton(() => new RentalService(supabase()));
   const gearService = useSingleton(() => new GearService(supabase()));
 
-  const testDao = useSingleton(() => new TestDao(supabase(), rentalService()));
+  const testDao = useSingleton(
+    () =>
+      new TestDao(
+        supabase(),
+        rentalService(),
+        prodServiceBuilder.topoRepo(),
+        prodServiceBuilder.rentalItemRepo(),
+      ),
+  );
 
   const rentalTestRepository = useSingleton(
     () => new RentalTestRepository(prodServiceBuilder.rentalItemRepo()),

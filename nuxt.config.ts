@@ -79,7 +79,7 @@ export default defineNuxtConfig({
       branch: 'studio',
       private: true,
     },
-    dev: true,
+    dev: false,
   },
 
   supabase: {
@@ -136,6 +136,7 @@ export default defineNuxtConfig({
   sentry: {
     org: 'luak-si',
     project: 'javascript-nuxt',
+    enabled: Boolean(process.env.ENABLE_SENTRY ?? true),
   },
 
   sourcemap: {

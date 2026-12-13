@@ -7,6 +7,8 @@ Sentry.init({
   // for finer control
   tracesSampleRate: 1.0,
 
+  integrations: [Sentry.consoleIntegration({ levels: ['error', 'warn'] })],
+
   // Turns off collection of data that could identify users. Adjust per category:
   // https://docs.sentry.io/platforms/javascript/configuration/options/#dataCollection
   dataCollection: {

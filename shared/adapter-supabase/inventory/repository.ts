@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import * as Inventory from '#shared/adapter-supabase/inventory/InventoryTable';
+import * as InventoryTable from '#shared/adapter-supabase/inventory/InventoryTable';
 import {
   createDetails,
   createGearInventoryId,
@@ -8,20 +8,23 @@ import {
   createLifeSpanInYears,
   createProductionDate,
   createPurchaseDate,
+  type GearInventoryId,
   type GearItemId,
   type GearRetirementInfo,
   type LifeSpanInYears,
+  type UnsavedGearItem,
+  unsavedGearItemSchema,
 } from '#shared/api/rest/gear';
 import {
   createInitialAmount,
   createOccurredOn,
-  type InitialAmount,
   type InventoryItemEvent,
   itemEventSchema,
   type TotalAmount,
 } from '#shared/api/rest/inventory';
 import { createDepositFee } from '#shared/api/rest/rental';
 import {
+  createRentalItemId,
   createRentalItemName,
   type RentalItemName,
 } from '#shared/api/rest/rental/rentalItem';
@@ -30,36 +33,27 @@ import {
   foldInventoryItemEvents,
   type GearInventoryRecord,
   type GearItemRecord,
-  type InventoryItemId,
 } from '#shared/domain/inventory/InventoryItem';
 import type { InventoryRepository } from '#shared/domain/inventory/repository';
-import type { Database, Json } from '#shared/types/database.types';
-import { groupBy } from '#shared/utils/utils';
+import type { Database } from '#shared/types/database.types';
 
 export class SupabaseInventoryRepository implements InventoryRepository {
   constructor(private readonly supabaseClient: SupabaseClient<Database>) {}
 
   async getInventoryDetails(id: GearItemId): Promise<GearInventoryRecord[]> {
     const { data } = await this.supabaseClient
-      .from('Inventory')
+      .from(InventoryTable.table)
       .select(
-        'GearInventory(id, production_date, purchase_date, amount, details, lifespan)',
+        `
+          ${InventoryTable.id},
+          GearInventory(production_date, purchase_date, details, lifespan),
+          ${InventoryTable.amount}, ${InventoryTable.events}
+        `,
       )
       .eq('rental_item_id', id)
       .throwOnError();
 
-    const events = groupBy(
-      await this.getAllGearInventoryItemEvents(),
-      (event) => event.gearInventoryId,
-    );
-
-    return data.map((item) => {
-      if (item.GearInventory === null)
-        throw new Error('Inventory item is not linked to GearInventory item');
-      const id = createGearInventoryId(item.GearInventory.id);
-      const itemEvents = events[id] ?? [];
-      return mapGearInventoryRecord(item.GearInventory, itemEvents);
-    });
+    return data.map(mapGearInventoryRecord);
   }
 
   async getGearItem(id: GearItemId): Promise<GearItemRecord> {
@@ -72,38 +66,16 @@ export class SupabaseInventoryRepository implements InventoryRepository {
     return mapGearItem(data);
   }
 
-  async getInventoryItemEvents(
-    inventoryItemId: InventoryItemId,
-  ): Promise<InventoryItemEvent[]> {
-    const { data } = await this.supabaseClient
-      .from('InventoryItemEvents')
-      .select('*')
-      .eq('item_id', inventoryItemId)
-      .throwOnError();
-    return data.map(mapInventoryItemEvent);
-  }
-
-  async getAllGearInventoryItemEvents() {
-    const { data } = await this.supabaseClient
-      .from('InventoryItemEvents')
-      .select('item_id, occured_on, event, Inventory(GearInventory(id))')
-      .not('Inventory.GearInventory.id', 'is', null)
-      .throwOnError();
-    return data.map((item) => ({
-      gearInventoryId: createGearInventoryId(item.item_id),
-      ...mapInventoryItemEvent(item),
-    }));
-  }
-
   async getRetirements(): Promise<GearRetirementInfo[]> {
     const { data } = await this.supabaseClient
       .from('GearInventory')
       .select(
         `
-          id, production_date, purchase_date, amount, lifespan,
-          ${Inventory.table}!inner (
-            RentalItems!inner(name),
-            ${Inventory.events}
+          id, production_date, purchase_date, lifespan,
+          ${InventoryTable.table}!inner (
+            RentalItems!inner(id, name),
+            ${InventoryTable.events},
+            ${InventoryTable.amount}
           )
         `,
       )
@@ -112,29 +84,56 @@ export class SupabaseInventoryRepository implements InventoryRepository {
 
     return data.map(mapGearRetirementInfo).filter((it) => it.amount !== 0);
   }
+
+  async create(item: UnsavedGearItem): Promise<GearInventoryId> {
+    const validatedItem = unsavedGearItemSchema.safeParse(item);
+    if (!validatedItem.success)
+      throw new Error('Invalid gear item', { cause: validatedItem.error });
+
+    const { data } = await this.supabaseClient
+      .rpc('create_gear_item', {
+        p_rental_item_id: item.rentalItemId,
+        p_details: item.details,
+        p_purchase_date: item.purchaseDate,
+        // @ts-expect-error: type generation doesn't work for nullable function types
+        p_production_date: item.productionDate ?? null,
+        p_amount: item.amount,
+        p_lifespan_in_years: lifeSpanToDb(item.lifeSpan),
+      })
+      .throwOnError();
+
+    return createGearInventoryId(data);
+  }
 }
 
 const mapGearInventoryRecord = (
   item: {
     id: string;
-    production_date: string | null;
-    purchase_date: string | null;
-    amount: number;
-    details: string;
-    lifespan: number;
-  },
-  itemEvents: InventoryItemEvent[],
+    GearInventory: {
+      production_date: string | null;
+      purchase_date: string | null;
+      details: string;
+      lifespan: number;
+    } | null;
+  } & InventoryTable.InventoryEntity,
 ): GearInventoryRecord => {
-  const initialAmount = createInitialAmount(item.amount);
+  if (item.GearInventory === null)
+    throw new Error('Inventory item is not linked to GearInventory item');
   return {
     id: createGearInventoryId(item.id),
-    productionDate: mapOptional(item.production_date, createProductionDate),
-    purchaseDate: mapOptional(item.purchase_date, createPurchaseDate),
-    initialAmount,
-    amount: foldInventoryItemEvents(initialAmount, itemEvents),
-    details: createDetails(item.details),
-    events: itemEvents,
-    lifespan: mapLifeSpan(item.lifespan),
+    productionDate: mapOptional(
+      item.GearInventory.production_date,
+      createProductionDate,
+    ),
+    purchaseDate: mapOptional(
+      item.GearInventory.purchase_date,
+      createPurchaseDate,
+    ),
+    initialAmount: createInitialAmount(item.amount),
+    amount: mapInventoryAmount(item),
+    details: createDetails(item.GearInventory.details),
+    events: item.InventoryItemEvents.map(mapInventoryItemEvent),
+    lifespan: mapLifeSpan(item.GearInventory.lifespan),
   };
 };
 
@@ -168,21 +167,15 @@ const mapGearRetirementInfo = (item: {
   id: string;
   production_date: string | null;
   purchase_date: string | null;
-  amount: number;
   lifespan: number;
   Inventory: {
     RentalItems: {
+      id: string;
       name: string;
     };
-    InventoryItemEvents: {
-      event: NonNullable<Json>;
-    }[];
-  };
+  } & InventoryTable.InventoryEntity;
 }): GearRetirementInfo => {
-  const totalAmount = mapInventoryAmount({
-    initialAmount: createInitialAmount(item.amount),
-    inventoryItem: item.Inventory,
-  });
+  const totalAmount = mapInventoryAmount(item.Inventory);
 
   const productionDate = mapOptional(
     item.production_date,
@@ -200,6 +193,7 @@ const mapGearRetirementInfo = (item: {
       productionDate,
       lifeSpan,
     }),
+    rentalItemId: createRentalItemId(item.Inventory.RentalItems.id),
   };
 };
 
@@ -209,15 +203,17 @@ const _mapRentalItemName = (rentalItem: {
   return createRentalItemName(rentalItem.Inventory.RentalItems.name);
 };
 
-export const mapInventoryAmount = (args: {
-  initialAmount: InitialAmount;
-  inventoryItem: {
-    InventoryItemEvents: { event: NonNullable<Json> }[];
-  };
-}): TotalAmount => {
+const lifeSpanToDb = (lifespan: LifeSpanInYears): number => {
+  return lifespan === 'infinite' ? 0 : lifespan;
+};
+
+export const mapInventoryAmount = (
+  inventoryItem: InventoryTable.InventoryEntity,
+): TotalAmount => {
+  const initialAmount = createInitialAmount(inventoryItem.amount);
   return foldInventoryItemEvents(
-    createInitialAmount(args.initialAmount),
-    args.inventoryItem.InventoryItemEvents.map(({ event }) =>
+    createInitialAmount(initialAmount),
+    inventoryItem.InventoryItemEvents.map(({ event }) =>
       itemEventSchema.parse(event),
     ),
   );

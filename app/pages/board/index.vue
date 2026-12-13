@@ -1,8 +1,6 @@
 <script setup lang="ts"></script>
 <template>
-  <FullPageCard>
-    <template #title> Board section </template>
-
+  <FullPageCard title="Board Section">
     <div class="flex flex-wrap justify-evenly gap-5">
       <ActionCard image="IMG_20240410_125659.jpg">
         <template #title> Create Rental 🧗 </template>
@@ -77,6 +75,24 @@
             class="btn btn-secondary"
             :to="{ name: 'board-gear-retirement' }">
             When will it retire?
+          </NuxtLink>
+        </template>
+      </ActionCard>
+
+      <ActionCard
+        image="rimpfischhorn-allalinhorn.jpg"
+        data-testId="add-inventory-item-card">
+        <template #title>
+          <span class="text-primary inline">⊕</span> Add a new item
+        </template>
+        <template #description>
+          Add a new topo or gear to the inventory.
+        </template>
+        <template #actions>
+          <NuxtLink
+            class="btn btn-secondary"
+            :to="{ name: 'board-inventory-add-new-item' }">
+            Add item
           </NuxtLink>
         </template>
       </ActionCard>

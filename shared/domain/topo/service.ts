@@ -6,7 +6,5 @@ import type {
 
 export interface TopoService {
   getDetails(topoId: TopoId): Promise<TopoDetails>;
-  getTopoLibrary(options: {
-    includeOutOfStock: boolean;
-  }): Promise<TopoLibraryItem[]>;
+  getTopoLibrary(): Promise<TopoLibraryItem[]>;
 }

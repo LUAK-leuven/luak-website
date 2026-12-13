@@ -8,8 +8,8 @@
     createClimbingType,
     createCountry,
   } from '#shared/api/rest/topo';
-  import SelectableBadge from '~/components/input/SelectableBadge.vue';
-  import Text from '~/components/input/Text.vue';
+  import SelectableBadge from '~/components/form-input/SelectableBadge.vue';
+  import Text from '~/components/form-input/Text.vue';
   import SelectCountry from '~/components/topoLibrary/SelectCountry.vue';
   import { asArray } from '~/utils/QueryParams';
 
@@ -97,9 +97,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title>Topo Library</template>
-
+  <FullPageCard title="Topo Library">
     <PagesWithLazyResource
       v-slot="{ data: filteredTopos }"
       :data="filteredTopos_"

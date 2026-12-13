@@ -1,7 +1,15 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { expect } from 'vitest';
 
-import { SupabaseRentalItemRepository } from '#shared/adapter-supabase/rental/rentalItem';
+import { SupabaseRentalItemRepository } from '#shared/adapter-supabase/rental/RentalItemRepository';
+import * as RentalItemTable from '#shared/adapter-supabase/rental/RentalItemTable';
+import {
+  type RentalItemId,
+  RentalItemType,
+} from '#shared/api/rest/rental/rentalItem';
+import type { Database } from '#shared/types/database.types';
 import { aRentalInput } from '#test/builders/rental';
+import { anUnsavedRentalItem } from '#test/builders/RentalItem';
 import { integrationTest } from '#test/vitest/fixtures';
 
 integrationTest.describe('getAllRentalTopoItems', () => {
@@ -32,3 +40,40 @@ integrationTest.describe('getAllRentalTopoItems', () => {
     },
   );
 });
+
+integrationTest(
+  'create - can create a new RentalItem',
+  async ({
+    services: {
+      prodServices: { rentalItemRepo },
+      supabase,
+    },
+  }) => {
+    const rentalItem = anUnsavedRentalItem({
+      name: 'A new RentalItem',
+      depositFee: 100,
+      type: RentalItemType.gear,
+    });
+
+    const id = await rentalItemRepo().create(rentalItem);
+
+    const rentalItemFromDb = await getRentalItem(supabase(), id);
+    expect(rentalItemFromDb).toBeDefined();
+    expect(rentalItemFromDb.name).toBe(rentalItem.name);
+    expect(rentalItemFromDb.deposit_fee).toBe(rentalItem.depositFee);
+    expect(rentalItemFromDb.item_type).toBe(rentalItem.type);
+  },
+);
+
+const getRentalItem = async (
+  supabase: SupabaseClient<Database>,
+  rentalItemId: RentalItemId,
+) => {
+  const { data } = await supabase
+    .from(RentalItemTable.table)
+    .select('*')
+    .eq(RentalItemTable.id, rentalItemId)
+    .single()
+    .throwOnError();
+  return data;
+};

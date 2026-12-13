@@ -4,7 +4,7 @@
 
   import type { RentalId } from '#shared/api/rest/rental';
   import { createTopoId } from '#shared/api/rest/topo';
-  import Number from '~/components/input/NumberCompact.vue';
+  import Number from '~/components/form-input/NumberCompact.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
   import type { RentalItem } from '~/model/Rental';
 

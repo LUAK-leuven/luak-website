@@ -1,12 +1,16 @@
+import type { UnsavedGearItem } from '#shared/api/rest/gear';
 import type { RentalId } from '#shared/api/rest/rental';
 import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
+import { serviceBuilder } from '#shared/serviceBuilder';
 import { GearService } from '~/services/gearService';
 
 const GEAR = 'gear';
 
 export function useGearService() {
-  const gearService = new GearService(useSupabaseClient());
+  const supabase = useSupabaseClient();
+  const gearService = new GearService(supabase);
+  const gearRepository = serviceBuilder(supabase).inventoryRepo();
 
   const getCompositeGearItems = async () => {
     const { data, error, status } = await useLazyAsyncData(
@@ -34,8 +38,16 @@ export function useGearService() {
     };
   };
 
+  const saveGearItem = async (args: UnsavedGearItem) => {
+    const inventoryId = await gearRepository.create(args);
+    return {
+      inventoryId,
+    };
+  };
+
   return {
     getCompositeGearItems,
     markAsLost,
+    saveGearItem,
   };
 }

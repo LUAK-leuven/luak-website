@@ -2,12 +2,12 @@
   import { refDebounced } from '@vueuse/core';
 
   import RentalItemsTable from '~/components/board/inventory/RentalItemsTable.vue';
-  import Text from '~/components/input/Text.vue';
+  import Text from '~/components/form-input/Text.vue';
   import WithLazyResource from '~/components/pages/WithLazyResource.vue';
 
   const { data, status, error } = useLazyFetch('/api/inventory', {
     method: 'get',
-    query: { itemType: 'gear' },
+    query: { itemType: 'gear', includeArchived: 'true' },
   });
   const searchInput = ref<string>();
   const searchTerm = refDebounced(searchInput, 250);

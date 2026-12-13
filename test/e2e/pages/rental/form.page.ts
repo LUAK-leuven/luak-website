@@ -45,7 +45,9 @@ export class RentalFormPage {
     this.dateReturn = this.page
       .getByTestId('rental.form.dateReturn')
       .getByRole('textbox');
-    this.comments = this.page.getByTestId('rental.form.comments');
+    this.comments = this.page
+      .getByTestId('rental.form.comments')
+      .getByRole('textbox');
     this.depositFee = this.page
       .getByTestId('rental.form.depositFee')
       .getByRole('spinbutton');

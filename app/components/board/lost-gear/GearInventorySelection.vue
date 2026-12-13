@@ -6,11 +6,9 @@
     GearInventoryId,
     ProductionDate,
     PurchaseDate,
-    RetirementDate as RetirementDateType,
   } from '#shared/api/rest/gear';
   import type { TotalAmount } from '#shared/api/rest/inventory';
   import InventoryTableItem from '~/components/board/gear/inventoryTableItem.vue';
-  import RetirementDate from '~/components/board/gear/retirementDate.vue';
 
   const props = defineProps<{
     inventory: {
@@ -18,7 +16,6 @@
       details: Details;
       purchaseDate: PurchaseDate | undefined;
       productionDate: ProductionDate | undefined;
-      retirementDate: RetirementDateType;
       totalAmount: TotalAmount;
     }[];
     lostAmount: number | undefined;
@@ -42,14 +39,13 @@
 
 <template>
   <div
-    class="grid grid-cols-[auto_4fr_1fr_2fr_2fr_2fr] border rounded-sm overflow-x-scroll"
+    class="grid grid-cols-[auto_4fr_1fr_2fr_2fr] border rounded-sm overflow-x-scroll"
     data-testId="inventory-selection">
     <b class="border px-1"></b>
     <b class="border px-1">Details</b>
     <b class="border px-1">Amount</b>
     <b class="border px-1">Production date</b>
     <b class="border px-1">Purchase date</b>
-    <b class="border px-1">Retirement date</b>
     <label
       v-for="{
         id,
@@ -57,7 +53,6 @@
         totalAmount: amount,
         productionDate,
         purchaseDate,
-        retirementDate,
       } of _inventory"
       :key="id"
       class="contents"
@@ -85,11 +80,6 @@
       </InventoryTableItem>
       <InventoryTableItem :is-archived="false">
         {{ formatDate(purchaseDate) }}
-      </InventoryTableItem>
-      <InventoryTableItem :is-archived="false">
-        <RetirementDate
-          :retirement-date="retirementDate"
-          :is-archived="false" />
       </InventoryTableItem>
     </label>
   </div>

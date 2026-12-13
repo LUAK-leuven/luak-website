@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import * as yup from 'yup';
 
-  import TextField from '~/components/input/TextField.vue';
+  import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import LuakButton from '~/components/shared/Button.vue';
 
   definePageMeta({ middleware: 'unauthenticated' });

@@ -6,8 +6,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title> News </template>
+  <FullPageCard title="News">
     <NewsItem
       v-for="(newsItem, index) in data"
       :key="newsItem.path"

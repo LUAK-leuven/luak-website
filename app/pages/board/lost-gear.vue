@@ -40,9 +40,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title> Lost Gear </template>
-
+  <FullPageCard title="Lost Gear">
     <h2 class="mt-0 text-center">Rental</h2>
     <BackButton
       class="absolute top-10 left-10"

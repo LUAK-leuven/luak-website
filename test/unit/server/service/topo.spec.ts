@@ -1,17 +1,11 @@
 import { expect, test } from 'vitest';
 
-import {
-  createInitialAmount,
-  createItemArchivedAmount,
-  createItemLostAmount,
-  createOccurredOn,
-  type InventoryItemEvent,
-} from '#shared/api/rest/inventory';
+import { createTotalAmount } from '#shared/api/rest/inventory';
 import { createPlaceInLibrary } from '#shared/api/rest/topo';
 import type { TopoLibraryRecord } from '#shared/domain/topo/topo';
 import { TopoServiceImpl } from '#shared/service/topo';
-import { aRandomTopoId, aTopoLibraryRecord } from '#test/builders/topo';
-import { inventoryRepositoryMock, topoRepositoryMock } from '#test/mocks';
+import { aRandomTopoId, aTopo } from '#test/builders/topo';
+import { topoRepositoryMock } from '#test/mocks';
 
 test.describe('TopoService', () => {
   test('maps topo details and folds inventory events', async () => {
@@ -19,34 +13,16 @@ test.describe('TopoService', () => {
     const topoRepository = topoRepositoryMock({
       getDetails: () =>
         Promise.resolve(
-          aTopoLibraryRecord({
+          aTopo({
             id: topoId,
             placeInLibrary: createPlaceInLibrary('A1'),
-            amount: createInitialAmount(3),
           }),
         ),
     });
 
-    const events: InventoryItemEvent[] = [
-      {
-        eventName: 'ItemLostEvent' as const,
-        lostAmount: createItemLostAmount(1),
-        occurredOn: createOccurredOn('2026-01-01T00:00:00.000Z'),
-      },
-      {
-        eventName: 'ItemArchivedEvent' as const,
-        amount: createItemArchivedAmount(1),
-        occurredOn: createOccurredOn('2026-01-02T00:00:00.000Z'),
-      },
-    ];
-    const inventoryRepository = inventoryRepositoryMock({
-      getInventoryItemEvents: () => Promise.resolve(events),
-    });
-
-    const details = await new TopoServiceImpl(
-      topoRepository,
-      inventoryRepository,
-    ).getDetails(topoId);
+    const details = await new TopoServiceImpl(topoRepository).getDetails(
+      topoId,
+    );
 
     expect(details).toMatchObject({
       id: topoId,
@@ -55,27 +31,22 @@ test.describe('TopoService', () => {
     });
   });
 
-  test('filters out-of-stock topos when requested', async () => {
+  test('filters archived topos', async () => {
     const inStockTopoId = aRandomTopoId();
     const topoRepository = topoRepositoryMock({
       getTopoLibrary: () =>
         Promise.resolve([
-          aTopoLibraryRecord({
+          aTopo({
             id: inStockTopoId,
-            amount: createInitialAmount(1),
           }),
-          aTopoLibraryRecord({
+          aTopo({
             id: aRandomTopoId(),
-            amount: createInitialAmount(0),
+            amount: createTotalAmount(0),
           }),
         ] satisfies TopoLibraryRecord[]),
-      getAllTopoInventoryItemEvents: () => Promise.resolve({}),
     });
 
-    const topos = await new TopoServiceImpl(
-      topoRepository,
-      inventoryRepositoryMock(),
-    ).getTopoLibrary({ includeOutOfStock: false });
+    const topos = await new TopoServiceImpl(topoRepository).getTopoLibrary();
 
     expect(topos.map((topo) => topo.id)).toEqual([inStockTopoId]);
   });

@@ -58,12 +58,14 @@ const getQueryParams = async <T extends ZodType>(
     zodSchema.safeParse(data),
   );
 
-  if (!result.success)
+  if (!result.success) {
+    console.error(result.error);
     throw createError({
       status: 400,
       message: 'Invalid query parameters',
       cause: result.error,
     });
+  }
 
   return result.data;
 };

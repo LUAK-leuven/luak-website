@@ -2,10 +2,10 @@ import * as yup from 'yup';
 
 import type { GearItemId } from '#shared/api/rest/gear';
 import type { DepositFee } from '#shared/api/rest/rental';
+import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
 import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import type { TopoId } from '#shared/api/rest/topo';
 import type { UserId } from '#shared/api/rest/user';
-import type { RentalItem } from '#shared/types/board/form/RentalItem';
 import { depositFeeSchema } from '~/composables/board/rental/depositFeeSchema';
 import { createRentalSelectionSchema } from '~/composables/board/rental/selectionSchema';
 
@@ -29,8 +29,8 @@ type RentalFormState = {
 
 export function useRentalForm(
   initialState: Partial2<RentalFormState>,
-  allGear: RentalItem[],
-  allTopos: RentalItem[],
+  allGear: RentalItemWithAvailability[],
+  allTopos: RentalItemWithAvailability[],
 ) {
   const formSchema = yup.object({
     memberId: yup
@@ -134,7 +134,7 @@ export function useRentalForm(
 
   const comments = computed({
     get: () => values.comments,
-    set: (value: string) => {
+    set: (value: string | undefined) => {
       setFieldValue('comments', value);
     },
   });

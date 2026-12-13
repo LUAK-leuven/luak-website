@@ -41,9 +41,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title>Rental form 🧗</template>
-
+  <FullPageCard title="Rental form 🧗">
     <BackButton :to="{ name: 'board' }" />
 
     <div v-if="pending" class="flex justify-center">

@@ -36,15 +36,14 @@
   }
 </script>
 <template>
-  <FullPageCard>
-    <template #title>my rentals</template>
-    <template #subtitle>
-      <h2>Overview of {{ user.firstName }}'s rentals</h2>
-    </template>
-
+  <FullPageCard title="My Rentals">
     <BackButton
       class="absolute top-10 left-10"
       :to="{ name: 'profile-overview' }" />
+
+    <h2 class="text-center">Overview of {{ user.firstName }}'s rentals</h2>
+
+    <hr />
 
     <div class="h-4"></div>
     <div v-if="status === 'pending'" class="flex justify-center">

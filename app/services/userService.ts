@@ -119,9 +119,12 @@ export class UserService {
   };
 }
 
-export function getFullName(user: { first_name: string; last_name: string }) {
+export const getFullName = (user: {
+  first_name: string;
+  last_name: string;
+}) => {
   return user.first_name + ' ' + user.last_name;
-}
+};
 
 type LuakUserVo = NonNullable<Awaited<ReturnType<UserService['getLuakUser']>>>;
 

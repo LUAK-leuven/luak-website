@@ -6,16 +6,16 @@ The tech stack used for this project is:
 - Nuxt Content + Nuxt Studio (visual content editing)
 - Tailwindcss + Daisyui
 
-- Supabase for the backend: https://supabase.com/dashboard/project/cpjapefpqxrptkzeehyd
-- Vercel for deployment: https://vercel.com/luak-leuvens-projects/luak-website/
+- Supabase for the backend
+- Vercel for deployment
 
-- ~~Sentry for observability~~
+- Sentry for observability
 - Stripe for payments
 
 ## Setup
 
 1. Install [Docker](https://docs.docker.com/desktop/setup/install/) (or [podman](https://podman-desktop.io))
-2. Install Node 22.x.x (for example using [asdf](https://asdf-vm.com): `asdf install nodejs 22.23.2`)
+2. Install Node 22.x.x (for example using [asdf](https://asdf-vm.com): `asdf install nodejs 22.24.0`)
 3. Install [yarn](https://classic.yarnpkg.com/en/docs) using [corepack](https://corepack.org): `corepack enable && corepack prepare yarn@1.22.22 --activate`
 4. Install packages: `yarn install`
 

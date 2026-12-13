@@ -30,3 +30,15 @@ export const yearSchema = zodNumber()
   .max(9999)
   .brand<typeof _yearBrand>();
 export type Year = ZodInfer<typeof yearSchema>;
+export const createYear = (year: number): Year => yearSchema.parse(year);
+
+export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
+export type YearMonth = {
+  year: Year;
+  month: Month;
+};
+export const createYearMonth = (year: number, month: Month): YearMonth => ({
+  year: createYear(year),
+  month,
+});

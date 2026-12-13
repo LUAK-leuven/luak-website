@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import type { GearRetirementInfo } from '#shared/api/rest/gear';
   import RetirementDate from '~/components/board/gear/retirementDate.vue';
+  import LinkTo from '~/components/shared/LinkTo.vue';
 
   const props = defineProps<{
     items: GearRetirementInfo[];
@@ -29,7 +30,11 @@
       </thead>
       <tbody>
         <tr v-for="item of orderedItems" :key="item.id">
-          <td>{{ item.name }}</td>
+          <td>
+            <LinkTo
+              :to="{ name: 'board-gear-id', params: { id: item.rentalItemId } }"
+              :text="item.name" />
+          </td>
           <td>{{ item.amount }}</td>
           <td>
             <RetirementDate

@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import type { Country } from '#shared/api/rest/topo';
+  import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
 
   const props = defineProps<{
     options: Country[];
@@ -21,7 +22,7 @@
 </script>
 
 <template>
-  <InputSearchableSelect
+  <SearchableSelect
     :options-provider="filteredOptions"
     :placeholder="placeholder"
     @on-select="addSelection">
@@ -30,7 +31,7 @@
         <span class="badge badge-info badge-lg"> {{ data }}</span>
       </div>
     </template>
-  </InputSearchableSelect>
+  </SearchableSelect>
   <div class="flex flex-row flex-wrap gap-x-1 gap-y-1">
     <span
       v-for="it of selected"

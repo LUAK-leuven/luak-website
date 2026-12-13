@@ -57,6 +57,8 @@
   "Playwright test page": {
     "prefix": "page",
     "body": [
+      "import type { Page } from '@playwright/test';",
+      "",
       "export class ${0:Name}Page {",
       "  constructor(private readonly page: Page) {}",
       "}",
@@ -70,7 +72,7 @@
   },
   "Playwright getByTestId": {
     "prefix": "testid",
-    "body": "const ${0:this.}$1 = page.getByTestId('$2');",
+    "body": "this.$0 = page.getByTestId('$1');",
     "include": "**/test/e2e/**/*.ts",
   },
 }

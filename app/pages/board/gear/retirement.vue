@@ -6,9 +6,7 @@
   const { data, error, pending } = useLazyFetch('/api/gear/retirement');
 </script>
 <template>
-  <FullPageCard>
-    <template #title> When will it retire? </template>
-
+  <FullPageCard title="When will it retire?">
     <BackButton :to="{ name: 'board' }" />
 
     <WithLazyResource

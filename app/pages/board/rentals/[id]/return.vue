@@ -18,7 +18,7 @@
 <template>
   <DetailsPage
     v-slot="{ data: rental }"
-    sub-title="Rental"
+    :sub-title="() => 'Rental'"
     :data="data"
     :is-loading="status === 'pending'"
     default-error="Failed to load rentals"

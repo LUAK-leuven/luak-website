@@ -15,9 +15,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #title>Inventory</template>
-
+  <FullPageCard title="Inventory">
     <BackButton class="absolute -top-10 left-5" :to="{ name: 'board' }" />
 
     <div class="absolute top-0 left-0 w-full">

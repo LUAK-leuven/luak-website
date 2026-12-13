@@ -1,17 +1,18 @@
 <script setup lang="ts">
   import { createDepositFee, type DepositFee } from '#shared/api/rest/rental';
+  import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
   import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
   import type { UserId } from '#shared/api/rest/user.ts';
-  import type { RentalItem } from '#shared/types/board/form/RentalItem';
   import DepositFeeField from '~/components/board/rental/form/DepositFeeField.vue';
-  import Text from '~/components/input/Text.vue';
+  import Text from '~/components/form-input/Text.vue';
+  import TextArea from '~/components/form-input/TextArea.vue';
   import { useRentalForm } from '~/composables/board/rental/useRentalForm';
   import { useToast } from '~/composables/useToast';
 
   const props = defineProps<{
     boardMemberName: string;
-    allGear: RentalItem[];
-    allTopos: RentalItem[];
+    allGear: RentalItemWithAvailability[];
+    allTopos: RentalItemWithAvailability[];
     initialValues: Partial2<{
       memberId: UserId | 'non-user';
       contactInfo: {
@@ -36,12 +37,19 @@
 
   // TODO: handle lazy loading and errors.
   const { data } = await useGearService().getCompositeGearItems();
+  const _rentalGearItems = new Set<RentalItemId>(
+    props.allGear.map((it) => it.id),
+  );
   const compositeGearItems = computed(() =>
     objectFrom(
-      data.value?.map((it) => [
-        it.name,
-        it.gearItemIds.map((it) => ({ itemId: it.id, amount: it.amount })),
-      ]) ?? [],
+      data.value
+        ?.map((it): [string, { itemId: RentalItemId; amount: number }[]] => [
+          it.name,
+          it.gearItemIds.map((it) => ({ itemId: it.id, amount: it.amount })),
+        ])
+        .filter(([_, items]) =>
+          _rentalGearItems.isSupersetOf(new Set(items.map((it) => it.itemId))),
+        ) ?? [],
     ),
   );
 
@@ -143,13 +151,10 @@
         data-testId="rental.form.dateReturn"
         v-bind="dateReturnAttr" />
 
-      <div class="flex flex-col w-full col-span-full">
-        <span class="label label-text">Comments:</span>
-        <textarea
-          v-model="comments"
-          class="textarea textarea-bordered"
-          data-testId="rental.form.comments" />
-      </div>
+      <TextArea
+        v-model="comments"
+        label="Comments"
+        data-testId="rental.form.comments" />
     </div>
 
     <hr />

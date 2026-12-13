@@ -6,7 +6,7 @@
     RentalItemName,
     TotalAmount,
   } from '#shared/api/rest/rental/rentalItem';
-  import InputNumber from '~/components/input/NumberCompact.vue';
+  import InputNumber from '~/components/form-input/NumberCompact.vue';
 
   defineProps<{
     selectedItems: {

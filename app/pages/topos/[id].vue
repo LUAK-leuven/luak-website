@@ -15,12 +15,7 @@
 </script>
 
 <template>
-  <FullPageCard>
-    <template #subtitle>
-      <h2>{{ data?.title ?? 'Topo' }}</h2>
-      <i class="text-sm">{{ data ? data.authors.join(', ') : '' }}</i>
-    </template>
-
+  <FullPageCard :title="undefined">
     <BackButton class="absolute top-10 left-10" :to="undefined" />
 
     <div class="h-2"></div>
@@ -30,16 +25,31 @@
       :data="data"
       :is-loading="pending"
       :error="error?.message">
+      <div class="flex flex-col items-center mb-4">
+        <h2 data-testId="title">{{ topo.title }}</h2>
+        <i class="text-sm" data-testId="authors">
+          {{ topo.authors.join(', ') }}
+        </i>
+      </div>
+
+      <hr />
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-3 mt-2 mb-4">
-        <p v-if="topo.details" class="sm:col-span-2">{{ topo.details }}</p>
+        <p v-if="topo.details" class="sm:col-span-2" data-testId="details">
+          {{ topo.details }}
+        </p>
         <TopoLibraryTopoDetailItem name="Types of climbing">
-          <span>{{ topo.typesOfClimbing.join(', ') }}</span>
+          <span data-testId="types-of-climbing">
+            {{ topo.typesOfClimbing.join(', ') }}
+          </span>
         </TopoLibraryTopoDetailItem>
         <TopoLibraryTopoDetailItem name="Countries">
-          <span>{{ topo.countries.join(', ') }}</span>
+          <span data-testId="countries">{{ topo.countries.join(', ') }}</span>
         </TopoLibraryTopoDetailItem>
         <TopoLibraryTopoDetailItem name="Condition">
-          <TopoCondition :topo-condition="topo.condition" />
+          <TopoCondition
+            :topo-condition="topo.condition"
+            data-testId="condition" />
         </TopoLibraryTopoDetailItem>
         <TopoLibraryTopoDetailItem name="Amount">
           <span class="badge badge-ghost" data-testId="amount">
@@ -47,18 +57,20 @@
           </span>
         </TopoLibraryTopoDetailItem>
         <TopoLibraryTopoDetailItem name="Languages">
-          <span>{{ topo.languages.join(', ') }}</span>
+          <span data-testId="languages">{{ topo.languages.join(', ') }}</span>
         </TopoLibraryTopoDetailItem>
         <TopoLibraryTopoDetailItem name="Place in library">
-          <span>{{ topo.placeInLibrary ?? 'N/A' }}</span>
+          <span data-testId="place-in-library">{{
+            topo.placeInLibrary ?? 'N/A'
+          }}</span>
         </TopoLibraryTopoDetailItem>
         <TopoLibraryTopoDetailItem name="Tags">
-          <span>{{ topo.tags.join(', ') }}</span>
+          <span data-testId="tags">{{ topo.tags.join(', ') }}</span>
         </TopoLibraryTopoDetailItem>
         <TopoLibraryTopoDetailItem name="Year published">
-          <span class="badge badge-info">{{
-            topo.yearPublished ?? 'N/A'
-          }}</span>
+          <span class="badge badge-info" data-testId="year-published">
+            {{ topo.yearPublished ?? 'N/A' }}
+          </span>
         </TopoLibraryTopoDetailItem>
       </div>
       <hr class="my-3" />

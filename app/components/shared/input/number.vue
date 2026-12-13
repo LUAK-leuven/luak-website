@@ -1,10 +1,18 @@
 <script setup lang="ts">
-  defineProps<{
-    modelValue: number | undefined;
-    placeholder?: string | undefined;
-    disabled?: boolean | undefined;
-    autocomplete?: AutoFillField | undefined;
-  }>();
+  withDefaults(
+    defineProps<{
+      modelValue: number | undefined;
+      placeholder?: string | undefined;
+      disabled?: boolean;
+      autocomplete?: AutoFillField | undefined;
+    }>(),
+    {
+      placeholder: undefined,
+      disabled: false,
+      autocomplete: undefined,
+    },
+  );
+
   const emit = defineEmits<{
     'update:modelValue': [value: number | undefined];
     focus: [];

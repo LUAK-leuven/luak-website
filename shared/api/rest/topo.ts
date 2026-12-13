@@ -2,10 +2,13 @@ import {
   type $brand as ZodBrand,
   enum as zodEnum,
   type infer as ZodInfer,
+  object as zodObject,
   string as zodString,
+  undefined as zodUndefined,
 } from 'zod';
 
 import type { TotalAmount as InventoryItemTotalAmount } from '#shared/api/rest/inventory';
+import { rentalItemIdSchema } from '#shared/api/rest/rental/rentalItem';
 import { yearSchema } from '#shared/types/common';
 import { entityIdSchema } from '#shared/types/ddd';
 
@@ -21,10 +24,10 @@ export type TopoDetails = {
   authors: Author[];
   condition: TopoCondition;
   countries: Country[];
+  placeInLibrary: PlaceInLibrary | undefined;
   typesOfClimbing: ClimbingType[];
   details: Details | undefined;
   languages: Language[];
-  placeInLibrary: PlaceInLibrary | undefined;
   tags: Tag[];
   yearPublished: YearPublished | undefined;
   amount: InventoryItemTotalAmount;
@@ -32,13 +35,13 @@ export type TopoDetails = {
 
 export type TopoLibraryItem = {
   id: TopoId;
+  title: Title;
   authors: Author[];
   condition: TopoCondition;
   countries: Country[];
   placeInLibrary: PlaceInLibrary | undefined;
-  tags: Tag[];
-  title: Title;
   typesOfClimbing: ClimbingType[];
+  tags: Tag[];
   yearPublished: YearPublished | undefined;
   amount: InventoryItemTotalAmount;
 };
@@ -126,3 +129,38 @@ export const TopoCondition = {
   damaged: asTopoCondition('damaged'),
   fallingApart: asTopoCondition('fallingApart'),
 } as const;
+
+const newTopoTopoPartialSchema = {
+  title: titleSchema,
+  authors: authorSchema.array(),
+  countries: countrySchema.array(),
+  yearPublished: yearPublishedSchema,
+  condition: topoConditionSchema.nonoptional(),
+  typesOfClimbing: climbingTypeSchema.array().nonempty(),
+  tags: tagSchema.array(),
+  placeInLibrary: placeInLibrarySchema,
+  details: detailsSchema.or(zodUndefined()),
+  languages: languageSchema.array().nonempty(),
+};
+
+export const newTopoForExistingRentalItemSchema = zodObject({
+  rentalItemId: rentalItemIdSchema,
+  ...newTopoTopoPartialSchema,
+});
+export type NewTopoForExistingRentalItem = ZodInfer<
+  typeof newTopoForExistingRentalItemSchema
+>;
+
+export const newTopoWithNewRentalItemSchema = zodObject({
+  ...newTopoTopoPartialSchema,
+});
+export type NewTopoWithNewRentalItem = ZodInfer<
+  typeof newTopoWithNewRentalItemSchema
+>;
+
+export type ExistingTopoLibraryValues = {
+  countries: Country[];
+  typesOfClimbing: ClimbingType[];
+  placesInLibrary: PlaceInLibrary[];
+  languages: Language[];
+};
