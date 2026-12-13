@@ -7,7 +7,7 @@
 
   const { data, status, error } = useLazyFetch('/api/inventory', {
     method: 'get',
-    query: { itemType: 'topo' },
+    query: { itemType: 'topo', includeArchived: 'true' },
   });
   const searchInput = ref<string>();
   const searchTerm = refDebounced(searchInput, 250);

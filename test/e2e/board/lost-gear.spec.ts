@@ -265,7 +265,11 @@ async function expectCorrectAmounts(args: {
   const rentalFormPage = await RentalFormPage.navigate(args.page);
   await rentalFormPage.selectSearchBar(RentalItemType.gear);
   const { option } = rentalFormPage.selectComponent(RentalItemType.gear);
-  await expect(
-    option(args.gearItemName).getByTestId('search.availableAmount'),
-  ).toHaveText(args.inventory.availableAmount.toFixed());
+  if (args.inventory.totalAmount > 0) {
+    await expect(
+      option(args.gearItemName).getByTestId('search.availableAmount'),
+    ).toHaveText(args.inventory.availableAmount.toFixed());
+  } else {
+    await expect(option(args.gearItemName)).not.toBeVisible();
+  }
 }

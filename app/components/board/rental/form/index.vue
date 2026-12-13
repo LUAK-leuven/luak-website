@@ -37,12 +37,19 @@
 
   // TODO: handle lazy loading and errors.
   const { data } = await useGearService().getCompositeGearItems();
+  const _rentalGearItems = new Set<RentalItemId>(
+    props.allGear.map((it) => it.id),
+  );
   const compositeGearItems = computed(() =>
     objectFrom(
-      data.value?.map((it) => [
-        it.name,
-        it.gearItemIds.map((it) => ({ itemId: it.id, amount: it.amount })),
-      ]) ?? [],
+      data.value
+        ?.map((it): [string, { itemId: RentalItemId; amount: number }[]] => [
+          it.name,
+          it.gearItemIds.map((it) => ({ itemId: it.id, amount: it.amount })),
+        ])
+        .filter(([_, items]) =>
+          _rentalGearItems.isSupersetOf(new Set(items.map((it) => it.itemId))),
+        ) ?? [],
     ),
   );
 
