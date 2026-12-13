@@ -10,7 +10,7 @@
 <template>
   <div class="form-control">
     <label class="label">
-      <span class="label-text">{{ label }}:</span>
+      <span class="label-text">{{ label }}</span>
     </label>
     <textarea
       v-model="model"

@@ -10,7 +10,6 @@
       <li class="step" :class="{ 'step-secondary': progress >= 2 }"></li>
       <li class="step" :class="{ 'step-secondary': progress >= 3 }"></li>
       <li class="step" :class="{ 'step-secondary': progress >= 4 }"></li>
-      <li class="step" :class="{ 'step-secondary': progress >= 5 }"></li>
     </ul>
   </div>
 

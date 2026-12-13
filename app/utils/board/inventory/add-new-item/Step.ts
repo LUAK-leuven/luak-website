@@ -14,7 +14,7 @@ const stepIds = [
 export const stepIdSchema = zodEnum(stepIds);
 export type StepId = ZodInfer<typeof stepIdSchema>;
 
-export type Progress = 1 | 2 | 3 | 4 | 5;
+export type Progress = 1 | 2 | 3 | 4;
 
 type BaseStep = {
   id: StepId;
@@ -61,7 +61,7 @@ export const steps = {
 
   WIP: {
     id: 'WIP',
-    progress: 5,
+    progress: 4,
     previous: 'ChooseItemType',
   },
 
