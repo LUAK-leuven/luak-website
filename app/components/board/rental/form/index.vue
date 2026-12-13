@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import { createDepositFee, type DepositFee } from '#shared/api/rest/rental';
+  import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
   import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
   import type { UserId } from '#shared/api/rest/user.ts';
-  import type { RentalItem } from '#shared/types/board/form/RentalItem';
   import DepositFeeField from '~/components/board/rental/form/DepositFeeField.vue';
   import Text from '~/components/form-input/Text.vue';
   import TextArea from '~/components/form-input/TextArea.vue';
@@ -11,8 +11,8 @@
 
   const props = defineProps<{
     boardMemberName: string;
-    allGear: RentalItem[];
-    allTopos: RentalItem[];
+    allGear: RentalItemWithAvailability[];
+    allTopos: RentalItemWithAvailability[];
     initialValues: Partial2<{
       memberId: UserId | 'non-user';
       contactInfo: {

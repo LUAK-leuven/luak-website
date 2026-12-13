@@ -4,13 +4,13 @@
   import {
     type AvailableAmount,
     createAvailableAmount,
+    type RentalItemWithAvailability,
   } from '#shared/api/rest/rental/availability';
   import {
     createRentalItemName,
     type RentalItemId,
     type RentalItemName,
   } from '#shared/api/rest/rental/rentalItem';
-  import type { RentalItem } from '#shared/types/board/form/RentalItem';
   import SearchBar from '~/components/board/rental/form/itemSelection/searchBar.vue';
   import SelectionOverview from '~/components/board/rental/form/itemSelection/selectionOverview.vue';
 
@@ -22,7 +22,7 @@
 
   const props = withDefaults(
     defineProps<{
-      allItems: RentalItem[];
+      allItems: RentalItemWithAvailability[];
       compositeItems?: Partial<CompositeItems>;
       placeholder: string;
       selectedItems: Partial<Record<RentalItemId, number>>;

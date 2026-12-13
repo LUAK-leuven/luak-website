@@ -2,12 +2,14 @@ import { mockComponent, mountSuspended } from '@nuxt/test-utils/runtime';
 import { expect, test } from 'vitest';
 
 import { createDepositFee } from '#shared/api/rest/rental';
-import { createAvailableAmount } from '#shared/api/rest/rental/availability';
+import {
+  createAvailableAmount,
+  type RentalItemWithAvailability,
+} from '#shared/api/rest/rental/availability';
 import {
   createRentalItemName,
   createTotalAmount,
 } from '#shared/api/rest/rental/rentalItem';
-import type { RentalItem } from '#shared/types/board/form/RentalItem';
 import { aRandomRentalItemId } from '#test/builders/rental';
 import { emitFromChild } from '#test/vitest/emitFromChild';
 import ItemSelection from '~/components/board/rental/form/itemSelection/index.vue';
@@ -92,8 +94,10 @@ const mountItemSelection = (props: Partial<ItemSelectionProps>) =>
     },
   });
 
-const aRentalItem = (args: Partial<RentalItem> = {}): RentalItem => {
-  const defaultArgs: RentalItem = {
+const aRentalItem = (
+  args: Partial<RentalItemWithAvailability> = {},
+): RentalItemWithAvailability => {
+  const defaultArgs: RentalItemWithAvailability = {
     id: aRandomRentalItemId(),
     name: createRentalItemName('an item'),
     totalAmount: createTotalAmount(3),
