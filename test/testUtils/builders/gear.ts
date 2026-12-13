@@ -14,7 +14,7 @@ export const anUnsavedGearItem = (
     purchaseDate: string;
     productionDate: string | undefined;
     amount: number;
-    lifeSpanInYears: number;
+    lifeSpanInYears: number | 'infinite';
   }> = {},
 ): UnsavedGearItem => {
   const rentalItemId =

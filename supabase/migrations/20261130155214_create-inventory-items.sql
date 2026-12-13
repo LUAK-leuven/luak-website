@@ -146,8 +146,8 @@ BEGIN
   if p_lifespan_in_years is null then
     raise exception 'Lifespan in years cannot be null';
   end if;
-  if p_lifespan_in_years <= 0 then
-    raise exception 'Lifespan in years must be greater than zero';
+  if p_lifespan_in_years < 0 then
+    raise exception 'Lifespan in years must be greater than or equal to zero';
   end if;
   
   -- Inventory Row

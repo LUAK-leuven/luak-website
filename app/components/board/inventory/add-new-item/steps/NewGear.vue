@@ -84,7 +84,9 @@
           productionDate: productionDate
             ? createProductionDate(toDate(productionDate))
             : undefined,
-          lifeSpan: createLifeSpanInYears(lifespan),
+          lifeSpan: createLifeSpanInYears(
+            lifespan === 0 ? 'infinite' : lifespan,
+          ),
         });
 
         showToast('success', 'New gear saved successfully');

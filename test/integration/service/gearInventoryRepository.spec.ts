@@ -6,21 +6,48 @@ import { aRandomRentalItemId } from '#test/builders/rental';
 import { anUnsavedRentalItem } from '#test/builders/RentalItem';
 import { integrationTest } from '#test/vitest/fixtures';
 
-integrationTest(
+integrationTest.for([
+  {
+    details: '',
+    productionDate: undefined,
+    purchaseDate: '2021-01-01',
+    amount: 1,
+    lifeSpanInYears: 5,
+  },
+  {
+    details: 'The color is red',
+    productionDate: '2020-05-01',
+    purchaseDate: '2021-01-01',
+    amount: 3,
+    lifeSpanInYears: 5,
+  },
+  {
+    details: '',
+    productionDate: undefined,
+    purchaseDate: '2021-01-01',
+    amount: 1,
+    lifeSpanInYears: 'infinite',
+  },
+] as const)(
   'create - inserts a new record in Inventory and Topos tables',
-  async ({
-    services: {
-      prodServices: { rentalItemRepo, inventoryRepo },
+  async (
+    { details, productionDate, purchaseDate, amount, lifeSpanInYears },
+    {
+      services: {
+        prodServices: { rentalItemRepo, inventoryRepo },
+      },
     },
-  }) => {
+  ) => {
     const rentalItemId = await rentalItemRepo().create(anUnsavedRentalItem());
 
     const gearItemId = await inventoryRepo().create(
       anUnsavedGearItem({
         rentalItemId,
-        details: 'The color is red',
-        productionDate: undefined,
-        purchaseDate: '2021-01-01',
+        details,
+        purchaseDate,
+        productionDate,
+        amount,
+        lifeSpanInYears,
       }),
     );
 
@@ -29,9 +56,9 @@ integrationTest(
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const gearItem = findBy(gearItems, 'id', gearItemId)!;
     expect(gearItem).toBeDefined();
-    expect(gearItem.details).toBe('The color is red');
-    expect(gearItem.productionDate).toBeUndefined();
-    expect(gearItem.purchaseDate).toBe('2021-01-01');
+    expect(gearItem.details).toBe(details);
+    expect(gearItem.productionDate).toBe(productionDate);
+    expect(gearItem.purchaseDate).toBe(purchaseDate);
   },
 );
 
