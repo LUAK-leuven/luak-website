@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 
+import { RentalItemType } from '#shared/api/rest/rental/rentalItem';
 import type { RentalItem } from '#shared/domain/rental/rentalItem';
+import { anUnsavedRentalItem } from '#test/builders/RentalItem';
 import { authStateFile, test } from '#test/e2e/fixtures';
 import {
   AddInventoryItemPage,
@@ -26,10 +28,22 @@ const newGearTest = test.extend<{
   newGearStep: NewGearStep;
   rentalItem: RentalItem;
 }>({
-  rentalItem: async ({ services: { rentalTestRepository } }, use) => {
-    const [rentalItem] =
-      await rentalTestRepository().getRandomSeededGearRentalItems();
-    await use(rentalItem);
+  rentalItem: async (
+    {
+      services: {
+        prodServices: { rentalItemRepo },
+      },
+    },
+    use,
+  ) => {
+    const rentalItem = anUnsavedRentalItem({ type: RentalItemType.gear });
+    const rentalItemId = await rentalItemRepo().create(rentalItem);
+
+    await use({
+      id: rentalItemId,
+      name: rentalItem.name,
+      depositFee: rentalItem.depositFee,
+    });
   },
 
   newGearStep: async ({ page, rentalItem }, use) => {
@@ -43,19 +57,26 @@ const newGearTest = test.extend<{
   },
 });
 
-// TODO LUAK-44: verify in inventory items have been added correctly
+newGearTest(
+  'a minimal case',
+  async ({ newGearStep, rentalItem, luakPage, page }) => {
+    await expect(newGearStep.itemName).toHaveText(rentalItem.name);
 
-newGearTest('a minimal case', async ({ newGearStep, rentalItem, luakPage }) => {
-  await expect(newGearStep.itemName).toHaveText(rentalItem.name);
+    await newGearStep.fillForm({
+      quantity: 1,
+      lifeSpan: 10,
+    });
+    await newGearStep.submit();
 
-  await newGearStep.fillForm({
-    quantity: 1,
-    lifeSpan: 10,
-  });
-  await newGearStep.submit();
+    await expect(luakPage.toastMessage).toContainText('success');
+    await expect(page).toHaveURL(/.*\/board\/gear\/.*/);
 
-  await expect(luakPage.toastMessage).toContainText('success');
-});
+    const inventoryPage = await luakPage.toInventory();
+    await inventoryPage.selectTab('gear');
+    const topoItem = inventoryPage.gearItem(rentalItem.name);
+    await expect(topoItem.totalAmount).toHaveText('1');
+  },
+);
 
 newGearTest('a full case', async ({ newGearStep, rentalItem, luakPage }) => {
   await expect(newGearStep.itemName).toHaveText(rentalItem.name);
@@ -70,6 +91,11 @@ newGearTest('a full case', async ({ newGearStep, rentalItem, luakPage }) => {
   await newGearStep.submit();
 
   await expect(luakPage.toastMessage).toContainText('success');
+
+  const inventoryPage = await luakPage.toInventory();
+  await inventoryPage.selectTab('gear');
+  const topoItem = inventoryPage.gearItem(rentalItem.name);
+  await expect(topoItem.totalAmount).toHaveText('2');
 });
 
 newGearTest(

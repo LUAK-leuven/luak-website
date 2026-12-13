@@ -10,6 +10,7 @@ import {
   AddInventoryItemPage,
   type NewTopo,
 } from '#test/e2e/pages/board/inventory/AddInventoryItem.page';
+import { TopoDetailsPage } from '#test/e2e/pages/topos/details.page';
 
 test.use({
   storageState: authStateFile('boardMember'),
@@ -37,10 +38,9 @@ const newTopoTest = test.extend<{ addNewTopoStep: NewTopo }>({
   },
 });
 
-// TODO LUAK-44: verify topo has been added in library
 newTopoTest(
   'Add a new topo to the inventory - minimal case',
-  async ({ addNewTopoStep, luakPage }) => {
+  async ({ addNewTopoStep, luakPage, page }) => {
     await addNewTopoStep.fillNewTopoForm({
       title: 'A minimal topo',
       publicationYear: 2024,
@@ -53,14 +53,32 @@ newTopoTest(
     await addNewTopoStep.submit();
 
     await expect(luakPage.toastMessage).toContainText('success');
+    await expect(page).toHaveURL(/.*\/topos\/.*/);
+
+    const topoPage = new TopoDetailsPage(page);
+    await topoPage.expectFields({
+      title: 'A minimal topo',
+      typesOfClimbing: 'Multipitch',
+      countries: 'France',
+      condition: 'Good',
+      languages: 'English',
+      placeInLibrary: 'belgie',
+      yearPublished: 2024,
+      amount: 1,
+    });
+
+    const inventoryPage = await luakPage.toInventory();
+    await inventoryPage.selectTab('topos');
+    const topoItem = inventoryPage.topoItem('A minimal topo (2024)');
+    await expect(topoItem.totalAmount).toHaveText('1');
   },
 );
 
 newTopoTest(
   'Add a new topo to the inventory - full case',
-  async ({ addNewTopoStep, luakPage }) => {
+  async ({ addNewTopoStep, luakPage, page }) => {
     await addNewTopoStep.fillNewTopoForm({
-      title: 'A minimal topo',
+      title: 'A full topo',
       publicationYear: 2024,
       authors: ['me', 'and', 'you'],
       countries: ['France', 'Italy'],
@@ -74,6 +92,22 @@ newTopoTest(
     await addNewTopoStep.submit();
 
     await expect(luakPage.toastMessage).toContainText('success');
+    await expect(page).toHaveURL(/.*\/topos\/.*/);
+
+    const topoPage = new TopoDetailsPage(page);
+    await topoPage.expectFields({
+      title: 'A full topo',
+      authors: 'me, and, you',
+      details: 'This is a very interesting topo about climbing',
+      typesOfClimbing: 'Multipitch, Sport climbing',
+      countries: 'France, Italy',
+      condition: 'Used',
+      languages: 'English, Dutch, German',
+      placeInLibrary: 'france',
+      yearPublished: 2024,
+      amount: 1,
+      tags: 'calanques, banana',
+    });
   },
 );
 

@@ -6,7 +6,7 @@ import {
   RentalItemType,
 } from '#shared/api/rest/rental/rentalItem';
 import { authStateFile, test } from '#test/e2e/fixtures';
-import { GearInventoryPage } from '#test/e2e/pages/gear/inventory.page';
+import { InventoryPage } from '#test/e2e/pages/board/inventory/inventory.page';
 import { RentalDetailsPage } from '#test/e2e/pages/rental/details.page';
 import {
   RentalFormPage,
@@ -244,7 +244,7 @@ async function expectCorrectAmounts(args: {
     lostAmount: args.rental.lostAmount,
   });
 
-  const gearInventoryPage = await GearInventoryPage.navigate(args.page);
+  const gearInventoryPage = await InventoryPage.navigate(args.page);
   const gearItemRow = gearInventoryPage.gearItem(args.gearItemName);
   await expect(gearItemRow.availableAmount).toHaveText(
     args.inventory.availableAmount.toFixed(),

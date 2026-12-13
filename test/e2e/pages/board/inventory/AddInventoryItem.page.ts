@@ -1,9 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
+import dayjs from 'dayjs';
 
 import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
 import { navigateTo } from '#test/e2e/fixtures';
 import type { StepId } from '~/utils/board/inventory/add-new-item/Step';
-import dayjs from 'dayjs';
 
 export class AddInventoryItemPage {
   static readonly path = '/board/inventory/add-new-item';
