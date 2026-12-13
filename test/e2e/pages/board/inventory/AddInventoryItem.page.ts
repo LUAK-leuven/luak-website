@@ -1,7 +1,9 @@
-import { navigateTo } from '#test/e2e/fixtures';
 import type { Locator, Page } from '@playwright/test';
+
+import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import { navigateTo } from '#test/e2e/fixtures';
 import type { StepId } from '~/utils/board/inventory/add-new-item/Step';
-import type { RentalItemId } from '~~/shared/api/rest/rental/rentalItem';
+import dayjs from 'dayjs';
 
 export class AddInventoryItemPage {
   static readonly path = '/board/inventory/add-new-item';
@@ -19,6 +21,10 @@ export class AddInventoryItemPage {
   };
 
   navigateToStep(step: 'NewTopo'): Promise<NewTopo>;
+  navigateToStep(
+    step: 'NewGear',
+    rentalItemId: RentalItemId,
+  ): Promise<NewGearStep>;
   async navigateToStep(step: StepId, rentalItemId?: RentalItemId) {
     let url = `${AddInventoryItemPage.path}?step=${step}`;
     if (rentalItemId !== undefined) {
@@ -29,6 +35,8 @@ export class AddInventoryItemPage {
     switch (step) {
       case 'NewTopo':
         return new NewTopo(this.page);
+      case 'NewGear':
+        return new NewGearStep(this.page);
       default:
         return;
     }
@@ -187,6 +195,89 @@ class SelectExistingRentalItem {
       value: rentalItemName,
     });
   };
+
+  readonly next = async (): Promise<NewGearStep> => {
+    await this.page.getByRole('button', { name: 'Next' }).click();
+    return new NewGearStep(this.page);
+  };
+}
+
+export class NewGearStep {
+  readonly itemName: Locator;
+
+  private readonly descriptionField: Locator;
+  private readonly quantityField: Locator;
+  private readonly purchaseDateField: Locator;
+  private readonly productionDateField: Locator;
+  private readonly lifeSpanField: Locator;
+
+  private readonly submitButton: Locator;
+
+  constructor(private readonly page: Page) {
+    const thisStep = page.getByTestId('NewGear');
+
+    this.itemName = thisStep.getByTestId('item-name');
+
+    this.descriptionField = thisStep
+      .getByTestId('description')
+      .getByRole('textbox');
+    this.quantityField = thisStep
+      .getByTestId('quantity')
+      .getByRole('spinbutton');
+    this.purchaseDateField = thisStep.getByTestId('purchase-date');
+    this.productionDateField = thisStep.getByTestId('production-date');
+    this.lifeSpanField = thisStep
+      .getByTestId('lifespan')
+      .getByRole('spinbutton');
+
+    this.submitButton = thisStep.getByRole('button', { name: 'Submit' });
+  }
+
+  readonly fillForm = async (
+    args: Partial<{
+      description: string;
+      quantity: number;
+      purchaseDate: [number, number];
+      productionDate: [number, number];
+      lifeSpan: number;
+    }>,
+  ) => {
+    if (args.description !== undefined) {
+      await this.descriptionField.fill(args.description);
+    }
+    if (args.quantity !== undefined) {
+      await this.quantityField.fill(args.quantity.toString());
+    }
+    if (args.purchaseDate !== undefined) {
+      const [year, month] = args.purchaseDate;
+      await this.purchaseDateField
+        .getByRole('combobox')
+        .selectOption(this.monthText(month));
+      await this.purchaseDateField.getByRole('spinbutton').fill(year.toFixed());
+    }
+    if (args.productionDate !== undefined) {
+      const [year, month] = args.productionDate;
+      await this.productionDateField
+        .getByRole('combobox')
+        .selectOption(this.monthText(month));
+      await this.productionDateField
+        .getByRole('spinbutton')
+        .fill(year.toFixed());
+    }
+    if (args.lifeSpan !== undefined) {
+      await this.lifeSpanField.fill(args.lifeSpan.toString());
+    }
+  };
+
+  readonly submit = async () => {
+    await this.submitButton.click();
+  };
+
+  private readonly monthText = (month: number) =>
+    dayjs()
+      .startOf('year')
+      .month(month - 1)
+      .format('MMMM');
 }
 
 const selectSearchable = async (args: {

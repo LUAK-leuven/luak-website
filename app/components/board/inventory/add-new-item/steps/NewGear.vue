@@ -108,7 +108,7 @@
   <Layout current-step="NewGear">
     <p v-if="itemName === undefined"><b>Error:</b> {{ error?.message }}</p>
     <template v-else>
-      <h2>{{ itemName }}</h2>
+      <h2 data-testId="item-name">{{ itemName }}</h2>
       <form
         id="new-gear-form"
         class="w-full"
@@ -127,11 +127,20 @@
             placeholder="1"
             data-testId="quantity" />
 
-          <YearMonthField label="Purchase date *" name="purchaseDate" />
+          <YearMonthField
+            label="Purchase date *"
+            name="purchaseDate"
+            data-testId="purchase-date" />
 
-          <YearMonthField label="Production date" name="productionDate" />
+          <YearMonthField
+            label="Production date"
+            name="productionDate"
+            data-testId="production-date" />
 
-          <NumberField label="Lifespan (in years) *" name="lifespan">
+          <NumberField
+            label="Lifespan (in years) *"
+            name="lifespan"
+            data-testId="lifespan">
             <template #label-text-alt>
               <div
                 class="tooltip tooltip-left sm:tooltip-top"

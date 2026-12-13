@@ -13,8 +13,8 @@ export interface RentalItemRepository {
   create(item: UnsavedRentalItem): Promise<RentalItemId>;
 }
 
-export type RentalItem<T extends RentalItemId = RentalItemId> = {
-  id: T;
+export type RentalItem = {
+  id: RentalItemId;
   name: RentalItemName;
   depositFee: DepositFee;
 };

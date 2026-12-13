@@ -15,17 +15,6 @@ test.use({
   storageState: authStateFile('boardMember'),
 });
 
-const newTopoTest = test.extend<{ addNewTopoStep: NewTopo }>({
-  addNewTopoStep: async ({ luakPage, page }, use) => {
-    const addInventoryItemPage = new AddInventoryItemPage(page);
-    const newTopoStep = await addInventoryItemPage.navigateToStep('NewTopo');
-
-    await expect(newTopoStep.newTopoForm).toBeVisible();
-
-    await use(newTopoStep);
-  },
-});
-
 test('Navigate to add new topo step', async ({ luakPage }) => {
   const boardSectionPage = await luakPage.toBoardSection();
   const addInventoryItemPage = await boardSectionPage.addInventoryItem();
@@ -37,6 +26,18 @@ test('Navigate to add new topo step', async ({ luakPage }) => {
   await expect(newTopoStep.newTopoForm).toBeVisible();
 });
 
+const newTopoTest = test.extend<{ addNewTopoStep: NewTopo }>({
+  addNewTopoStep: async ({ page }, use) => {
+    const addInventoryItemPage = new AddInventoryItemPage(page);
+    const newTopoStep = await addInventoryItemPage.navigateToStep('NewTopo');
+
+    await expect(newTopoStep.newTopoForm).toBeVisible();
+
+    await use(newTopoStep);
+  },
+});
+
+// TODO LUAK-44: verify topo has been added in library
 newTopoTest(
   'Add a new topo to the inventory - minimal case',
   async ({ addNewTopoStep, luakPage }) => {
