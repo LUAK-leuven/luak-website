@@ -142,14 +142,8 @@
           <NumberField
             label="Lifespan (in years) *"
             name="lifespan"
+            tooltip="Setting the lifespan to '0' means the item has no (or indefinite) lifespan"
             data-testId="lifespan">
-            <template #label-text-alt>
-              <div
-                class="tooltip tooltip-left sm:tooltip-top"
-                data-tip="Setting the lifespan to '0' means the item has no (or indefinite) lifespan">
-                <span class="material-symbols-outlined"> info </span>
-              </div>
-            </template>
           </NumberField>
         </div>
       </form>

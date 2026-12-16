@@ -10,12 +10,14 @@
       placeholder?: string;
       disabled?: boolean;
       autocomplete?: AutoFillField | undefined;
+      tooltip?: string | undefined;
     }>(),
     {
       placeholder: '',
       disabled: false,
       label: undefined,
       autocomplete: undefined,
+      tooltip: undefined,
     },
   );
 
@@ -31,15 +33,13 @@
     :error="errorMessage"
     :placeholder="placeholder"
     :disabled="disabled"
-    :autocomplete="autocomplete">
+    :autocomplete="autocomplete"
+    :tooltip="tooltip">
     <template #label-start>
       <slot name="label-start" />
     </template>
     <template #label-end>
       <slot name="label-end" />
-    </template>
-    <template #label-text-alt>
-      <slot name="label-text-alt" />
     </template>
   </NumberField>
 </template>

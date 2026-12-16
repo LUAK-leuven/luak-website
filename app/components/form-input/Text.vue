@@ -11,6 +11,7 @@
       disabled?: boolean;
       round?: boolean;
       autocomplete?: AutoFillField | undefined;
+      tooltip?: string | undefined;
     }>(),
     {
       type: 'text',
@@ -20,6 +21,7 @@
       round: false,
       error: undefined,
       autocomplete: undefined,
+      tooltip: undefined,
     },
   );
 
@@ -31,7 +33,12 @@
 </script>
 
 <template>
-  <FormInput :label="label" :error="error" :disabled="disabled" :round="round">
+  <FormInput
+    :label="label"
+    :error="error"
+    :disabled="disabled"
+    :round="round"
+    :tooltip="tooltip">
     <slot name="label-start" />
     <SharedInputText
       v-model="model"
