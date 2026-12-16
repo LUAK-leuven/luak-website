@@ -1,6 +1,11 @@
 <script setup lang="ts">
   import dayjs from 'dayjs';
-  import * as yup from 'yup';
+  import {
+    array as yupArray,
+    number as yupNumber,
+    object as yupObject,
+    string as yupString,
+  } from 'yup';
 
   import {
     createAuthor,
@@ -31,16 +36,14 @@
   const distinctTopoLibraryValues =
     await topoService.getDistinctTopoLibraryValues();
 
-  const newTopoSchema = yup.object({
+  const newTopoSchema = yupObject({
     title: nonEmptyString('Title'),
-    authors: yup.array().of(nonEmptyString('Author')).required(),
-    countries: yup
-      .array()
+    authors: yupArray().of(nonEmptyString('Author')).required(),
+    countries: yupArray()
       .of(nonEmptyString('Country'))
       .min(1, 'At least one country is required')
       .required(),
-    yearPublished: yup
-      .number()
+    yearPublished: yupNumber()
       .integer()
       .min(0, 'Year must be a positive number')
       .max(dayjs().year(), 'Year cannot be in the future')
@@ -49,16 +52,14 @@
       Object.values(TopoCondition),
       'Condition must be one of the allowed values',
     ),
-    typesOfClimbing: yup
-      .array()
+    typesOfClimbing: yupArray()
       .of(nonEmptyString('Climbing Type'))
       .min(1, 'At least one climbing type is required')
       .required(),
-    tags: yup.array().of(nonEmptyString('Tag')).required(),
+    tags: yupArray().of(nonEmptyString('Tag')).required(),
     placeInLibrary: nonEmptyString('Place in Library'),
-    details: yup.string(),
-    languages: yup
-      .array()
+    details: yupString(),
+    languages: yupArray()
       .of(nonEmptyString('Language'))
       .min(1, 'At least one language is required')
       .required(),

@@ -1,4 +1,4 @@
-import * as yup from 'yup';
+import { type NumberSchema as YupNumberSchema, object as yupObject } from 'yup';
 
 import type {
   RentalItemId,
@@ -14,11 +14,10 @@ export const createRentalSelectionSchema = (
     totalAmount: TotalAmount;
   }[],
 ) =>
-  yup
-    .object<
-      Record<RentalItemId, number | undefined>,
-      Record<RentalItemId, yup.NumberSchema>
-    >()
+  yupObject<
+    Record<RentalItemId, number | undefined>,
+    Record<RentalItemId, YupNumberSchema>
+  >()
     .default(() => ({}))
     .required()
     .test(function (items: Record<string, unknown>) {
