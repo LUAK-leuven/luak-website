@@ -3,13 +3,11 @@ import { enum as zodEnum } from 'zod';
 
 const stepIds = [
   'ChooseItemType',
-  'TopoNewOrExisting',
   'GearNewOrExisting',
   'NewTopo',
   'SelectExistingRentalItem',
   'NewGear',
   'NewRentalItem',
-  'WIP',
   'InvalidStepId',
 ] as const;
 export const stepIdSchema = zodEnum(stepIds);
@@ -30,12 +28,6 @@ export const steps = {
     previous: undefined,
   },
 
-  TopoNewOrExisting: {
-    id: 'TopoNewOrExisting',
-    progress: 2,
-    previous: 'ChooseItemType',
-  },
-
   GearNewOrExisting: {
     id: 'GearNewOrExisting',
     progress: 2,
@@ -44,8 +36,8 @@ export const steps = {
 
   NewTopo: {
     id: 'NewTopo',
-    progress: 4,
-    previous: 'TopoNewOrExisting',
+    progress: 3,
+    previous: 'ChooseItemType',
   },
 
   SelectExistingRentalItem: {
@@ -64,12 +56,6 @@ export const steps = {
     id: 'NewRentalItem',
     progress: 3,
     previous: 'GearNewOrExisting',
-  },
-
-  WIP: {
-    id: 'WIP',
-    progress: 4,
-    previous: 'ChooseItemType',
   },
 
   InvalidStepId: {
