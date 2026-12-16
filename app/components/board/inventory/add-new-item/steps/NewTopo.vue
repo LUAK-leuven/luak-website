@@ -134,15 +134,11 @@
       v-if="topoAlreadyExists"
       class="alert alert-info mb-2 flex flex-row items-center">
       <span class="material-symbols-outlined"> info </span>
-      <p class="m-0">
+      <p class="m-0" data-testId="topo-already-exists-alert">
         A topo with this title and publication year already exists.
       </p>
     </div>
-    <form
-      id="new-topo-form"
-      class="w-full"
-      data-testId="new-topo-form"
-      @submit.prevent="onSubmit">
+    <form id="new-topo-form" class="w-full" @submit.prevent="onSubmit">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2">
         <TextField
           label="Title *"

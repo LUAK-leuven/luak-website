@@ -1,9 +1,9 @@
 import type { UnsavedGearItem } from '#shared/api/rest/gear';
 import type { DepositFee, RentalId } from '#shared/api/rest/rental';
 import {
-  createRentalItemId,
   type RentalItemId,
   type RentalItemName,
+  RentalItemType,
 } from '#shared/api/rest/rental/rentalItem';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
@@ -15,7 +15,7 @@ const GEAR = 'gear';
 export function useGearService() {
   const supabase = useSupabaseClient();
   const gearService = new GearService(supabase);
-  const gearRepository = serviceBuilder(supabase).inventoryRepo();
+  const { inventoryRepo, rentalItemRepo } = serviceBuilder(supabase);
 
   const getCompositeGearItems = async () => {
     const { data, error, status } = await useLazyAsyncData(
@@ -44,7 +44,7 @@ export function useGearService() {
   };
 
   const saveGearItem = async (args: UnsavedGearItem) => {
-    const inventoryId = await gearRepository.create(args);
+    const inventoryId = await inventoryRepo().create(args);
     return {
       inventoryId,
     };
@@ -64,17 +64,11 @@ export function useGearService() {
       throw new DuplicateRentalItemNameException(args.itemName);
     }
 
-    const { data } = await supabase
-      .from('RentalItems')
-      .insert({
-        name: args.itemName,
-        deposit_fee: args.depositFee,
-        item_type: 'gear',
-      })
-      .select('id')
-      .single()
-      .throwOnError();
-    return createRentalItemId(data.id);
+    return await rentalItemRepo().create({
+      name: args.itemName,
+      depositFee: args.depositFee,
+      type: RentalItemType.gear,
+    });
   };
 
   return {

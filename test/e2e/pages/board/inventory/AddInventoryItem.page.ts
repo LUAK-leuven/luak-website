@@ -17,7 +17,7 @@ export class AddInventoryItemPage {
 
   readonly chooseTopo = async () => {
     await this.page.getByRole('button', { name: 'topo' }).click();
-    return new TopoNewOrExisting(this.page);
+    return new NewTopo(this.page);
   };
 
   navigateToStep(step: 'NewTopo'): Promise<NewTopo>;
@@ -43,25 +43,8 @@ export class AddInventoryItemPage {
   }
 }
 
-class TopoNewOrExisting {
-  readonly description: Locator;
-
-  constructor(private readonly page: Page) {
-    this.description = page.getByTestId('topo-new-or-existing-description');
-  }
-
-  readonly chooseNewTopo = async () => {
-    await this.page.getByRole('button', { name: 'New topo' }).click();
-    return new NewTopo(this.page);
-  };
-
-  readonly chooseExisting = async () => {
-    await this.page.getByRole('button', { name: 'Existing copy' }).click();
-  };
-}
-
 export class NewTopo {
-  readonly newTopoForm: Locator;
+  readonly thisStep: Locator;
 
   private readonly titleField: Locator;
   private readonly publicationYearField: Locator;
@@ -74,19 +57,25 @@ export class NewTopo {
   private readonly detailsField: Locator;
   private readonly languagesField: Locator;
 
-  constructor(private readonly page: Page) {
-    this.newTopoForm = page.getByTestId('new-topo-form');
+  readonly topoAlreadyExistsAlert: Locator;
 
-    this.titleField = this.newTopoForm.getByTestId('title');
-    this.publicationYearField = this.newTopoForm.getByTestId('year-published');
-    this.authorsField = this.newTopoForm.getByTestId('authors');
-    this.countriesField = this.newTopoForm.getByTestId('countries');
-    this.topoConditionField = this.newTopoForm.getByTestId('topo-condition');
-    this.typesOfClimbingField = this.newTopoForm.getByTestId('typesOfClimbing');
-    this.tagsField = this.newTopoForm.getByTestId('tags');
-    this.placeInLibraryField = this.newTopoForm.getByTestId('place-in-library');
-    this.detailsField = this.newTopoForm.getByTestId('details');
-    this.languagesField = this.newTopoForm.getByTestId('languages');
+  constructor(private readonly page: Page) {
+    this.thisStep = page.getByTestId('NewTopo');
+
+    this.titleField = this.thisStep.getByTestId('title');
+    this.publicationYearField = this.thisStep.getByTestId('year-published');
+    this.authorsField = this.thisStep.getByTestId('authors');
+    this.countriesField = this.thisStep.getByTestId('countries');
+    this.topoConditionField = this.thisStep.getByTestId('topo-condition');
+    this.typesOfClimbingField = this.thisStep.getByTestId('typesOfClimbing');
+    this.tagsField = this.thisStep.getByTestId('tags');
+    this.placeInLibraryField = this.thisStep.getByTestId('place-in-library');
+    this.detailsField = this.thisStep.getByTestId('details');
+    this.languagesField = this.thisStep.getByTestId('languages');
+
+    this.topoAlreadyExistsAlert = this.thisStep.getByTestId(
+      'topo-already-exists-alert',
+    );
   }
 
   readonly fillNewTopoForm = async (
