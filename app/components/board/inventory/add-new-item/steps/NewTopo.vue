@@ -20,6 +20,7 @@
     TopoCondition,
   } from '#shared/api/rest/topo';
   import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
+  import { createRentalItemNameForTopo } from '#shared/domain/topo/topo';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
   import TopoConditionField from '~/components/board/inventory/add-new-item/steps/new-topo/TopoCondition.vue';
@@ -35,6 +36,8 @@
   const topoService = useTopoService();
   const distinctTopoLibraryValues =
     await topoService.getDistinctTopoLibraryValues();
+
+  const existingTopos = await topoService.getExistingTopos();
 
   const newTopoSchema = yupObject({
     title: nonEmptyString('Title'),
@@ -65,7 +68,7 @@
       .required(),
   });
 
-  const { handleSubmit } = useForm({
+  const { handleSubmit, values } = useForm({
     validationSchema: toTypedSchema(newTopoSchema),
   });
 
@@ -108,9 +111,33 @@
       console.log('validation errors:', errors);
     },
   );
+
+  const topoAlreadyExists = computed<boolean>(() => {
+    const { title, yearPublished } = values;
+    if (title !== undefined && yearPublished !== undefined) {
+      return existingTopos.value.some(
+        (existingName) =>
+          existingName ===
+          createRentalItemNameForTopo(
+            createTitle(title),
+            createYearPublished(yearPublished),
+          ),
+      );
+    } else {
+      return false;
+    }
+  });
 </script>
 <template>
   <Layout current-step="NewTopo">
+    <div
+      v-if="topoAlreadyExists"
+      class="alert alert-info mb-2 flex flex-row items-center">
+      <span class="material-symbols-outlined"> info </span>
+      <p class="m-0">
+        A topo with this title and publication year already exists.
+      </p>
+    </div>
     <form
       id="new-topo-form"
       class="w-full"
