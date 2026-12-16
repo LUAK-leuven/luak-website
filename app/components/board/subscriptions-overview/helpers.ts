@@ -1,4 +1,3 @@
-// Helper function to format student status enum values for display
 export const formatStudentStatus = (
   status: Database['public']['Enums']['student'],
 ) => {
@@ -11,7 +10,6 @@ export const formatStudentStatus = (
   return statusMap[status] || status;
 };
 
-// Helper function to format KBF/UIAA status enum values for display
 export const formatKbfUiaaStatus = (
   status: Database['public']['Enums']['kbf_uiaa'],
 ) => {
@@ -33,4 +31,5 @@ export const csvHeaders = {
   Sportscard: 'sportscard',
   KBFStatus: 'kbf_uiaa_member',
   SubscriptionDate: 'created_at',
+  Paid: 'has_paid',
 } as const;

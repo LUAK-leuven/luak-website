@@ -1,5 +1,8 @@
 <script lang="ts" setup>
+  import dayjs from 'dayjs';
+
   import { csvHeaders } from '~/components/board/subscriptions-overview/helpers';
+  import Button from '~/components/shared/Button.vue';
 
   const props = defineProps<{
     data: {
@@ -13,39 +16,33 @@
       sportscard: boolean;
       kbf_uiaa_member: Database['public']['Enums']['kbf_uiaa'];
       created_at: string;
+      has_paid: boolean;
     }[];
     filename: string;
     disabled?: boolean;
   }>();
 
-  // Export to CSV function
   const exportToCSV = () => {
-    // Convert data to CSV format
     const csvData = [
       Object.keys(csvHeaders),
       ...props.data.map((row) =>
-        Object.values(csvHeaders).map((header) => row[header] || ''),
+        Object.values(csvHeaders).map((header) => row[header] ?? ''),
       ),
     ];
 
-    // Convert to CSV string
     const csvString = csvData.map((row) => row.join(',')).join('\n');
 
-    // Create a Blob with the CSV data
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
 
-    // Create a download link
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
 
-    // Set link properties
     link.setAttribute('href', url);
     link.setAttribute(
       'download',
-      `${props.filename}-${new Date().toISOString().split('T')[0]!}.csv`,
+      `${props.filename}-${dayjs().format('YYYY-MM-DD')}.csv`,
     );
 
-    // Append to body, click, and remove
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -53,11 +50,11 @@
 </script>
 
 <template>
-  <button
+  <Button
     class="btn btn-outline btn-sm"
     :disabled="disabled"
     @click="exportToCSV">
     <span class="material-symbols-outlined mr-1">download</span>
     Export CSV
-  </button>
+  </Button>
 </template>
