@@ -219,8 +219,10 @@
       </div>
 
       <div class="flex justify-between items-center mb-4">
-        <p>Total active subscriptions: {{ filteredSubscriptions.length }}</p>
-        <!-- TODO: add has_paid to export -->
+        <p>
+          Total active subscriptions:
+          {{ filteredSubscriptions.filter((sub) => sub.has_paid).length }}
+        </p>
         <CsvExport
           :data="filteredSubscriptions"
           filename="subscriptions"
