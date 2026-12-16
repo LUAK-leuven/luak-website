@@ -69,6 +69,11 @@
   "agents": {
     "explore": {
       "model": "github-copilot/claude-haiku-5.5"
+    },
+    "build": {
+      "permissions": [
+        { "action": "shell", "resource": "ls *", "effect": "allow" }
+      ]
     }
   },
   "formatter": {

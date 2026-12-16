@@ -1,40 +1,36 @@
 <script setup lang="ts">
   import Button from '~/components/shared/Button.vue';
 
-  const { type, progress } = defineProps<{
-    type: 'success' | 'warning' | 'error' | 'info';
-    progress: number;
-  }>();
-  const emit = defineEmits<{
-    close: [];
-    pause: [];
-    resume: [];
+  defineProps<{
+    toast: Toast;
   }>();
 </script>
 
 <template>
   <div
-    class="alert relative flex justify-between overflow-hidden"
+    class="alert relative flex flex-row justify-between w-full border-0"
     :class="{
-      'alert-info': type === 'info',
-      'alert-success': type === 'success',
-      'alert-warning': type === 'warning',
-      'alert-error': type === 'error',
+      'alert-info': toast.type === 'info',
+      'alert-success': toast.type === 'success',
+      'alert-warning': toast.type === 'warning',
+      'alert-error': toast.type === 'error',
     }"
     role="alert"
     data-testId="toast"
-    @mouseenter="emit('pause')"
-    @mouseleave="emit('resume')">
-    <slot />
+    @mouseenter="toast.pause()"
+    @mouseleave="toast.resume()">
+    <p class="m-0 min-w-0 whitespace-normal">
+      {{ toast.message }}
+    </p>
     <Button
       class="btn btn-sm btn-circle btn-ghost text-xl self-center items-end"
       data-testId="toast-close-button"
-      @click="emit('close')">
+      @click="toast.close()">
       ✕
     </Button>
     <div
-      class="absolute bottom-0 left-0 h-1 bg-current opacity-50 transition-[width] duration-100 ease-linear"
-      :style="{ width: `${progress * 100}%` }"
+      class="absolute bottom-0 left-0 h-2 rounded-full bg-current opacity-50 transition-[width] duration-100 ease-linear"
+      :style="{ width: `${toast.progress * 100}%` }"
       data-testId="toast-progress" />
   </div>
 </template>

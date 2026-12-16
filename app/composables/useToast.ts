@@ -1,18 +1,30 @@
 import type { infer as ZodInfer } from 'zod';
 
+import { findBy } from '#shared/utils/utils';
+
 export type ToastType = 'success' | 'warning' | 'error' | 'info';
 
-export type ToastItem = {
+type ToastItem = {
   id: ToastId;
   type: ToastType;
   message: string;
   progress: number;
 };
 
+export type Toast = {
+  readonly id: ToastId;
+  readonly type: ToastType;
+  readonly message: string;
+  readonly progress: number;
+  pause: () => void;
+  resume: () => void;
+  close: () => void;
+};
+
 declare const _toastIdBrand: unique symbol;
 const toastIdSchema = entityIdSchema<typeof _toastIdBrand>();
-type ToastId = ZodInfer<typeof toastIdSchema>;
-const createToastId = (value: string) => toastIdSchema.parse(value);
+export type ToastId = ZodInfer<typeof toastIdSchema>;
+export const createToastId = (value: string) => toastIdSchema.parse(value);
 
 const TOAST_DURATION_MS = 5000;
 const PROGRESS_TICK_MS = 100;
@@ -64,7 +76,7 @@ export function useToast() {
     toastRemaining.set(id, TOAST_DURATION_MS);
     startInterval(id);
 
-    return id;
+    return computed(() => findBy(toasts_.value, 'id', id));
   };
 
   const close = (id: ToastId) => {
@@ -106,11 +118,30 @@ export function useToast() {
     }
   };
 
+  const createToast = (toast: ToastItem): Toast => {
+    return {
+      id: toast.id,
+      message: toast.message,
+      type: toast.type,
+      progress: toast.progress,
+      pause: () => {
+        pauseToast(toast.id);
+      },
+      resume: () => {
+        resumeToast(toast.id);
+      },
+      close: () => {
+        close(toast.id);
+      },
+    };
+  };
+
+  const toasts_ = computed<Toast[]>(() =>
+    toasts.value.map((toast) => createToast(toast)),
+  );
+
   return {
     show,
-    close,
-    pauseToast,
-    resumeToast,
-    toasts: readonly(toasts),
+    toasts: toasts_,
   };
 }
