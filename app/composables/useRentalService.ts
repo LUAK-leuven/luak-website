@@ -9,7 +9,7 @@ import {
 
 const RENTAL = 'rental';
 
-export function useRentalService() {
+export const useRentalService = () => {
   const rentalService = new RentalService(useSupabaseClient());
 
   const getAllRentals = async () => {
@@ -46,26 +46,26 @@ export function useRentalService() {
     };
   };
 
-  async function save(rental: UnsavedRental) {
+  const save = async (rental: UnsavedRental) => {
     const { id, error } = await rentalService.saveRental(rental);
     invalidateCaches();
     return { id, error };
-  }
+  };
 
-  async function edit(
+  const edit = async (
     id: RentalId,
     rental: Omit<Omit<UnsavedRental, 'memberId'>, 'boardMemberId'>,
-  ) {
+  ) => {
     const { error } = await rentalService.editRental(id, rental);
     invalidateCaches();
     return { error };
-  }
+  };
 
-  async function update(id: RentalId, rental: Omit<RentalUpdate, 'id'>) {
+  const update = async (id: RentalId, rental: Omit<RentalUpdate, 'id'>) => {
     const { error } = await rentalService.updateRental(id, rental);
     invalidateCaches();
     return { error };
-  }
+  };
 
   const getRentalsForUser = async (userId: UserId) => {
     const { data, status, error } = await useLazyAsyncData(
@@ -92,8 +92,8 @@ export function useRentalService() {
     getAllRentals,
     getRentalsForUser,
   };
-}
+};
 
-function invalidateCaches() {
+const invalidateCaches = () => {
   clearNuxtData((key) => key.startsWith(RENTAL));
-}
+};

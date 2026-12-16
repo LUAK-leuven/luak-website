@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import * as yup from 'yup';
+  import { object as yupObject, ref as yupRef, string as yupString } from 'yup';
 
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import Button from '~/components/shared/Button.vue';
@@ -15,13 +15,13 @@
 
   const { handleSubmit, isSubmitting } = useForm({
     validationSchema: toTypedSchema(
-      yup.object({
+      yupObject({
         password: yup_password.required(),
         password2: yup_password
           .required()
-          .oneOf([yup.ref('password')], 'Password does not match')
+          .oneOf([yupRef('password')], 'Password does not match')
           .label('password'),
-        email: yup.string(),
+        email: yupString(),
       }),
     ),
     initialValues: { email: user.value?.email },

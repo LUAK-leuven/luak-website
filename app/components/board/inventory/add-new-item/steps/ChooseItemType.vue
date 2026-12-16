@@ -9,7 +9,7 @@
       <Choose
         :choices="[
           { label: '⚙️ Gear', nextStep: 'GearNewOrExisting' },
-          { label: '📚 Topo', nextStep: 'TopoNewOrExisting' },
+          { label: '📚 Topo', nextStep: 'NewTopo' },
         ]" />
     </div>
   </Layout>

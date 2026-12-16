@@ -13,45 +13,28 @@ afterEach(() => {
 });
 
 test('useToast queues multiple toasts', () => {
-  const { toasts, show } = useToast();
+  const { show, toasts } = useToast();
 
   show('success', 'same message');
   show('success', 'same message');
 
   expect(toasts.value).toHaveLength(2);
-  expect(toasts.value[0]!.id).not.toBe(toasts.value[1]!.id);
 });
 
 test('useToast closes the toast with the matching id', () => {
-  const { show, close, toasts } = useToast();
+  const { show, toasts } = useToast();
 
-  const id1 = show('error', 'toast 1');
-  const id2 = show('warning', 'toast 2');
-  const id3 = show('info', 'hey');
+  const toast1 = show('error', 'toast 1');
+  const toast2 = show('warning', 'toast 2');
+  const toast3 = show('info', 'hey');
   expect(toasts.value).toHaveLength(3);
 
-  close(id2);
+  toast2.value!.close();
 
   expect(toasts.value).toHaveLength(2);
-  expect(toasts.value[0]!.id).toBe(id1);
-  expect(toasts.value[1]!.id).toBe(id3);
-});
-
-test('useToast does not close a toast with an unknown id', () => {
-  const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-  const { close, show, toasts } = useToast();
-  show('error', 'hi there');
-
-  const unknownId = crypto.randomUUID();
-  // @ts-expect-error ToastId is not exposed, but it's just a string so doesn't matter
-  close(unknownId);
-
-  expect(toasts.value).toHaveLength(1);
-  expect(warn).toHaveBeenCalledWith(
-    `Toast with id "${unknownId}" was not found.`,
-  );
-
-  warn.mockRestore();
+  expect(toasts.value).toContain(toast1.value);
+  expect(toasts.value).toContain(toast3.value);
+  expect(toasts.value).not.toContain(toast2.value);
 });
 
 test(`useToast automatically closes a toast after ${toastTimeout.toFixed()}ms`, async () => {
@@ -77,11 +60,11 @@ test('useToast exposes timed progress', async () => {
 
 test('useToast clears the timer when a toast is closed manually', async () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-  const { show, close, toasts } = useToast();
+  const { show, toasts } = useToast();
 
-  const id = show('info', 'another toast');
+  const toast = show('info', 'another toast');
   await vi.advanceTimersByTimeAsync(toastTimeout / 3);
-  close(id);
+  toast.value!.close();
 
   expect(toasts.value).toHaveLength(0);
 
@@ -95,13 +78,13 @@ test('useToast clears the timer when a toast is closed manually', async () => {
 test('useToast runs independent timers for each toast', async () => {
   const { show, toasts } = useToast();
 
-  show('error', 'toast 1');
+  const toast1 = show('error', 'toast 1');
   await vi.advanceTimersByTimeAsync(1000);
-  show('info', 'toast 2');
+  const toast2 = show('info', 'toast 2');
 
   await vi.advanceTimersByTimeAsync(1000);
-  expect(toasts.value[0]?.progress).toBe(toastProgress(2000));
-  expect(toasts.value[1]?.progress).toBe(toastProgress(1000));
+  expect(toast1.value?.progress).toBe(toastProgress(2000));
+  expect(toast2.value?.progress).toBe(toastProgress(1000));
 
   await vi.advanceTimersByTimeAsync(toastTimeout - 2000);
   expect(toasts.value).toHaveLength(1);
@@ -111,30 +94,30 @@ test('useToast runs independent timers for each toast', async () => {
 });
 
 test('useToast pauses a toast without changing its progress, and resumes', async () => {
-  const { show, pauseToast, resumeToast, toasts } = useToast();
+  const { show } = useToast();
 
-  const id1 = show('warning', 'toast 1');
-  show('error', 'toast 2');
+  const toast1 = show('warning', 'toast 1');
+  const toast2 = show('error', 'toast 2');
 
-  pauseToast(id1);
+  toast1.value!.pause();
   await vi.advanceTimersByTimeAsync(1000);
 
-  expect(toasts.value[0]?.progress).toBe(toastProgress(0));
-  expect(toasts.value[1]?.progress).toBe(toastProgress(1000));
+  expect(toast1.value?.progress).toBe(toastProgress(0));
+  expect(toast2.value?.progress).toBe(toastProgress(1000));
 
-  resumeToast(id1);
+  toast1.value!.resume();
   await vi.advanceTimersByTimeAsync(2000);
 
-  expect(toasts.value[0]?.progress).toBe(toastProgress(2000));
+  expect(toast1.value?.progress).toBe(toastProgress(2000));
 });
 
 test('useToast clears paused toast bookkeeping when dismissed', async () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-  const { show, pauseToast, close, toasts } = useToast();
-  const id = show('warning', 'hellooooo');
+  const { show, toasts } = useToast();
+  const toast = show('warning', 'hellooooo');
 
-  pauseToast(id);
-  close(id);
+  toast.value!.pause();
+  toast.value!.close();
 
   expect(toasts.value).toHaveLength(0);
 

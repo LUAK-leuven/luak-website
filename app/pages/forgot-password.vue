@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import * as yup from 'yup';
+  import { object as yupObject, string as yupString } from 'yup';
 
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import LuakButton from '~/components/shared/Button.vue';
@@ -9,8 +9,8 @@
   const supabase = useSupabaseClient();
   const url = useRequestURL();
 
-  const formSchema = yup.object({
-    email: yup.string().required().email(),
+  const formSchema = yupObject({
+    email: yupString().required().email(),
   });
   const { handleSubmit, isSubmitting, setFieldError } = useForm({
     validationSchema: toTypedSchema(formSchema),

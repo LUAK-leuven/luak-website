@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import * as yup from 'yup';
+  import { object as yupObject, ref as yupRef, string as yupString } from 'yup';
 
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
@@ -14,13 +14,13 @@
   const authError = ref<{ error: string; description: string }>();
   const showErrorModal = computed<boolean>(() => !!authError.value);
 
-  const formSchema = yup.object({
+  const formSchema = yupObject({
     pwd1: yup_password.required().label('password'),
     pwd2: yup_password
       .required()
-      .oneOf([yup.ref('pwd1')], 'Password does not match')
+      .oneOf([yupRef('pwd1')], 'Password does not match')
       .label('password'),
-    email: yup.string(),
+    email: yupString(),
   });
 
   const { handleSubmit, setValues } = useForm({

@@ -20,11 +20,8 @@ test('Navigate to add new topo step', async ({ luakPage }) => {
   const boardSectionPage = await luakPage.toBoardSection();
   const addInventoryItemPage = await boardSectionPage.addInventoryItem();
 
-  const topoNewOrExistingStep = await addInventoryItemPage.chooseTopo();
-  await expect(topoNewOrExistingStep.description).toBeVisible();
-
-  const newTopoStep = await topoNewOrExistingStep.chooseNewTopo();
-  await expect(newTopoStep.newTopoForm).toBeVisible();
+  const newTopoStep = await addInventoryItemPage.chooseTopo();
+  await expect(newTopoStep.thisStep).toBeVisible();
 });
 
 const newTopoTest = test.extend<{ addNewTopoStep: NewTopo }>({
@@ -32,7 +29,7 @@ const newTopoTest = test.extend<{ addNewTopoStep: NewTopo }>({
     const addInventoryItemPage = new AddInventoryItemPage(page);
     const newTopoStep = await addInventoryItemPage.navigateToStep('NewTopo');
 
-    await expect(newTopoStep.newTopoForm).toBeVisible();
+    await expect(newTopoStep.thisStep).toBeVisible();
 
     await use(newTopoStep);
   },
@@ -52,7 +49,9 @@ newTopoTest(
     });
     await addNewTopoStep.submit();
 
-    await expect(luakPage.toastMessage).toContainText('success');
+    await expect(luakPage.toastMessage).toContainText(
+      'New topo saved successfully',
+    );
     await expect(page).toHaveURL(/.*\/topos\/.*/);
 
     const topoPage = new TopoDetailsPage(page);
@@ -91,7 +90,9 @@ newTopoTest(
     });
     await addNewTopoStep.submit();
 
-    await expect(luakPage.toastMessage).toContainText('success');
+    await expect(luakPage.toastMessage).toContainText(
+      'New topo saved successfully',
+    );
     await expect(page).toHaveURL(/.*\/topos\/.*/);
 
     const topoPage = new TopoDetailsPage(page);
@@ -119,12 +120,15 @@ newTopoTest(
     services: {
       prodServices: { rentalItemRepo },
     },
+    page,
   }) => {
     await rentalItemRepo().create({
       name: createRentalItemName('A Topo (2000)'),
       depositFee: createDepositFee(0),
       type: RentalItemType.topo,
     });
+
+    await page.reload();
 
     await addNewTopoStep.fillNewTopoForm({
       title: 'A Topo',
@@ -135,10 +139,11 @@ newTopoTest(
       typesOfClimbing: ['Multipitch'],
       languages: ['English'],
     });
+    await expect(addNewTopoStep.topoAlreadyExistsAlert).toBeVisible();
     await addNewTopoStep.submit();
 
     await expect(luakPage.toastMessage).toContainText(
-      "A topo with this title and publication year already exists. Use the 'existing topo' flow to add a new copy instead.",
+      'New topo saved successfully',
     );
   },
 );

@@ -1,5 +1,9 @@
 <script lang="ts" setup>
-  import * as yup from 'yup';
+  import {
+    bool as yupBool,
+    object as yupObject,
+    string as yupString,
+  } from 'yup';
 
   import BoolField from '~/components/form-input/vee-validate/BoolField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
@@ -13,11 +17,11 @@
 
   const userData = await userService.getUserInfo();
 
-  const formSchema = yup.object({
-    firstName: yup.string().label('First name'),
-    lastName: yup.string().label('Last name'),
-    newsletter: yup.bool(),
-    whatsapp: yup.bool(),
+  const formSchema = yupObject({
+    firstName: yupString().label('First name'),
+    lastName: yupString().label('Last name'),
+    newsletter: yupBool(),
+    whatsapp: yupBool(),
     phoneNumber: yup_phone,
   });
   const isChangedSuccessful = ref(false);

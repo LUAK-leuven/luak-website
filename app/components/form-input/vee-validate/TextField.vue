@@ -13,6 +13,7 @@
       disabled?: boolean;
       round?: boolean;
       autocomplete?: AutoFillField | undefined;
+      tooltip?: string | undefined;
     }>(),
     {
       type: 'text',
@@ -21,6 +22,7 @@
       label: undefined,
       round: false,
       autocomplete: undefined,
+      tooltip: undefined,
     },
   );
 
@@ -38,7 +40,8 @@
     :placeholder="placeholder"
     :disabled="disabled"
     :round="round"
-    :autocomplete="autocomplete">
+    :autocomplete="autocomplete"
+    :tooltip="tooltip">
     <template #label-start>
       <slot name="label-start" />
     </template>

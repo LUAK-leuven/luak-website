@@ -26,7 +26,7 @@
       </div>
       <Choose
         :choices="[
-          { label: 'Create new', nextStep: 'WIP' },
+          { label: 'Create new', nextStep: 'NewRentalItem' },
           {
             label: 'Select existing',
             nextStep: 'SelectExistingRentalItem',

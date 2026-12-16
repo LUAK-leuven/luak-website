@@ -14,10 +14,12 @@ import {
   type NewTopoWithNewRentalItem,
   newTopoWithNewRentalItemSchema,
   type PlaceInLibrary,
+  type Title,
   TopoCondition,
   type TopoDetails,
   type TopoId,
   type TopoLibraryItem,
+  type YearPublished,
 } from '#shared/api/rest/topo';
 import {
   createAuthor,
@@ -157,6 +159,21 @@ export class SupabaseTopoRepository implements TopoRepository {
         .filter((it) => it !== undefined),
       languages: languages.map(createLanguage),
     };
+  }
+
+  async findExisting(args: {
+    title: Title;
+    yearPublished: YearPublished;
+  }): Promise<RentalItemId | undefined> {
+    const { data } = await this.supabaseClient
+      .from('RentalItems')
+      .select('id')
+      .eq('name', createRentalItemNameForTopo(args.title, args.yearPublished))
+      .eq('item_type', 'topo')
+      .maybeSingle()
+      .throwOnError();
+
+    return data === null ? undefined : createRentalItemId(data.id);
   }
 }
 

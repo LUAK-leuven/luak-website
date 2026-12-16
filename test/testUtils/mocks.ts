@@ -11,6 +11,7 @@ export const topoRepositoryMock = (
   createForExistingRentalItem: unused,
   createWithNewRentalItem: unused,
   getDistinctTopoLibraryValues: unused,
+  findExisting: unused,
   ...overrides,
 });
 

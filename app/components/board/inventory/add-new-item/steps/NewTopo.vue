@@ -1,6 +1,11 @@
 <script setup lang="ts">
   import dayjs from 'dayjs';
-  import * as yup from 'yup';
+  import {
+    array as yupArray,
+    number as yupNumber,
+    object as yupObject,
+    string as yupString,
+  } from 'yup';
 
   import {
     createAuthor,
@@ -15,6 +20,7 @@
     TopoCondition,
   } from '#shared/api/rest/topo';
   import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
+  import { createRentalItemNameForTopo } from '#shared/domain/topo/topo';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import SelectCountry from '~/components/board/inventory/add-new-item/steps/new-topo/SelectCountry.vue';
   import TopoConditionField from '~/components/board/inventory/add-new-item/steps/new-topo/TopoCondition.vue';
@@ -31,16 +37,16 @@
   const distinctTopoLibraryValues =
     await topoService.getDistinctTopoLibraryValues();
 
-  const newTopoSchema = yup.object({
+  const existingTopos = await topoService.getExistingTopos();
+
+  const newTopoSchema = yupObject({
     title: nonEmptyString('Title'),
-    authors: yup.array().of(nonEmptyString('Author')).required(),
-    countries: yup
-      .array()
+    authors: yupArray().of(nonEmptyString('Author')).required(),
+    countries: yupArray()
       .of(nonEmptyString('Country'))
       .min(1, 'At least one country is required')
       .required(),
-    yearPublished: yup
-      .number()
+    yearPublished: yupNumber()
       .integer()
       .min(0, 'Year must be a positive number')
       .max(dayjs().year(), 'Year cannot be in the future')
@@ -49,22 +55,20 @@
       Object.values(TopoCondition),
       'Condition must be one of the allowed values',
     ),
-    typesOfClimbing: yup
-      .array()
+    typesOfClimbing: yupArray()
       .of(nonEmptyString('Climbing Type'))
       .min(1, 'At least one climbing type is required')
       .required(),
-    tags: yup.array().of(nonEmptyString('Tag')).required(),
+    tags: yupArray().of(nonEmptyString('Tag')).required(),
     placeInLibrary: nonEmptyString('Place in Library'),
-    details: yup.string(),
-    languages: yup
-      .array()
+    details: yupString(),
+    languages: yupArray()
       .of(nonEmptyString('Language'))
       .min(1, 'At least one language is required')
       .required(),
   });
 
-  const { handleSubmit } = useForm({
+  const { handleSubmit, values } = useForm({
     validationSchema: toTypedSchema(newTopoSchema),
   });
 
@@ -107,14 +111,34 @@
       console.log('validation errors:', errors);
     },
   );
+
+  const topoAlreadyExists = computed<boolean>(() => {
+    const { title, yearPublished } = values;
+    if (title !== undefined && yearPublished !== undefined) {
+      return existingTopos.value.some(
+        (existingName) =>
+          existingName ===
+          createRentalItemNameForTopo(
+            createTitle(title),
+            createYearPublished(yearPublished),
+          ),
+      );
+    } else {
+      return false;
+    }
+  });
 </script>
 <template>
   <Layout current-step="NewTopo">
-    <form
-      id="new-topo-form"
-      class="w-full"
-      data-testId="new-topo-form"
-      @submit="onSubmit">
+    <div
+      v-if="topoAlreadyExists"
+      class="alert alert-info mb-2 flex flex-row items-center">
+      <span class="material-symbols-outlined"> info </span>
+      <p class="m-0" data-testId="topo-already-exists-alert">
+        A topo with this title and publication year already exists.
+      </p>
+    </div>
+    <form id="new-topo-form" class="w-full" @submit.prevent="onSubmit">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2">
         <TextField
           label="Title *"

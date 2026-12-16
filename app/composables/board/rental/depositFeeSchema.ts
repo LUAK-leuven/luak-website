@@ -1,7 +1,6 @@
-import * as yup from 'yup';
+import { number as yupNumber } from 'yup';
 
-export const depositFeeSchema = yup
-  .number()
+export const depositFeeSchema = yupNumber()
   .label('deposit fee')
   .required()
   .min(0)

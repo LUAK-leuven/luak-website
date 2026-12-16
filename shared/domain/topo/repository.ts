@@ -5,9 +5,11 @@ import type {
 import type {
   ExistingTopoLibraryValues,
   NewTopoForExistingRentalItem,
+  Title,
   TopoDetails,
   TopoId,
   TopoLibraryItem,
+  YearPublished,
 } from '#shared/api/rest/topo';
 
 export interface TopoRepository {
@@ -20,6 +22,11 @@ export interface TopoRepository {
   createWithNewRentalItem(
     topo: Omit<NewTopoForExistingRentalItem, 'rentalItemId'>,
   ): Promise<{ topoId: TopoId; rentalItemId: RentalItemId }>;
+
+  findExisting(args: {
+    title: Title;
+    yearPublished: YearPublished;
+  }): Promise<RentalItemId | undefined>;
 
   getDistinctTopoLibraryValues(): Promise<ExistingTopoLibraryValues>;
 }

@@ -1,4 +1,4 @@
-import * as yup from 'yup';
+import { object as yupObject, string as yupString } from 'yup';
 
 import type { GearItemId } from '#shared/api/rest/gear';
 import type { DepositFee } from '#shared/api/rest/rental';
@@ -32,13 +32,12 @@ export function useRentalForm(
   allGear: RentalItemWithAvailability[],
   allTopos: RentalItemWithAvailability[],
 ) {
-  const formSchema = yup.object({
-    memberId: yup
-      .string<UserId | 'non-user'>()
-      .required('You must select a member.'),
-    dateBorrow: yup.string().required().label('date borrow'),
-    dateReturn: yup
-      .string()
+  const formSchema = yupObject({
+    memberId: yupString<UserId | 'non-user'>().required(
+      'You must select a member.',
+    ),
+    dateBorrow: yupString().required().label('date borrow'),
+    dateReturn: yupString()
       .required()
       .test(
         'isAfter',
@@ -52,17 +51,16 @@ export function useRentalForm(
     gear: createRentalSelectionSchema(allGear),
     topos: createRentalSelectionSchema(allTopos),
     depositFee: depositFeeSchema,
-    paymentMethod: yup.string<'transfer' | 'cash'>().when('depositFee', {
+    paymentMethod: yupString<'transfer' | 'cash'>().when('depositFee', {
       is: (depositFee: number) => depositFee > 0,
       then: (schema) => schema.required('You must select a payment method.'),
       otherwise: (schema) => schema.notRequired().default('cash'),
     }),
-    contactInfo: yup
-      .object({
-        fullName: yup.string().required().label('full name'),
-        email: yup.string().email().label('email'),
-        phone: yup_phone.label('phone number'),
-      })
+    contactInfo: yupObject({
+      fullName: yupString().required().label('full name'),
+      email: yupString().email().label('email'),
+      phone: yup_phone.label('phone number'),
+    })
       .optional()
       .default(undefined)
       .test('email and phone', function (contact) {
@@ -74,7 +72,7 @@ export function useRentalForm(
         }
         return true;
       }),
-    comments: yup.string(),
+    comments: yupString(),
   });
 
   const {
