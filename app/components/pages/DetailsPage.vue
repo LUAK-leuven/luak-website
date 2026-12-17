@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends { id: EntityId } | null | undefined">
-  import type { RoutesNamedLocations } from '@typed-router';
+  import type { RouteLocationAsRelative } from 'vue-router';
 
   import BackButton from '~/components/shared/BackButton.vue';
 
@@ -10,7 +10,7 @@
       data: T;
       isLoading: boolean;
       error?: string | undefined;
-      backTo?: RoutesNamedLocations | undefined;
+      backTo?: RouteLocationAsRelative | undefined;
       defaultError?: string | undefined;
     }>(),
     {

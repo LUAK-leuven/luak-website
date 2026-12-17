@@ -1,9 +1,9 @@
 <script setup lang="ts">
-  import type { RoutesNamedLocations } from '@typed-router';
+  import type { RouteLocationAsRelative } from 'vue-router';
 
   import Button from '~/components/shared/Button.vue';
 
-  defineProps<{ to: RoutesNamedLocations | undefined }>();
+  defineProps<{ to: RouteLocationAsRelative | undefined }>();
 
   const router = useRouter();
 </script>

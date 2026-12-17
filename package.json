@@ -65,7 +65,6 @@
     "@vueuse/router": "^15.1.0",
     "better-sqlite3": "^13.2.0",
     "dayjs": "^1.11.23",
-    "nuxt-typed-router": "^4.0.13",
     "qrcode": "^1.5.4",
     "yup": "^1.7.1"
   },

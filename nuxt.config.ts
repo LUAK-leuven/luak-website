@@ -35,6 +35,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   experimental: {
+    typedPages: true,
     typescriptPlugin: true,
   },
 
@@ -46,17 +47,8 @@ export default defineNuxtConfig({
     '@vee-validate/nuxt',
     '@nuxt/eslint',
     'nuxt-studio',
-    'nuxt-typed-router',
     '@sentry/nuxt/module',
   ],
-
-  nitro: {
-    typescript: {
-      tsConfig: {
-        compilerOptions: tsCompilerOptions,
-      },
-    },
-  },
 
   runtimeConfig: {
     public: {
@@ -109,6 +101,9 @@ export default defineNuxtConfig({
         strictTemplates: true,
         dataAttributes: ['data-testId', 'data-tip'],
       },
+    },
+    serverTsConfig: {
+      compilerOptions: tsCompilerOptions,
     },
     sharedTsConfig: {
       compilerOptions: {
