@@ -8,7 +8,7 @@ import {
 } from 'zod';
 
 import type { TotalAmount as InventoryItemTotalAmount } from '#shared/api/rest/inventory';
-import { rentalItemIdSchema } from '#shared/api/rest/rental/rentalItem';
+import { rentalItemIdSchema } from '#shared/api/rest/rentalItem';
 import { yearSchema } from '#shared/types/common';
 import { entityIdSchema } from '#shared/types/ddd';
 

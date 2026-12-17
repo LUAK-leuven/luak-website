@@ -5,7 +5,7 @@ import type {
   RentalItemId,
   RentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import type { UserId } from '#shared/api/rest/user';
 import { DomainValidationException } from '~/model/DomainValidationException';
 

@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 
 import { createGearInventoryId } from '#shared/api/rest/gear';
 import { createItemArchivedEvent } from '#shared/api/rest/inventory';
-import { RentalItemType } from '#shared/api/rest/rental/rentalItem';
+import { RentalItemType } from '#shared/api/rest/rentalItem';
 import { createTopoId } from '#shared/api/rest/topo';
 import { authStateFile, test } from '#test/e2e/fixtures';
 import { InventoryPage } from '#test/e2e/pages/board/inventory/inventory.page';

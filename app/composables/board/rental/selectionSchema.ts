@@ -4,7 +4,7 @@ import type {
   RentalItemId,
   RentalItemName,
   TotalAmount,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { entries } from '#shared/utils/utils';
 
 export const createRentalSelectionSchema = (

@@ -9,6 +9,10 @@ import {
 } from 'zod';
 
 import type {
+  AvailableAmount,
+  OutstandingAmount,
+} from '#shared/api/rest/availability';
+import type {
   InitialAmount,
   InventoryItemEvent,
   TotalAmount as InventoryItemTotalAmount,
@@ -18,14 +22,12 @@ import type {
   RentalId,
   RentalMemberName,
 } from '#shared/api/rest/rental';
-import type { AvailableAmount } from '#shared/api/rest/rental/availability';
 import {
-  type OutstandingAmount,
   type RentalItemId,
   rentalItemIdSchema,
   type RentalItemName,
   type TotalAmount as RentalItemTotalAmount,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { amountSchema, dateSchema } from '#shared/types/common';
 import { entityIdSchema } from '#shared/types/ddd';
 
@@ -61,11 +63,13 @@ export type GearInventoryDetails = {
     events: InventoryItemEvent[];
     isArchived: boolean;
   }[];
-  rentals: {
-    id: RentalId;
-    rentedAmount: OutstandingAmount;
-    memberName: RentalMemberName;
-  }[];
+  rentals: RentalForItem[];
+};
+
+export type RentalForItem = {
+  id: RentalId;
+  rentedAmount: OutstandingAmount;
+  memberName: RentalMemberName;
 };
 
 declare const _gearDetailsBrand: unique symbol;

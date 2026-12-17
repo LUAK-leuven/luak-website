@@ -4,7 +4,7 @@ import {
   createRentalItemName,
   type RentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { authStateFile, test } from '#test/e2e/fixtures';
 import { InventoryPage } from '#test/e2e/pages/board/inventory/inventory.page';
 import { RentalDetailsPage } from '#test/e2e/pages/rental/details.page';

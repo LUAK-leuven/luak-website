@@ -6,7 +6,7 @@ import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repositor
 import {
   createRentalItemId,
   type RentalItemId,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import {
   type ExistingTopoLibraryValues,
   type NewTopoForExistingRentalItem,

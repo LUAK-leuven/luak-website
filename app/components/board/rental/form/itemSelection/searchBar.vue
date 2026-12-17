@@ -1,9 +1,9 @@
 <script setup lang="ts">
-  import type { AvailableAmount } from '#shared/api/rest/rental/availability';
+  import type { AvailableAmount } from '#shared/api/rest/availability';
   import type {
     RentalItemId,
     RentalItemName,
-  } from '#shared/api/rest/rental/rentalItem';
+  } from '#shared/api/rest/rentalItem';
   import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
 
   const props = defineProps<{

@@ -1,9 +1,7 @@
 import { expect, test } from 'vitest';
 
-import {
-  createOutstandingAmount,
-  createRentalItemName,
-} from '#shared/api/rest/rental/rentalItem';
+import { createOutstandingAmount } from '#shared/api/rest/availability';
+import { createRentalItemName } from '#shared/api/rest/rentalItem';
 
 test.describe('createRentalItemName', () => {
   test('accepts a nonempty name', () => {
