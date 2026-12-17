@@ -1,7 +1,7 @@
 <script setup lang="ts">
-  import type { RoutesNamedLocations } from '@typed-router';
+  import type { RouteLocationAsRelative } from 'vue-router';
 
-  defineProps<{ text: string; to: RoutesNamedLocations }>();
+  defineProps<{ text: string; to: RouteLocationAsRelative }>();
 </script>
 <template>
   <NuxtLink class="flex flex-row gap-1 items-center" :to="to">

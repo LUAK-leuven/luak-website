@@ -2,7 +2,7 @@
   setup
   lang="ts"
   generic="T extends Pick<PictureDocument, 'title' | 'image' | 'date'>">
-  import type { RoutesNamedLocations } from '@typed-router';
+  import type { RouteLocationAsRelative } from 'vue-router';
 
   import BackButton from '~/components/shared/BackButton.vue';
   import type { PictureDocument } from '~/composables/useContentDocument';
@@ -10,7 +10,7 @@
 
   defineProps<{
     doc: T;
-    backTo: RoutesNamedLocations;
+    backTo: RouteLocationAsRelative;
   }>();
 </script>
 <template>
