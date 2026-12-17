@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import type { RouteLocationAsRelative } from 'vue-router';
 
-  import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
-  import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+  import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
+  import type { RentalItemId } from '#shared/api/rest/rentalItem';
 
   defineProps<{
     items: RentalItemWithAvailability[];

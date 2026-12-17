@@ -1,4 +1,4 @@
-import { createRentalItemName } from '#shared/api/rest/rental/rentalItem';
+import { createRentalItemName } from '#shared/api/rest/rentalItem';
 import type { NewTopoWithNewRentalItem } from '#shared/api/rest/topo';
 import { serviceBuilder } from '#shared/serviceBuilder';
 

@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import dayjs from 'dayjs';
 
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import { navigateTo } from '#test/e2e/fixtures';
 import type { StepId } from '~/utils/board/inventory/add-new-item/Step';
 

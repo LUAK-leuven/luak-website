@@ -27,7 +27,7 @@ import {
   createRentalItemId,
   createRentalItemName,
   type RentalItemName,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { calculateRetirementDate } from '#shared/domain/inventory/gear';
 import {
   foldInventoryItemEvents,

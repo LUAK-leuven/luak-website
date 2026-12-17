@@ -18,7 +18,7 @@ import {
   createRentalItemName,
   type RentalItemId,
   type RentalItemName,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import type { Database } from '#shared/types/database.types';
 import { findBy } from '#shared/utils/utils';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
-  import { RentalItemType } from '#shared/api/rest/rental/rentalItem';
+  import type { RentalItemId } from '#shared/api/rest/rentalItem';
+  import { RentalItemType } from '#shared/api/rest/rentalItem';
   import RentalItem from '~/components/board/rental/return/RentalItem.vue';
   import TextArea from '~/components/form-input/vee-validate/TextArea.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';

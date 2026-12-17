@@ -1,7 +1,4 @@
-import type {
-  RentalItemId,
-  RentalItemName,
-} from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemId, RentalItemName } from '#shared/api/rest/rentalItem';
 import type {
   ExistingTopoLibraryValues,
   NewTopoForExistingRentalItem,

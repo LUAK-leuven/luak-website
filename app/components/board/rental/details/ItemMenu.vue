@@ -3,7 +3,7 @@
   import type {
     RentalItemId,
     RentalItemType,
-  } from '#shared/api/rest/rental/rentalItem';
+  } from '#shared/api/rest/rentalItem';
   import Button from '~/components/shared/Button.vue';
 
   defineProps<{

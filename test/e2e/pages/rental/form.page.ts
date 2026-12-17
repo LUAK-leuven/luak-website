@@ -4,7 +4,7 @@ import type { Dayjs } from 'dayjs';
 import {
   type RentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { regexEscape } from '#shared/utils/utils';
 import { navigateTo } from '#test/e2e/fixtures';
 import { RentalDetailsPage } from '#test/e2e/pages/rental/details.page';

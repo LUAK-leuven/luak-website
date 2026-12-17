@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import type { Dayjs } from 'dayjs';
 
 import { createRentalId, type RentalId } from '#shared/api/rest/rental';
-import type { RentalItemName } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemName } from '#shared/api/rest/rentalItem';
 import { uuidRegex } from '#shared/utils/utils';
 import { navigateTo } from '#test/e2e/fixtures';
 import { LostGearPage } from '#test/e2e/pages/lost-gear.page';

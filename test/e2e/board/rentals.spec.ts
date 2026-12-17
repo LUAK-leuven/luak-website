@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import {
   createRentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { sleep, uuidRegex } from '#shared/utils/utils';
 import { authStateFile, navigateTo, test } from '#test/e2e/fixtures';
 import { RentalDetailsPage } from '#test/e2e/pages/rental/details.page';

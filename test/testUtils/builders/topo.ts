@@ -2,7 +2,7 @@ import { createTotalAmount } from '#shared/api/rest/inventory';
 import {
   createRentalItemId,
   type RentalItemId,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import {
   createAuthor,
   createClimbingType,

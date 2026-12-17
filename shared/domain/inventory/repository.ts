@@ -4,7 +4,7 @@ import type {
   GearRetirementInfo,
   UnsavedGearItem,
 } from '#shared/api/rest/gear';
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type {
   GearInventoryRecord,
   GearItemRecord,

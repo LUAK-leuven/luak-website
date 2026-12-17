@@ -1,15 +1,15 @@
 import { mockComponent, mountSuspended } from '@nuxt/test-utils/runtime';
 import { expect, test } from 'vitest';
 
-import { createDepositFee } from '#shared/api/rest/rental';
 import {
   createAvailableAmount,
   type RentalItemWithAvailability,
-} from '#shared/api/rest/rental/availability';
+} from '#shared/api/rest/availability';
+import { createDepositFee } from '#shared/api/rest/rental';
 import {
   createRentalItemName,
   createTotalAmount,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { aRandomRentalItemId } from '#test/builders/rental';
 import { emitFromChild } from '#test/vitest/emitFromChild';
 import ItemSelection from '~/components/board/rental/form/itemSelection/index.vue';

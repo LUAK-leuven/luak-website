@@ -5,7 +5,7 @@ import {
 import {
   createRentalItemId,
   type RentalItemId,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 
 export const anUnsavedGearItem = (
   args: Partial<{

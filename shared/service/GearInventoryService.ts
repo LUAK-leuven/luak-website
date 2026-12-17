@@ -1,6 +1,6 @@
+import { createAvailableAmount } from '#shared/api/rest/availability';
 import type { GearInventoryDetails, GearItemId } from '#shared/api/rest/gear';
-import { createAvailableAmount } from '#shared/api/rest/rental/availability';
-import { createTotalAmount } from '#shared/api/rest/rental/rentalItem';
+import { createTotalAmount } from '#shared/api/rest/rentalItem';
 import { calculateRetirementDate } from '#shared/domain/inventory/gear';
 import type { GearInventoryService } from '#shared/domain/inventory/GearInventoryService';
 import type { InventoryRepository } from '#shared/domain/inventory/repository';

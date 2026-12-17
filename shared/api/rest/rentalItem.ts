@@ -39,13 +39,6 @@ export type RentalItemName = z.infer<typeof rentalItemNameSchema>;
 export const createRentalItemName = (value: string): RentalItemName =>
   rentalItemNameSchema.parse(value);
 
-declare const _outstandingAmountBrand: unique symbol;
-const outstandingAmountSchema =
-  amountSchema.brand<typeof _outstandingAmountBrand>();
-export type OutstandingAmount = z.infer<typeof outstandingAmountSchema>;
-export const createOutstandingAmount = (n: number): OutstandingAmount =>
-  outstandingAmountSchema.parse(n);
-
 declare const _totalAmountBrand: unique symbol;
 const totalAmountSchema = amountSchema.brand<typeof _totalAmountBrand>();
 export type TotalAmount = z.infer<typeof totalAmountSchema>;

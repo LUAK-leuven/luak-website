@@ -3,7 +3,7 @@ import dayjs, { type Dayjs } from 'dayjs';
 
 import type { ItemEvent } from '#shared/api/rest/inventory';
 import type { RentalId } from '#shared/api/rest/rental';
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import {
   createTitle,
   type NewTopoWithNewRentalItem,

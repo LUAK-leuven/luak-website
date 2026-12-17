@@ -3,10 +3,7 @@ import { expect } from 'vitest';
 
 import { SupabaseRentalItemRepository } from '#shared/adapter-supabase/rental/RentalItemRepository';
 import * as RentalItemTable from '#shared/adapter-supabase/rental/RentalItemTable';
-import {
-  type RentalItemId,
-  RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+import { type RentalItemId, RentalItemType } from '#shared/api/rest/rentalItem';
 import type { Database } from '#shared/types/database.types';
 import { aRentalInput } from '#test/builders/rental';
 import { anUnsavedRentalItem } from '#test/builders/RentalItem';

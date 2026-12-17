@@ -2,7 +2,7 @@
   import { number as yupNumber, object as yupObject } from 'yup';
 
   import { createDepositFee } from '#shared/api/rest/rental';
-  import { createRentalItemName } from '#shared/api/rest/rental/rentalItem';
+  import { createRentalItemName } from '#shared/api/rest/rentalItem';
   import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';

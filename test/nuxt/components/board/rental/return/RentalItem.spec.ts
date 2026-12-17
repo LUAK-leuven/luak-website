@@ -1,7 +1,7 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime';
 import { describe, expect, test } from 'vitest';
 
-import { createRentalItemName } from '#shared/api/rest/rental/rentalItem';
+import { createRentalItemName } from '#shared/api/rest/rentalItem';
 import { aRandomRentalId, aRentalItem } from '#test/builders/rental';
 import RentalItemComponent from '~/components/board/rental/return/RentalItem.vue';
 

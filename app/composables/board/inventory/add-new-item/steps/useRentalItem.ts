@@ -2,7 +2,7 @@ import {
   createRentalItemName,
   type RentalItemId,
   rentalItemIdSchema,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 
 export const useRentalItem = () => {
   const error = ref<Error | undefined>(undefined);

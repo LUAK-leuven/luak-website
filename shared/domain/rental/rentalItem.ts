@@ -1,10 +1,10 @@
+import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
 import type { DepositFee } from '#shared/api/rest/rental';
-import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
 import type {
   RentalItemId,
   RentalItemName,
   UnsavedRentalItem,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 
 export interface RentalItemRepository {
   getAllRentalGearItems(): Promise<RentalItemWithAvailability[]>;

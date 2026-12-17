@@ -1,11 +1,11 @@
 <script lang="ts" setup>
+  import type { AvailableAmount } from '#shared/api/rest/availability';
   import type { DepositFee } from '#shared/api/rest/rental';
-  import type { AvailableAmount } from '#shared/api/rest/rental/availability';
   import type {
     RentalItemId,
     RentalItemName,
     TotalAmount,
-  } from '#shared/api/rest/rental/rentalItem';
+  } from '#shared/api/rest/rentalItem';
   import InputNumber from '~/components/form-input/NumberCompact.vue';
 
   defineProps<{

@@ -4,7 +4,7 @@ import { createDepositFee } from '#shared/api/rest/rental';
 import {
   createRentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { authStateFile, test } from '#test/e2e/fixtures';
 import {
   AddInventoryItemPage,

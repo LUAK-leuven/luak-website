@@ -1,7 +1,7 @@
 <script setup lang="ts">
+  import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
   import { createDepositFee, type DepositFee } from '#shared/api/rest/rental';
-  import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
-  import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+  import type { RentalItemId } from '#shared/api/rest/rentalItem';
   import type { UserId } from '#shared/api/rest/user.ts';
   import DepositFeeField from '~/components/board/rental/form/DepositFeeField.vue';
   import Text from '~/components/form-input/Text.vue';

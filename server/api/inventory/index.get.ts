@@ -1,11 +1,11 @@
 import * as z from 'zod';
 
 import luakEventHandler from '#server/luakEventHandler';
-import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
+import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
 import {
   RentalItemType,
   rentalItemTypeSchema,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 
 const querySchema = z.object({
   itemType: rentalItemTypeSchema,

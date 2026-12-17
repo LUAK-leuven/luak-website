@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { createGearItemId } from '#shared/api/rest/gear';
 import type { RentalId } from '#shared/api/rest/rental';
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 
 export class GearService {

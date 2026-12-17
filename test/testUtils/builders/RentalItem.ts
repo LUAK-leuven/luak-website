@@ -3,7 +3,7 @@ import {
   createRentalItemName,
   RentalItemType,
   type UnsavedRentalItem,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { randomInt, randomOf } from '#shared/utils/utils';
 
 export const anUnsavedRentalItem = (

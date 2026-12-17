@@ -5,18 +5,18 @@ import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repositor
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
 import * as RentalItemTable from '#shared/adapter-supabase/rental/RentalItemTable';
 import * as RentedItemsTable from '#shared/adapter-supabase/rental/RentedItemsTable';
-import { createDepositFee } from '#shared/api/rest/rental';
 import {
   createAvailableAmount,
   type RentalItemWithAvailability,
-} from '#shared/api/rest/rental/availability';
+} from '#shared/api/rest/availability';
+import { createDepositFee } from '#shared/api/rest/rental';
 import {
   createRentalItemId,
   createRentalItemName,
   createTotalAmount,
   type RentalItemId,
   type UnsavedRentalItem,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
 import type { Database } from '#shared/types/database.types';
 import { sum } from '#shared/utils/utils';

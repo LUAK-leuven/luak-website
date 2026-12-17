@@ -14,7 +14,7 @@
     createPurchaseDate,
   } from '#shared/api/rest/gear';
   import { createInitialAmount } from '#shared/api/rest/inventory';
-  import { createRentalItemId } from '#shared/api/rest/rental/rentalItem';
+  import { createRentalItemId } from '#shared/api/rest/rentalItem';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import NumberField from '~/components/form-input/vee-validate/NumberField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';

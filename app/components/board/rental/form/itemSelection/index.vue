@@ -5,12 +5,12 @@
     type AvailableAmount,
     createAvailableAmount,
     type RentalItemWithAvailability,
-  } from '#shared/api/rest/rental/availability';
+  } from '#shared/api/rest/availability';
   import {
     createRentalItemName,
     type RentalItemId,
     type RentalItemName,
-  } from '#shared/api/rest/rental/rentalItem';
+  } from '#shared/api/rest/rentalItem';
   import SearchBar from '~/components/board/rental/form/itemSelection/searchBar.vue';
   import SelectionOverview from '~/components/board/rental/form/itemSelection/selectionOverview.vue';
 
