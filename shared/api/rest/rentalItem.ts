@@ -42,13 +42,6 @@ export type RentalItemName = ZodInfer<typeof rentalItemNameSchema>;
 export const createRentalItemName = (value: string): RentalItemName =>
   rentalItemNameSchema.parse(value);
 
-declare const _outstandingAmountBrand: unique symbol;
-const outstandingAmountSchema =
-  amountSchema.brand<typeof _outstandingAmountBrand>();
-export type OutstandingAmount = ZodInfer<typeof outstandingAmountSchema>;
-export const createOutstandingAmount = (n: number): OutstandingAmount =>
-  outstandingAmountSchema.parse(n);
-
 declare const _totalAmountBrand: unique symbol;
 const totalAmountSchema = amountSchema.brand<typeof _totalAmountBrand>();
 export type TotalAmount = ZodInfer<typeof totalAmountSchema>;

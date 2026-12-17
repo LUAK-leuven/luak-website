@@ -11,7 +11,7 @@ import {
   createRentalItemId,
   createRentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { createUserId, type UserId } from '#shared/api/rest/user';
 import type { Database } from '#shared/types/database.types';
 import {

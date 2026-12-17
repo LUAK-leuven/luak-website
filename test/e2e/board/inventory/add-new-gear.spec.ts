@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-import { RentalItemType } from '#shared/api/rest/rental/rentalItem';
+import { RentalItemType } from '#shared/api/rest/rentalItem';
 import type { RentalItem } from '#shared/domain/rental/rentalItem';
 import { anUnsavedRentalItem } from '#test/builders/RentalItem';
 import { authStateFile, test } from '#test/e2e/fixtures';

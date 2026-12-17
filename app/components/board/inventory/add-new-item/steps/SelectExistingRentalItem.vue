@@ -4,7 +4,7 @@
     createRentalItemName,
     type RentalItemId,
     type RentalItemName,
-  } from '#shared/api/rest/rental/rentalItem';
+  } from '#shared/api/rest/rentalItem';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';
   import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
   import Button from '~/components/shared/Button.vue';

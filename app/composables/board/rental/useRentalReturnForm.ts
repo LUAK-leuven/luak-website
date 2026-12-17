@@ -5,10 +5,7 @@ import {
   string as yupString,
 } from 'yup';
 
-import {
-  type RentalItemId,
-  RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+import { type RentalItemId, RentalItemType } from '#shared/api/rest/rentalItem';
 import type { RentalDetails } from '~/model/Rental';
 
 function rentedItemSchema(

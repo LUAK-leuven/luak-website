@@ -1,9 +1,9 @@
 import { object as yupObject, string as yupString } from 'yup';
 
+import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
 import type { GearItemId } from '#shared/api/rest/gear';
 import type { DepositFee } from '#shared/api/rest/rental';
-import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { TopoId } from '#shared/api/rest/topo';
 import type { UserId } from '#shared/api/rest/user';
 import { depositFeeSchema } from '~/composables/board/rental/depositFeeSchema';

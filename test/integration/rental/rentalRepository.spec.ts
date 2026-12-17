@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
 
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import { aRentalInput } from '#test/builders/rental';
 import type { TestDao } from '#test/testDao';
 import { testUsers } from '#test/TestUser';

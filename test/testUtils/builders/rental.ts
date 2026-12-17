@@ -3,7 +3,7 @@ import {
   createRentalItemId,
   createRentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import type {
   PaymentMethod,
   SavedRental,

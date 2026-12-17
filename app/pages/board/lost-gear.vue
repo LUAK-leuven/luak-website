@@ -6,7 +6,7 @@
     rentalItemIdSchema,
     RentalItemType,
     rentalItemTypeSchema,
-  } from '#shared/api/rest/rental/rentalItem';
+  } from '#shared/api/rest/rentalItem';
   import GearItem from '~/components/board/lost-gear/GearItem.vue';
   import TopoItem from '~/components/board/lost-gear/TopoItem.vue';
   import PaymentBadge from '~/components/board/rental/PaymentBadge.vue';

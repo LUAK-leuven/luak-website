@@ -4,7 +4,7 @@ import { createGearItemId } from '#shared/api/rest/gear';
 import {
   createRentalItemName,
   createTotalAmount,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import { createRentalSelectionSchema } from '~/composables/board/rental/selectionSchema';
 
 const gearItemId = createGearItemId('00000000-0000-4000-8000-000000000001');

@@ -17,7 +17,7 @@ import {
   type TotalAmount,
 } from '#shared/api/rest/inventory';
 import type { DepositFee } from '#shared/api/rest/rental';
-import type { RentalItemName } from '#shared/api/rest/rental/rentalItem';
+import type { RentalItemName } from '#shared/api/rest/rentalItem';
 import { topoIdSchema } from '#shared/api/rest/topo';
 
 const inventoryItemIdSchema = zodUnion([topoIdSchema, gearInventoryIdSchema]);

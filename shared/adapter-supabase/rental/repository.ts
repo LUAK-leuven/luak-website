@@ -3,12 +3,12 @@ import { object as zodObject, string as zodString } from 'zod';
 
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
 import * as RentedItems from '#shared/adapter-supabase/rental/RentedItemsTable';
+import type { RentalForItem } from '#shared/api/rest/gear';
 import {
   createRentalId,
   createRentalMemberName,
 } from '#shared/api/rest/rental';
-import type { RentalItemId } from '#shared/api/rest/rental/rentalItem';
-import type { RentalForItem } from '#shared/domain/rental/rental';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { Database } from '#shared/types/database.types';
 import { getFullName } from '~/services/userService';

@@ -4,7 +4,7 @@ import {
   type RentalItemId,
   type RentalItemName,
   RentalItemType,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/rentalItem';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
 import { serviceBuilder } from '#shared/serviceBuilder';

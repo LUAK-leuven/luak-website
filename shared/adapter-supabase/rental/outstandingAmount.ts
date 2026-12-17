@@ -1,7 +1,7 @@
 import {
   createOutstandingAmount,
   type OutstandingAmount,
-} from '#shared/api/rest/rental/rentalItem';
+} from '#shared/api/rest/availability';
 import type { Database } from '#shared/types/database.types';
 
 type RentedItemRow = Database['public']['Tables']['RentedItems']['Row'];
