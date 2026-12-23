@@ -1,6 +1,10 @@
 <script setup lang="ts">
   import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
-  import { createDepositFee, type DepositFee } from '#shared/api/rest/rental';
+  import {
+    createDepositFee,
+    createRentalMemberName,
+    type DepositFee,
+  } from '#shared/api/rest/rental';
   import type { RentalItemId } from '#shared/api/rest/rentalItem';
   import type { UserId } from '#shared/api/rest/user.ts';
   import DepositFeeField from '~/components/board/rental/form/DepositFeeField.vue';
@@ -89,7 +93,9 @@
           paymentMethod: formState.paymentMethod ?? 'cash',
           contactInfo: formState.contactInfo
             ? {
-                fullName: formState.contactInfo.fullName,
+                fullName: createRentalMemberName(
+                  formState.contactInfo.fullName,
+                ),
                 email: formState.contactInfo.email,
                 phoneNumber: formState.contactInfo.phone,
               }

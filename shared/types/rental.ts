@@ -1,4 +1,8 @@
-import type { DepositFee, RentalId } from '#shared/api/rest/rental';
+import type {
+  DepositFee,
+  RentalId,
+  RentalMemberName,
+} from '#shared/api/rest/rental';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { UserId } from '#shared/api/rest/user';
 
@@ -30,10 +34,9 @@ export type RentalUpdate = {
 
 export type ComputedRentalStatus =
   'returned' | 'partially_returned' | 'not_returned';
-export type RentalStatus = ComputedRentalStatus | 'reserved';
 
 export type ContactInfo = {
-  fullName: string;
+  fullName: RentalMemberName;
   email: string | undefined;
   phoneNumber: string | undefined;
 };

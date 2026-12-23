@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { RentalSummary } from '~/model/Rental';
+  import type { RentalSummary } from '#shared/api/rest/rental';
 
   defineProps<{
     rental: RentalSummary;
@@ -11,10 +11,10 @@
     <div>Name: {{ rental.memberName }}</div>
     <BoardRentalStatusBadge :status="rental.status" />
     <div>
-      <BoardRentalReturnDate :date="rental.dateBorrow" :ghost="true" />
+      <BoardRentalReturnDate :date="rental.borrowDate" :ghost="true" />
       <span class="mr-1">→</span>
       <BoardRentalReturnDate
-        :date="rental.dateReturn"
+        :date="rental.returnDate"
         :ghost="rental.status === 'returned'" />
     </div>
   </div>

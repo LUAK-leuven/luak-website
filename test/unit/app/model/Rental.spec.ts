@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 
+import { RentalStatus } from '#shared/api/rest/rental';
 import { aRentalItem, aRentalSummary } from '#test/builders/rental';
 
 test.describe('Rental status', () => {
@@ -9,7 +10,7 @@ test.describe('Rental status', () => {
       gear: [aRentalItem({ rentedAmount: 1, returnedAmount: 1 })],
     });
 
-    expect(rental.status).toBe('returned');
+    expect(rental.status).toBe(RentalStatus.returned);
   });
 
   test('"not returned" when deposit is not returned', () => {
@@ -17,7 +18,7 @@ test.describe('Rental status', () => {
       depositReturned: false,
     });
 
-    expect(rental.status).toBe('not_returned');
+    expect(rental.status).toBe(RentalStatus.notReturned);
   });
 
   test('"partially returned" when an item is returned', () => {
@@ -26,6 +27,6 @@ test.describe('Rental status', () => {
       gear: [aRentalItem({ rentedAmount: 1, returnedAmount: 1 })],
     });
 
-    expect(rental.status).toBe('partially_returned');
+    expect(rental.status).toBe(RentalStatus.partiallyReturned);
   });
 });

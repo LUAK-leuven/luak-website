@@ -1,6 +1,10 @@
 import dayjs from 'dayjs';
 
-import type { DepositFee, RentalId } from '#shared/api/rest/rental';
+import {
+  type DepositFee,
+  type RentalId,
+  RentalStatus,
+} from '#shared/api/rest/rental';
 import type {
   RentalItemId,
   RentalItemName,
@@ -11,8 +15,8 @@ import { DomainValidationException } from '~/model/DomainValidationException';
 
 abstract class RentalBase {
   readonly id: RentalId;
-  readonly gear: RentalItem[];
-  readonly topos: RentalItem[];
+  readonly gear: RentedItem[];
+  readonly topos: RentedItem[];
   readonly dateReturn: string;
   readonly dateBorrow: string;
   readonly depositReturned: boolean;
@@ -20,8 +24,8 @@ abstract class RentalBase {
 
   constructor(args: {
     id: RentalId;
-    gear: RentalItem[];
-    topos: RentalItem[];
+    gear: RentedItem[];
+    topos: RentedItem[];
     dateReturn: string;
     dateBorrow: string;
     depositReturned: boolean;
@@ -39,7 +43,7 @@ abstract class RentalBase {
   }
 
   get status(): RentalStatus {
-    if (this.isReserved()) return 'reserved';
+    if (this.isReserved()) return RentalStatus.reserved;
     let isAllReturned = true;
     let isAnyReturned = false;
     for (const item of this.items) {
@@ -59,19 +63,20 @@ abstract class RentalBase {
       if (!item.isFullyReturned) isAllReturned = false;
     }
 
-    if (this.depositReturned && isAllReturned) return 'returned';
-    if (this.depositReturned || isAnyReturned) return 'partially_returned';
-    return 'not_returned';
+    if (this.depositReturned && isAllReturned) return RentalStatus.returned;
+    if (this.depositReturned || isAnyReturned)
+      return RentalStatus.partiallyReturned;
+    return RentalStatus.notReturned;
   }
 
   private readonly isReserved = (): boolean =>
     dayjs(this.dateBorrow).isAfter(dayjs());
 
-  get items(): RentalItem[] {
+  get items(): RentedItem[] {
     return [...this.gear, ...this.topos];
   }
 
-  readonly getItem = (rentalItemId: RentalItemId): RentalItem => {
+  readonly getItem = (rentalItemId: RentalItemId): RentedItem => {
     const item = this.gear
       .concat(this.topos) // Fix?
       .find(({ id }) => id === rentalItemId);
@@ -82,7 +87,7 @@ abstract class RentalBase {
     return item;
   };
 
-  readonly getGearItem = (gearItemId: RentalItemId): RentalItem => {
+  readonly getGearItem = (gearItemId: RentalItemId): RentedItem => {
     const item = this.gear.find(({ id }) => id === gearItemId);
     if (!item)
       throw new Error(
@@ -91,7 +96,7 @@ abstract class RentalBase {
     return item;
   };
 
-  readonly getTopo = (topoId: RentalItemId): RentalItem => {
+  readonly getTopo = (topoId: RentalItemId): RentedItem => {
     const item = this.topos.find(({ id }) => id === topoId);
     if (!item)
       throw new Error(`Topo with id ${topoId} not found in rental ${this.id}`);
@@ -104,31 +109,13 @@ abstract class RentalBase {
   };
 }
 
-export class RentalSummary extends RentalBase {
-  readonly memberName: string;
-
-  constructor(args: {
-    id: RentalId;
-    gear: RentalItem[];
-    topos: RentalItem[];
-    memberName: string;
-    dateReturn: string;
-    dateBorrow: string;
-    depositReturned: boolean;
-    depositFee: DepositFee;
-  }) {
-    super(args);
-    this.memberName = args.memberName;
-  }
-}
-
 export class PublicRentalDetails extends RentalBase {
   readonly paymentMethod: PaymentMethod;
 
   constructor(args: {
     id: RentalId;
-    gear: RentalItem[];
-    topos: RentalItem[];
+    gear: RentedItem[];
+    topos: RentedItem[];
     dateBorrow: string;
     dateReturn: string;
     depositFee: DepositFee;
@@ -149,8 +136,8 @@ export class RentalDetails extends RentalBase {
 
   constructor(args: {
     id: RentalId;
-    gear: RentalItem[];
-    topos: RentalItem[];
+    gear: RentedItem[];
+    topos: RentedItem[];
     contactInfo: ContactInfo;
     dateReturn: string;
     dateBorrow: string;
@@ -173,8 +160,8 @@ export class RentalDetails extends RentalBase {
   readonly copy = (
     args: Partial<{
       id: RentalId;
-      gear: RentalItem[];
-      topos: RentalItem[];
+      gear: RentedItem[];
+      topos: RentedItem[];
       contactInfo: ContactInfo;
       dateReturn: string;
       dateBorrow: string;
@@ -202,7 +189,7 @@ export class RentalDetails extends RentalBase {
     });
 }
 
-export class RentalItem {
+export class RentedItem {
   readonly id: RentalItemId;
   readonly name: RentalItemName;
   readonly rentedAmount: number;
@@ -254,9 +241,9 @@ export class RentalItem {
   };
 
   readonly copy = (
-    args: Partial<ConstructorParameters<typeof RentalItem>[0]>,
-  ): RentalItem => {
-    return new RentalItem({
+    args: Partial<ConstructorParameters<typeof RentedItem>[0]>,
+  ): RentedItem => {
+    return new RentedItem({
       id: args.id ?? this.id,
       name: args.name ?? this.name,
       rentedAmount: args.rentedAmount ?? this.rentedAmount,

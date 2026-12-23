@@ -6,7 +6,7 @@ import { SupabaseRentalRepository } from '#shared/adapter-supabase/rental/reposi
 import { SupabaseTopoRepository } from '#shared/adapter-supabase/topo/repository';
 import type { GearInventoryService } from '#shared/domain/inventory/GearInventoryService';
 import type { InventoryRepository } from '#shared/domain/inventory/repository';
-import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
+import type { RentalItemRepository } from '#shared/domain/rental/RentalItem';
 import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { TopoRepository } from '#shared/domain/topo/repository';
 import type { TopoService } from '#shared/domain/topo/service';

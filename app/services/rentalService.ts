@@ -14,12 +14,7 @@ import {
 } from '#shared/api/rest/rentalItem';
 import { createUserId, type UserId } from '#shared/api/rest/user';
 import type { Database } from '#shared/types/database.types';
-import {
-  PublicRentalDetails,
-  RentalDetails,
-  RentalItem,
-  RentalSummary,
-} from '~/model/Rental';
+import { PublicRentalDetails, RentalDetails, RentedItem } from '~/model/Rental';
 import { getFullName } from '~/services/userService';
 
 export class RentalService {
@@ -62,34 +57,6 @@ export class RentalService {
       id: data === null ? undefined : createRentalId(data),
       error: error?.message,
     };
-  };
-
-  readonly getRentals = async () => {
-    const { data } = await this.supabaseClient
-      .from('Rentals')
-      .select(
-        `
-          id,
-          member:Users!Rentals_member_id_fkey (
-            first_name,
-            last_name
-          ),
-          date_return,
-          date_borrow,
-          contact_info,
-          deposit_returned,
-          deposit,
-          RentedItems(
-            rented_amount,
-            returned_amount,
-            lost_amount,
-            RentalItems(id, name, item_type)
-          )
-        `,
-      )
-      .throwOnError();
-
-    return data;
   };
 
   readonly getRental = async (rentalId: RentalId) => {
@@ -214,24 +181,6 @@ export class RentalService {
 }
 
 // Mappers
-
-type RentalSummaryVo = Awaited<ReturnType<RentalService['getRentals']>>[number];
-
-export const rentalSummaryFromDb = (args: RentalSummaryVo): RentalSummary => {
-  const contactInfo: ContactInfo = mapContactInfo(args);
-
-  return new RentalSummary({
-    id: createRentalId(args.id),
-    gear: extractGearItems(args.RentedItems),
-    topos: extractTopoItems(args.RentedItems),
-    memberName: contactInfo.fullName,
-    dateReturn: args.date_return,
-    dateBorrow: args.date_borrow,
-    depositReturned: args.deposit_returned,
-    depositFee: createDepositFee(args.deposit),
-  });
-};
-
 type RentalDetailsVo = Awaited<ReturnType<RentalService['getRental']>>;
 
 export const rentalDetailsFromDb = (args: RentalDetailsVo): RentalDetails => {
@@ -285,18 +234,18 @@ type RentalItemDb = {
   };
 };
 
-const extractTopoItems = (items: RentalItemDb[]): RentalItem[] =>
+const extractTopoItems = (items: RentalItemDb[]): RentedItem[] =>
   items
     .filter((item) => item.RentalItems.item_type === 'topo')
     .map(topoItemFromDb);
 
-const extractGearItems = (items: RentalItemDb[]): RentalItem[] =>
+const extractGearItems = (items: RentalItemDb[]): RentedItem[] =>
   items
     .filter((item) => item.RentalItems.item_type === 'gear')
     .map(gearItemFromDb);
 
 const topoItemFromDb = (topo: RentalItemDb) => {
-  return new RentalItem({
+  return new RentedItem({
     id: createRentalItemId(topo.RentalItems.id),
     name: createRentalItemName(topo.RentalItems.name),
     rentedAmount: topo.rented_amount,
@@ -307,7 +256,7 @@ const topoItemFromDb = (topo: RentalItemDb) => {
 };
 
 const gearItemFromDb = (gear: RentalItemDb) =>
-  new RentalItem({
+  new RentedItem({
     id: createGearItemId(gear.RentalItems.id),
     name: createRentalItemName(gear.RentalItems.name),
     rentedAmount: gear.rented_amount,

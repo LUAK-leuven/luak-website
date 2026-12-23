@@ -3,11 +3,11 @@
   import getItemColor from '~/components/board/rental/getItemColor';
   import NumberInput from '~/components/form-input/NumberCompact.vue';
   import Button from '~/components/shared/Button.vue';
-  import type { RentalItem } from '~/model/Rental';
+  import type { RentedItem } from '~/model/Rental';
 
   const props = defineProps<{
     rentalId: RentalId;
-    item: RentalItem;
+    item: RentedItem;
     bouncing: boolean | undefined;
   }>();
 

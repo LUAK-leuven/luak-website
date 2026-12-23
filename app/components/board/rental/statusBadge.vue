@@ -1,15 +1,23 @@
 <script setup lang="ts">
-  const props = defineProps<{ status: RentalStatus }>();
+  import { RentalStatus } from '#shared/api/rest/rental';
 
-  const labels: Record<RentalStatus, [string, string]> = {
-    not_returned: ['Not returned', 'bg-red-200'],
-    partially_returned: ['Partially returned', 'bg-yellow-200'],
-    returned: ['Returned', 'bg-green-200'],
-    reserved: ['Reserved', 'bg-blue-200'],
-  };
-  const x = computed(() => labels[props.status]);
+  defineProps<{ status: RentalStatus }>();
 </script>
 
 <template>
-  <span class="badge" :class="x[1]">{{ x[0] }}</span>
+  <span v-if="status === RentalStatus.notReturned" class="badge bg-red-200">
+    Not returned
+  </span>
+  <span
+    v-else-if="status === RentalStatus.partiallyReturned"
+    class="badge bg-yellow-200">
+    Partially returned
+  </span>
+  <span v-else-if="status === RentalStatus.returned" class="badge bg-green-200">
+    Returned
+  </span>
+  <span v-else-if="status === RentalStatus.reserved" class="badge bg-blue-200">
+    Reserved
+  </span>
+  <span v-else class="badge badge-error"> Unknown Status: {{ status }} </span>
 </template>

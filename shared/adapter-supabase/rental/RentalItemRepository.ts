@@ -17,7 +17,7 @@ import {
   type RentalItemId,
   type UnsavedRentalItem,
 } from '#shared/api/rest/rentalItem';
-import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
+import type { RentalItemRepository } from '#shared/domain/rental/RentalItem';
 import type { Database } from '#shared/types/database.types';
 import { sum } from '#shared/utils/utils';
 
