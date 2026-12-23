@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import RentalItem from '~/components/board/rental/details/RentalItem.vue';
+  import RentalItem from '~/components/board/rental/details/RentedItem.vue';
   import PaymentModal from '~/components/PaymentModal.vue';
   import Button from '~/components/shared/Button.vue';
   import { usePaymentModal } from '~/composables/components/usePaymentModal';

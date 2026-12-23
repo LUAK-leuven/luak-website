@@ -1,6 +1,6 @@
-import type { RentalItem } from '~/model/Rental';
+import type { RentedItem } from '~/model/Rental';
 
-export default function getItemColor(item: RentalItem): string {
+export default function getItemColor(item: RentedItem): string {
   switch (item.getStatus()) {
     case 'fullyReturned':
       return 'bg-green-100';

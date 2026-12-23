@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import type { RentalItemId } from '#shared/api/rest/rentalItem';
   import { RentalItemType } from '#shared/api/rest/rentalItem';
-  import RentalItem from '~/components/board/rental/return/RentalItem.vue';
+  import RentalItem from '~/components/board/rental/return/RentedItem.vue';
   import TextArea from '~/components/form-input/vee-validate/TextArea.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import { useRentalReturnForm } from '~/composables/board/rental/useRentalReturnForm';

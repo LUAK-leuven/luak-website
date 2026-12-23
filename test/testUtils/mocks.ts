@@ -1,5 +1,5 @@
 import type { InventoryRepository } from '#shared/domain/inventory/repository';
-import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
+import type { RentalItemRepository } from '#shared/domain/rental/RentalItem';
 import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { TopoRepository } from '#shared/domain/topo/repository';
 
@@ -29,6 +29,7 @@ export const rentalRepositoryMock = (
   overrides: Partial<RentalRepository> = {},
 ): RentalRepository => ({
   getRentalsFor: unused,
+  getAllRentals: unused,
   ...overrides,
 });
 

@@ -1,7 +1,7 @@
 import type {
   RentalItem,
   RentalItemRepository,
-} from '#shared/domain/rental/rentalItem';
+} from '#shared/domain/rental/RentalItem';
 import { type FixedArray, randomSelection } from '#shared/utils/utils';
 
 export class RentalTestRepository {

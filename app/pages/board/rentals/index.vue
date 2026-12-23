@@ -13,13 +13,13 @@
 
     return data.value.toSorted((a, b) => {
       if (a.status !== 'returned' && b.status !== 'returned') {
-        if (a.dateReturn === b.dateReturn) return 0;
-        if (a.dateReturn < b.dateReturn) return -1;
+        if (a.returnDate === b.returnDate) return 0;
+        if (a.returnDate < b.returnDate) return -1;
         return 1;
       }
       if (b.status === 'returned' && a.status === 'returned') {
-        if (a.dateReturn === b.dateReturn) return 0;
-        if (a.dateReturn < b.dateReturn) return 1;
+        if (a.returnDate === b.returnDate) return 0;
+        if (a.returnDate < b.returnDate) return 1;
         return -1;
       }
       if (b.status === 'returned') return -1;

@@ -1,10 +1,9 @@
-import type { RentalId } from '#shared/api/rest/rental';
+import type { RentalId, RentalSummary } from '#shared/api/rest/rental';
 import type { UserId } from '#shared/api/rest/user';
 import {
   publicRentalDetailsFromDb,
   rentalDetailsFromDb,
   RentalService,
-  rentalSummaryFromDb,
 } from '~/services/rentalService';
 
 const RENTAL = 'rental';
@@ -13,14 +12,13 @@ export const useRentalService = () => {
   const rentalService = new RentalService(useSupabaseClient());
 
   const getAllRentals = async () => {
-    const { data, status, error } = await useLazyAsyncData(
-      `${RENTAL}-getAllRentals`,
-      async () => await rentalService.getRentals(),
-    );
-    if (error.value) console.error('getAllRentals', error.value);
-    const rentals = computed(() => {
-      if (!data.value) return undefined;
-      return data.value.map((rental) => rentalSummaryFromDb(rental));
+    const {
+      data: rentals,
+      status,
+      error,
+    } = await useLazyFetch<RentalSummary[]>('/api/rentals');
+    watch(error, (value) => {
+      console.error('getAllRentals', value);
     });
     return {
       rentals,

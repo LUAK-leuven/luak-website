@@ -14,11 +14,11 @@
   import Number from '~/components/form-input/NumberCompact.vue';
   import WithLazyResource from '~/components/pages/WithLazyResource.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
-  import type { RentalItem } from '~/model/Rental.js';
+  import type { RentedItem } from '~/model/Rental.js';
 
   const props = defineProps<{
     rentalId: RentalId;
-    gearItem: RentalItem;
+    gearItem: RentedItem;
   }>();
 
   const { show } = useToast();

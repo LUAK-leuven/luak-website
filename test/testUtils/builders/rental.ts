@@ -1,4 +1,8 @@
-import { createDepositFee, createRentalId } from '#shared/api/rest/rental';
+import {
+  createDepositFee,
+  createRentalId,
+  createRentalMemberName,
+} from '#shared/api/rest/rental';
 import {
   createRentalItemId,
   createRentalItemName,
@@ -11,7 +15,7 @@ import type {
 } from '#shared/types/rental';
 import { randomBool, randomInt, randomOf } from '#shared/utils/utils';
 import { aRandomGearItemId, aRandomUserId } from '#test/builders/ids';
-import { RentalItem, RentalSummary } from '~/model/Rental';
+import { RentalDetails, RentedItem } from '~/model/Rental';
 
 export const aRandomRentalId = () => createRentalId(crypto.randomUUID());
 
@@ -24,11 +28,11 @@ export const aRandomPaymentMethod = (): PaymentMethod =>
 export const aRandomRentalItemId = () =>
   createRentalItemId(crypto.randomUUID());
 
-type RentalSummaryArgs = ConstructorParameters<typeof RentalSummary>[0];
+type RentalSummaryArgs = ConstructorParameters<typeof RentalDetails>[0];
 
 export const aRentalSummary = (
   args: Partial<RentalSummaryArgs>,
-): RentalSummary => {
+): RentalDetails => {
   const defaultArgs: RentalSummaryArgs = {
     id: aRandomRentalId(),
     gear: [],
@@ -37,9 +41,17 @@ export const aRentalSummary = (
     dateReturn: '2024-01-01',
     depositFee: aRandomDepositFee(),
     depositReturned: randomBool(),
-    memberName: 'John Doe',
+    contactInfo: {
+      fullName: createRentalMemberName('John Doe'),
+      email: undefined,
+      phoneNumber: undefined,
+    },
+    boardMember: '',
+    paymentMethod: 'cash',
+    comments: '',
+    memberId: undefined,
   };
-  return new RentalSummary({
+  return new RentalDetails({
     ...defaultArgs,
     ...args,
   });
@@ -72,8 +84,8 @@ export const aRental = (args: Partial<SavedRental> = {}): SavedRental => ({
 });
 
 export const aRentalItem = (
-  args: Partial<ConstructorParameters<typeof RentalItem>[0]> = {},
-): RentalItem => {
+  args: Partial<ConstructorParameters<typeof RentedItem>[0]> = {},
+): RentedItem => {
   const rentedAmount =
     args.rentedAmount === undefined ? randomInt(1, 10) : args.rentedAmount;
   const returnedAmount =
@@ -82,7 +94,7 @@ export const aRentalItem = (
       : args.returnedAmount;
   const lostAmount = args.lostAmount === undefined ? 0 : args.lostAmount;
 
-  return new RentalItem({
+  return new RentedItem({
     id: args.id ?? aRandomGearItemId(),
     name: args.name ?? createRentalItemName('Item name'),
     rentedAmount,

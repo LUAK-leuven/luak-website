@@ -10,7 +10,7 @@ import {
   type TopoId,
 } from '#shared/api/rest/topo';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
-import type { RentalItemRepository } from '#shared/domain/rental/rentalItem';
+import type { RentalItemRepository } from '#shared/domain/rental/RentalItem';
 import type { TopoRepository } from '#shared/domain/topo/repository';
 import type { Database } from '#shared/types/database.types';
 import type { UnsavedRental } from '#shared/types/rental';

@@ -25,6 +25,6 @@ export type RentalItemWithAvailability = {
 declare const _outstandingAmountBrand: unique symbol;
 const outstandingAmountSchema =
   amountSchema.brand<typeof _outstandingAmountBrand>();
-export type OutstandingAmount = ZodInfer<typeof outstandingAmountSchema>;
+export type OutstandingAmount = z.infer<typeof outstandingAmountSchema>;
 export const createOutstandingAmount = (n: number): OutstandingAmount =>
   outstandingAmountSchema.parse(n);
