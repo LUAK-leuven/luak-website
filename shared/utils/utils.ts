@@ -162,3 +162,10 @@ export const repeat = async (
     await fn();
   }
 };
+
+export type DeepPartial<T> =
+  T extends Record<PropertyKey, unknown>
+    ? {
+        [P in keyof T]?: DeepPartial<T[P]>;
+      }
+    : T;

@@ -1,4 +1,5 @@
-import { object as yupObject, string as yupString } from 'yup';
+import { toTypedSchema } from '@vee-validate/yup';
+import { useForm } from 'vee-validate';
 
 import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
 import type { GearItemId } from '#shared/api/rest/gear';
@@ -6,8 +7,9 @@ import type { DepositFee } from '#shared/api/rest/rental';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { TopoId } from '#shared/api/rest/topo';
 import type { UserId } from '#shared/api/rest/user';
-import { depositFeeSchema } from '~/composables/board/rental/depositFeeSchema';
-import { createRentalSelectionSchema } from '~/composables/board/rental/selectionSchema';
+import type { PaymentMethod } from '#shared/types/rental';
+import { createRentalFormSchema } from '~/composables/board/rental/rentalFormSchema';
+import type { Partial2 } from '~/utils/typeUtils';
 
 type RentalFormState = {
   memberId: UserId | 'non-user';
@@ -27,52 +29,14 @@ type RentalFormState = {
   comments: string | undefined;
 };
 
-export function useRentalForm(
+export const useRentalForm = (
   initialState: Partial2<RentalFormState>,
   allGear: RentalItemWithAvailability[],
   allTopos: RentalItemWithAvailability[],
-) {
-  const formSchema = yupObject({
-    memberId: yupString<UserId | 'non-user'>().required(
-      'You must select a member.',
-    ),
-    dateBorrow: yupString().required().label('date borrow'),
-    dateReturn: yupString()
-      .required()
-      .test(
-        'isAfter',
-        'Return date must be after borrow date',
-        (date, context) => {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-          return context.parent.dateBorrow < date;
-        },
-      )
-      .label('return date'),
-    gear: createRentalSelectionSchema(allGear),
-    topos: createRentalSelectionSchema(allTopos),
-    depositFee: depositFeeSchema,
-    paymentMethod: yupString<'transfer' | 'cash'>().when('depositFee', {
-      is: (depositFee: number) => depositFee > 0,
-      then: (schema) => schema.required('You must select a payment method.'),
-      otherwise: (schema) => schema.notRequired().default('cash'),
-    }),
-    contactInfo: yupObject({
-      fullName: yupString().required().label('full name'),
-      email: yupString().email().label('email'),
-      phone: yup_phone.label('phone number'),
-    })
-      .optional()
-      .default(undefined)
-      .test('email and phone', function (contact) {
-        if (contact && !contact.email && !contact.phone) {
-          return this.createError({
-            path: this.path,
-            message: `One of email or phone number is required`,
-          });
-        }
-        return true;
-      }),
-    comments: yupString(),
+) => {
+  const formSchema = createRentalFormSchema({
+    allGear,
+    allTopos,
   });
 
   const {
@@ -164,4 +128,4 @@ export function useRentalForm(
     values,
     isSubmitting,
   };
-}
+};
