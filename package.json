@@ -55,7 +55,7 @@
     "vue-tsc": "^3.4.1"
   },
   "dependencies": {
-    "@floating-ui/vue": "^2.0.1",
+    "@floating-ui/vue": "^2.0.2",
     "@nuxt/content": "^3.17.0",
     "@nuxt/image": "^2.2.1",
     "@sentry/nuxt": "^11.20.0",
