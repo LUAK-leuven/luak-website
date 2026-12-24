@@ -4,15 +4,39 @@ import type {
   RentalItemType,
 } from '#shared/api/rest/rentalItem';
 
-export type RentedItem = {
+export class RentedItem {
   readonly id: RentalItemId;
   readonly name: RentalItemName;
   readonly rentedAmount: number;
   readonly returnedAmount: number;
   readonly lostAmount: number;
   readonly type: RentalItemType;
-};
 
-export const outstandingAmount = (item: RentedItem): number => {
-  return item.rentedAmount - item.returnedAmount - item.lostAmount;
-};
+  constructor(args: {
+    id: RentalItemId;
+    name: RentalItemName;
+    rentedAmount: number;
+    returnedAmount: number;
+    lostAmount: number;
+    type: RentalItemType;
+  }) {
+    this.id = args.id;
+    this.name = args.name;
+    this.rentedAmount = args.rentedAmount;
+    this.returnedAmount = args.returnedAmount;
+    this.lostAmount = args.lostAmount;
+    this.type = args.type;
+  }
+
+  get outstandingAmount(): number {
+    return this.rentedAmount - this.returnedAmount - this.lostAmount;
+  }
+
+  readonly isAnyReturned = (): boolean => {
+    return this.returnedAmount > 0;
+  };
+
+  readonly isAllReturned = (): boolean => {
+    return this.outstandingAmount === 0;
+  };
+}
