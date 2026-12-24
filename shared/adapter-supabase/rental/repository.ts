@@ -17,8 +17,7 @@ import {
   type RentalItemId,
   rentalItemTypeSchema,
 } from '#shared/api/rest/rentalItem';
-import type { Rental } from '#shared/domain/rental/Rental';
-import { computeStatus } from '#shared/domain/rental/RentalStatus';
+import { Rental } from '#shared/domain/rental/Rental';
 import type { RentedItem } from '#shared/domain/rental/RentedItem';
 import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { Database } from '#shared/types/database.types';
@@ -85,7 +84,7 @@ const mapRentalSummary = (args: RentalSummaryData): RentalSummary => {
   return {
     id: createRentalId(args.id),
     memberName: mapContactInfo(args).fullName,
-    status: computeStatus(mapRental(args)),
+    status: mapRental(args).computeStatus(),
     borrowDate: createBorrowDate(args.date_borrow),
     returnDate: createReturnDate(args.date_return),
   };
@@ -106,7 +105,7 @@ const mapRental = (args: {
     };
   }[];
 }): Rental => {
-  return {
+  return new Rental({
     id: createRentalId(args.id),
     depositReturned: args.deposit_returned,
     rentedItems: args.RentedItems.map<RentedItem>((item) => ({
@@ -118,7 +117,7 @@ const mapRental = (args: {
       type: rentalItemTypeSchema.parse(item.RentalItems.item_type),
     })),
     borrowDate: createBorrowDate(args.date_borrow),
-  };
+  });
 };
 
 export const mapRentalForItem = (rental: {
