@@ -5,10 +5,7 @@ import {
   type RentalId,
   RentalStatus,
 } from '#shared/api/rest/rental';
-import {
-  outstandingAmount,
-  type RentedItem,
-} from '#shared/domain/rental/RentedItem';
+import type { RentedItem } from '#shared/domain/rental/RentedItem';
 
 export class Rental {
   readonly id: RentalId;
@@ -28,37 +25,25 @@ export class Rental {
     this.borrowDate = args.borrowDate;
   }
 
-  readonly computeStatus = (): RentalStatus => {
+  get status(): RentalStatus {
     if (this.isReserved()) return RentalStatus.reserved;
 
     let isAllReturned = true;
     let isAnyReturned = false;
     for (const item of this.rentedItems) {
-      if (!Rental.allReturned(item)) isAllReturned = false;
-      if (Rental.anyReturned(item)) isAnyReturned = true;
+      if (item.isAllReturned()) isAllReturned = false;
+      if (item.isAnyReturned()) isAnyReturned = true;
     }
 
     if (this.depositReturned && isAllReturned) return RentalStatus.returned;
     if (this.depositReturned || isAnyReturned)
       return RentalStatus.partiallyReturned;
     return RentalStatus.notReturned;
-  };
+  }
 
   private readonly isReserved = (): boolean => {
     return this.borrowDate > this.today();
   };
 
   private readonly today = () => dayjs().format('YYYY-MM-DD');
-
-  private static readonly anyReturned = (
-    item: Rental['rentedItems'][number],
-  ): boolean => {
-    return item.returnedAmount > 0;
-  };
-
-  private static readonly allReturned = (
-    item: Rental['rentedItems'][number],
-  ): boolean => {
-    return outstandingAmount(item) === 0;
-  };
 }
