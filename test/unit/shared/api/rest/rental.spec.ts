@@ -1,9 +1,7 @@
 import { expect, test } from 'vitest';
 
-import {
-  createDepositFee,
-  createRentalMemberName,
-} from '#shared/api/rest/rental';
+import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
+import { createRentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 
 test.describe('createDepositFee', () => {
   test('accepts zero and positive integer fees', () => {

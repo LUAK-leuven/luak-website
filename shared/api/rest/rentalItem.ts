@@ -5,7 +5,7 @@ import {
   string as zodString,
 } from 'zod';
 
-import type { DepositFee } from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import { amountSchema } from '#shared/types/common';
 import { entityIdSchema } from '#shared/types/ddd';
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { createRentalId } from '#shared/api/rest/rental';
+  import { createRentalId } from '#shared/api/rest/rental/rental';
   import DetailsPage from '~/components/pages/DetailsPage.vue';
 
   const { update, get } = useRentalService();

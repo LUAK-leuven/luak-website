@@ -1,5 +1,5 @@
 import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
-import type { DepositFee } from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import type {
   RentalItemId,
   RentalItemName,

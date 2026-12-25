@@ -1,10 +1,8 @@
 import dayjs from 'dayjs';
 
-import {
-  type BorrowDate,
-  type RentalId,
-  RentalStatus,
-} from '#shared/api/rest/rental';
+import type { BorrowDate } from '#shared/api/rest/rental/BorrowDate';
+import type { RentalId } from '#shared/api/rest/rental/rental';
+import { RentalStatus } from '#shared/api/rest/rental/RentalStatus';
 import type { RentedItem } from '#shared/domain/rental/RentedItem';
 
 export class Rental {

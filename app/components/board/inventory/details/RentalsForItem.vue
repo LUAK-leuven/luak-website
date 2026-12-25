@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { RentalMemberName } from '#shared/api/rest/rental';
+  import type { RentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 
   defineProps<{
     rentals: {

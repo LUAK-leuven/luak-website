@@ -4,13 +4,13 @@ import { object as zodObject, string as zodString } from 'zod';
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
 import * as RentedItems from '#shared/adapter-supabase/rental/RentedItemsTable';
 import type { RentalForItem } from '#shared/api/rest/gear';
+import { createBorrowDate } from '#shared/api/rest/rental/BorrowDate';
 import {
-  createBorrowDate,
   createRentalId,
-  createRentalMemberName,
-  createReturnDate,
   type RentalSummary,
-} from '#shared/api/rest/rental';
+} from '#shared/api/rest/rental/rental';
+import { createRentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
+import { createReturnDate } from '#shared/api/rest/rental/ReturnDate';
 import {
   createRentalItemId,
   createRentalItemName,

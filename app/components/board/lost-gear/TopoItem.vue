@@ -2,7 +2,7 @@
   import { ErrorMessage } from 'vee-validate';
   import { number as yupNumber, object as yupObject } from 'yup';
 
-  import type { RentalId } from '#shared/api/rest/rental';
+  import type { RentalId } from '#shared/api/rest/rental/rental';
   import { createTopoId } from '#shared/api/rest/topo';
   import Number from '~/components/form-input/NumberCompact.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';

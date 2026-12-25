@@ -17,11 +17,9 @@ import type {
   InventoryItemEvent,
   TotalAmount as InventoryItemTotalAmount,
 } from '#shared/api/rest/inventory';
-import type {
-  DepositFee,
-  RentalId,
-  RentalMemberName,
-} from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
+import type { RentalId } from '#shared/api/rest/rental/rental';
+import type { RentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 import {
   type RentalItemId,
   rentalItemIdSchema,

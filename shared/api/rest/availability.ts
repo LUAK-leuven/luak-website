@@ -1,6 +1,6 @@
 import { type infer as ZodInfer, number as zodNumber } from 'zod';
 
-import type { DepositFee } from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import type {
   RentalItemId,
   RentalItemName,

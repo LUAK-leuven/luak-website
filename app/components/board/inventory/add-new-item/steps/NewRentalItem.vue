@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { number as yupNumber, object as yupObject } from 'yup';
 
-  import { createDepositFee } from '#shared/api/rest/rental';
+  import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
   import { createRentalItemName } from '#shared/api/rest/rentalItem';
   import { DuplicateRentalItemNameException } from '#shared/domain/topo/repository';
   import Layout from '~/components/board/inventory/add-new-item/Layout.vue';

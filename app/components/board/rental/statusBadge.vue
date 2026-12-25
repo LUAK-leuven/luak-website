@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { RentalStatus } from '#shared/api/rest/rental';
+  import { RentalStatus } from '#shared/api/rest/rental/RentalStatus';
 
   defineProps<{ status: RentalStatus }>();
 </script>

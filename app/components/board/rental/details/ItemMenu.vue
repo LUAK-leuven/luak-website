@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { RentalId } from '#shared/api/rest/rental';
+  import type { RentalId } from '#shared/api/rest/rental/rental';
   import type {
     RentalItemId,
     RentalItemType,

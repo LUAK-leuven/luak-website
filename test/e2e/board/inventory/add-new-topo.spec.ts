@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-import { createDepositFee } from '#shared/api/rest/rental';
+import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
 import {
   createRentalItemName,
   RentalItemType,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { RentalSummary } from '#shared/api/rest/rental';
+  import type { RentalSummary } from '#shared/api/rest/rental/rental';
 
   defineProps<{
     rental: RentalSummary;

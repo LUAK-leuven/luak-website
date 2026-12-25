@@ -1,4 +1,4 @@
-import type { RentalId, RentalSummary } from '#shared/api/rest/rental';
+import type { RentalId, RentalSummary } from '#shared/api/rest/rental/rental';
 import type { UserId } from '#shared/api/rest/user';
 import {
   publicRentalDetailsFromDb,
