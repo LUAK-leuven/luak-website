@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends Pick<ContentDocument, 'title'>">
-  import type { ContentDocument } from '~/composables/useContentDocument';
+  import type { ContentDocument } from '~/composables/content/useContentDocument';
 
   defineProps<{ doc: T }>();
 </script>

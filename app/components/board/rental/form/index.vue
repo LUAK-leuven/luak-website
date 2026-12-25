@@ -11,6 +11,7 @@
   import Text from '~/components/form-input/Text.vue';
   import TextArea from '~/components/form-input/TextArea.vue';
   import { useRentalForm } from '~/composables/board/rental/useRentalForm';
+  import { useGearService } from '~/composables/services/useGearService';
   import { useToast } from '~/composables/useToast';
 
   const props = defineProps<{

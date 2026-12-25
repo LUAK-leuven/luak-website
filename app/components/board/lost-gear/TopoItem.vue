@@ -6,6 +6,8 @@
   import { createTopoId } from '#shared/api/rest/topo';
   import Number from '~/components/form-input/NumberCompact.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
+  import { useGearService } from '~/composables/services/useGearService';
+  import { useRequiredAsyncData } from '~/composables/services/useRequiredAsyncData';
   import type { RentedItem } from '~/model/Rental';
 
   const props = defineProps<{

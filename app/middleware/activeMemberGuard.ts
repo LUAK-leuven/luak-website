@@ -1,3 +1,5 @@
+import { useUserService } from '~/composables/services/useUserService';
+
 export default defineNuxtRouteMiddleware(async (to) => {
   const luakUser = (await useUserService().getMembershipInfo()).value;
   if (!luakUser.authenticated) {

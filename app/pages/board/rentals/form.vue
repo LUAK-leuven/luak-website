@@ -3,8 +3,9 @@
 
   import BackButton from '~/components/shared/BackButton.vue';
   import { useFetchGearAndTopos } from '~/composables/board/rental/useFetchGearAndTopos';
-  import { usePaymentModal } from '~/composables/components/usePaymentModal';
-  import { useRentalService } from '~/composables/useRentalService';
+  import { useRentalService } from '~/composables/services/useRentalService';
+  import { useUserService } from '~/composables/services/useUserService';
+  import { usePaymentModal } from '~/composables/usePaymentModal';
   import { useToast } from '~/composables/useToast';
 
   const { show: showPopup } = useToast();

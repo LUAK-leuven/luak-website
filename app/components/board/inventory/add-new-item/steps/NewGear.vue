@@ -21,6 +21,7 @@
   import YearMonthField from '~/components/form-input/vee-validate/YearMonthField.vue';
   import Button from '~/components/shared/Button.vue';
   import { useRentalItem } from '~/composables/board/inventory/add-new-item/steps/useRentalItem';
+  import { useGearService } from '~/composables/services/useGearService';
 
   const { show: showToast } = useToast();
   const { rentalItemId, itemName, error } = await useRentalItem().get();

@@ -2,7 +2,8 @@
   import PublicRentalDetails from '~/components/board/rental/PublicRentalDetails.vue';
   import BackButton from '~/components/shared/BackButton.vue';
   import Button from '~/components/shared/Button.vue';
-  import { useRentalService } from '~/composables/useRentalService';
+  import { useRentalService } from '~/composables/services/useRentalService';
+  import { useUserService } from '~/composables/services/useUserService';
 
   const user = await useUserService().getUserInfo();
 

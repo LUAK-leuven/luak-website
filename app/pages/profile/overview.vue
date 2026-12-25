@@ -2,6 +2,7 @@
   import ProfileCard from '~/components/ActionCard.vue';
   import LogOutCard from '~/components/profile/overview/LogOutCard.vue';
   import MembershipCard from '~/components/profile/overview/membership/MembershipCard.vue';
+  import { useUserService } from '~/composables/services/useUserService';
 
   const { getUserInfo, getMembershipInfo } = useUserService();
   const membershipInfo = await getMembershipInfo();

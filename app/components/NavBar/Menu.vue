@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useUserService } from '~/composables/services/useUserService';
   import { toggleCloseFix } from '~/utils/toggleCloseFix';
 
   const props = defineProps<{ id?: string }>();

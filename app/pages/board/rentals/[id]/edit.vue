@@ -3,6 +3,7 @@
   import { createRentalId } from '#shared/api/rest/rental/rental';
   import BackButton from '~/components/shared/BackButton.vue';
   import { useFetchGearAndTopos } from '~/composables/board/rental/useFetchGearAndTopos';
+  import { useRentalService } from '~/composables/services/useRentalService';
 
   const { show: showPopup } = useToast();
   const rentalId = createRentalId(useRoute('board-rentals-id-edit').params.id);

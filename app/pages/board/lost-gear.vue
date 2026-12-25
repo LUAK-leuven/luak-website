@@ -13,6 +13,7 @@
   import FullPageCard from '~/components/FullPageCard.vue';
   import WithLazyResource from '~/components/pages/WithLazyResource.vue';
   import BackButton from '~/components/shared/BackButton.vue';
+  import { useRentalService } from '~/composables/services/useRentalService';
 
   const route = useRoute('board-lost-gear');
   const rentalId = computed(() =>

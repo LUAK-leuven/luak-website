@@ -3,6 +3,7 @@
   import SelectMemberItem from '~/components/board/rental/form/selectMemberItem/SelectMemberItem.vue';
   import SearchableSelect from '~/components/form-input/SearchableSelect.vue';
   import Text from '~/components/form-input/Text.vue';
+  import { useUserService } from '~/composables/services/useUserService';
   import type { MembershipStatus } from '~/model/Membership';
 
   withDefaults(

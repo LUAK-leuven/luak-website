@@ -10,7 +10,7 @@
   import Button from '~/components/shared/Button.vue';
   import { useRentalItem } from '~/composables/board/inventory/add-new-item/steps/useRentalItem';
   import { useSteps } from '~/composables/board/inventory/add-new-item/useSteps';
-  import { useGearService } from '~/composables/useGearService';
+  import { useGearService } from '~/composables/services/useGearService';
   import { useToast } from '~/composables/useToast';
   import { nonEmptyString } from '~/utils/yup';
 

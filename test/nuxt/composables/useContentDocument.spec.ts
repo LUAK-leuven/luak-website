@@ -1,7 +1,7 @@
 import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import { beforeEach, expect, test, vi } from 'vitest';
 
-import { useContentDocument } from '~/composables/useContentDocument';
+import { useContentDocument } from '~/composables/content/useContentDocument';
 
 const { route, firstMock, pathMock, queryCollectionMock } = vi.hoisted(() => {
   const firstMock = vi.fn();

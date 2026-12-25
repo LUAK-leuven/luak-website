@@ -2,7 +2,7 @@
   import RentalItem from '~/components/board/rental/details/RentedItem.vue';
   import PaymentModal from '~/components/PaymentModal.vue';
   import Button from '~/components/shared/Button.vue';
-  import { usePaymentModal } from '~/composables/components/usePaymentModal';
+  import { usePaymentModal } from '~/composables/usePaymentModal';
   import type { RentalDetails } from '~/model/Rental';
   import { formatToDMY } from '~/utils/rental/dateFormatter';
 
