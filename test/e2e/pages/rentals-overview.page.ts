@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import type { RentalId } from '#shared/api/rest/rental';
+import type { RentalId } from '#shared/api/rest/rental/rental';
 import { navigateTo } from '#test/e2e/fixtures';
 
 export class RentalsOverviewPage {

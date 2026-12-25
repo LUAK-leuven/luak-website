@@ -3,7 +3,7 @@ import { useForm } from 'vee-validate';
 
 import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
 import type { GearItemId } from '#shared/api/rest/gear';
-import type { DepositFee } from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { TopoId } from '#shared/api/rest/topo';
 import type { UserId } from '#shared/api/rest/user';

@@ -16,7 +16,7 @@ import {
   type ItemEvent,
   type TotalAmount,
 } from '#shared/api/rest/inventory';
-import type { DepositFee } from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import type { RentalItemName } from '#shared/api/rest/rentalItem';
 import { topoIdSchema } from '#shared/api/rest/topo';
 

@@ -1,0 +1,7 @@
+import type * as z from 'zod';
+
+declare const _depositFeeBrand: unique symbol;
+const depositFeeSchema = amountSchema.brand<typeof _depositFeeBrand>();
+export type DepositFee = z.infer<typeof depositFeeSchema>;
+export const createDepositFee = (n: number): DepositFee =>
+  depositFeeSchema.parse(n);

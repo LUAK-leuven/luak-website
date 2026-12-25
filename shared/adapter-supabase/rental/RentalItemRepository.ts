@@ -9,7 +9,7 @@ import {
   createAvailableAmount,
   type RentalItemWithAvailability,
 } from '#shared/api/rest/availability';
-import { createDepositFee } from '#shared/api/rest/rental';
+import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
 import {
   createRentalItemId,
   createRentalItemName,

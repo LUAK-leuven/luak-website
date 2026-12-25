@@ -1,8 +1,6 @@
-import {
-  createDepositFee,
-  createRentalId,
-  createRentalMemberName,
-} from '#shared/api/rest/rental';
+import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
+import { createRentalId } from '#shared/api/rest/rental/rental';
+import { createRentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 import {
   createRentalItemId,
   createRentalItemName,

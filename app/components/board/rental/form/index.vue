@@ -2,9 +2,9 @@
   import type { RentalItemWithAvailability } from '#shared/api/rest/availability';
   import {
     createDepositFee,
-    createRentalMemberName,
     type DepositFee,
-  } from '#shared/api/rest/rental';
+  } from '#shared/api/rest/rental/DepositFee';
+  import { createRentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
   import type { RentalItemId } from '#shared/api/rest/rentalItem';
   import type { UserId } from '#shared/api/rest/user.ts';
   import DepositFeeField from '~/components/board/rental/form/DepositFeeField.vue';

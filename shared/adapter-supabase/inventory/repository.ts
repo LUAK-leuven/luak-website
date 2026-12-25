@@ -22,7 +22,7 @@ import {
   itemEventSchema,
   type TotalAmount,
 } from '#shared/api/rest/inventory';
-import { createDepositFee } from '#shared/api/rest/rental';
+import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
 import {
   createRentalItemId,
   createRentalItemName,

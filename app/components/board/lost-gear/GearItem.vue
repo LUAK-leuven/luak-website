@@ -9,7 +9,7 @@
     GearInventoryDetails,
     GearInventoryId,
   } from '#shared/api/rest/gear';
-  import type { RentalId } from '#shared/api/rest/rental.ts';
+  import type { RentalId } from '#shared/api/rest/rental/rental';
   import GearInventorySelection from '~/components/board/lost-gear/GearInventorySelection.vue';
   import Number from '~/components/form-input/NumberCompact.vue';
   import WithLazyResource from '~/components/pages/WithLazyResource.vue';

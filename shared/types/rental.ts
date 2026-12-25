@@ -1,8 +1,6 @@
-import type {
-  DepositFee,
-  RentalId,
-  RentalMemberName,
-} from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
+import type { RentalId } from '#shared/api/rest/rental/rental';
+import type { RentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { UserId } from '#shared/api/rest/user';
 

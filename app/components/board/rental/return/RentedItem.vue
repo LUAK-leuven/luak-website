@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { RentalId } from '#shared/api/rest/rental';
+  import type { RentalId } from '#shared/api/rest/rental/rental';
   import getItemColor from '~/components/board/rental/getItemColor';
   import NumberInput from '~/components/form-input/NumberCompact.vue';
   import Button from '~/components/shared/Button.vue';

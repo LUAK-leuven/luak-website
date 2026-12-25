@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { RentalStatus } from '#shared/api/rest/rental';
+import { RentalStatus } from '#shared/api/rest/rental/RentalStatus';
 import { aRentalItem, aRentalSummary } from '#test/builders/rental';
 
 test.describe('Rental status', () => {

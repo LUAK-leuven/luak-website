@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { object as zodObject } from 'zod';
 
-  import { rentalIdSchema } from '#shared/api/rest/rental';
+  import { rentalIdSchema } from '#shared/api/rest/rental/rental';
   import {
     rentalItemIdSchema,
     RentalItemType,

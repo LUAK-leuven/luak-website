@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
 
-import { createDepositFee } from '#shared/api/rest/rental';
+import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
 import { createRentalItemId } from '#shared/api/rest/rentalItem';
 import { aRental, aRentalInput } from '#test/builders/rental';
 import { integrationTest } from '#test/vitest/fixtures';

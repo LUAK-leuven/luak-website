@@ -1,6 +1,6 @@
 import * as z from 'zod';
 
-import { type RentalId, rentalIdSchema } from '#shared/api/rest/rental';
+import { type RentalId, rentalIdSchema } from '#shared/api/rest/rental/rental';
 import {
   amountSchema,
   createDateTime,

@@ -2,11 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { mapContactInfo } from '#shared/adapter-supabase/rental/repository';
 import { createGearItemId } from '#shared/api/rest/gear';
-import {
-  createDepositFee,
-  createRentalId,
-  type RentalId,
-} from '#shared/api/rest/rental';
+import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
+import { createRentalId, type RentalId } from '#shared/api/rest/rental/rental';
 import {
   createRentalItemId,
   createRentalItemName,

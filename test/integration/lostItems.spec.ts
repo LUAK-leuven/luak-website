@@ -7,7 +7,7 @@ import {
   createItemLostAmount,
   type InventoryItemEvent,
 } from '#shared/api/rest/inventory';
-import type { RentalId } from '#shared/api/rest/rental';
+import type { RentalId } from '#shared/api/rest/rental/rental';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import type { Database } from '#shared/types/database.types';
 import { aRentalInput } from '#test/builders/rental';

@@ -1,5 +1,6 @@
 import type { UnsavedGearItem } from '#shared/api/rest/gear';
-import type { DepositFee, RentalId } from '#shared/api/rest/rental';
+import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
+import type { RentalId } from '#shared/api/rest/rental/rental';
 import {
   type RentalItemId,
   type RentalItemName,

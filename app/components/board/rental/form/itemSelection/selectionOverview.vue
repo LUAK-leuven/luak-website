@@ -1,6 +1,6 @@
 <script lang="ts" setup>
   import type { AvailableAmount } from '#shared/api/rest/availability';
-  import type { DepositFee } from '#shared/api/rest/rental';
+  import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
   import type {
     RentalItemId,
     RentalItemName,
