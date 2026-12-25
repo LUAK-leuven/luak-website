@@ -30,7 +30,7 @@
   import TextArea from '~/components/form-input/vee-validate/TextArea.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import Button from '~/components/shared/Button.vue';
-  import { useTopoService } from '~/composables/useTopoService';
+  import { useTopoService } from '~/composables/services/useTopoService';
   import { nonEmptyString } from '~/utils/yup';
 
   const topoService = useTopoService();

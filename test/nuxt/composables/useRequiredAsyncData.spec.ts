@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { useRequiredAsyncData } from '~/composables/useRequiredAsyncData';
+import { useRequiredAsyncData } from '~/composables/services/useRequiredAsyncData';
 
 const failure = new Error('Database down');
 

@@ -11,6 +11,7 @@
   import SelectableBadge from '~/components/form-input/SelectableBadge.vue';
   import Text from '~/components/form-input/Text.vue';
   import SelectCountry from '~/components/topoLibrary/SelectCountry.vue';
+  import { useUserService } from '~/composables/services/useUserService';
   import { asArray } from '~/utils/QueryParams';
 
   definePageMeta({ middleware: 'active-member-guard' });

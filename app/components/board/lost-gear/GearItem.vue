@@ -14,6 +14,7 @@
   import Number from '~/components/form-input/NumberCompact.vue';
   import WithLazyResource from '~/components/pages/WithLazyResource.vue';
   import LoadingButton from '~/components/shared/LoadingButton.vue';
+  import { useGearService } from '~/composables/services/useGearService';
   import type { RentedItem } from '~/model/Rental.js';
 
   const props = defineProps<{

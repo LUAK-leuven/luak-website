@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useUserService } from '~/composables/services/useUserService';
   import { getCurrentMembershipYear } from '~/model/Membership';
 
   definePageMeta({

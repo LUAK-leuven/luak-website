@@ -5,6 +5,7 @@
   import StudentSelect from '~/components/profile/overview/membership/BuyMembership/StudentSelect.vue';
   import Button from '~/components/shared/Button.vue';
   import Modal from '~/components/shared/Modal.vue';
+  import { useUserService } from '~/composables/services/useUserService';
   import { Membership } from '~/model/Membership';
 
   const { handleSubmit, isSubmitting } = useForm({

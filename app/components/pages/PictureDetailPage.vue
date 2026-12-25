@@ -5,7 +5,7 @@
   import type { RouteLocationAsRelative } from 'vue-router';
 
   import BackButton from '~/components/shared/BackButton.vue';
-  import type { PictureDocument } from '~/composables/useContentDocument';
+  import type { PictureDocument } from '~/composables/content/useContentDocument';
   import { formatLongDate } from '~/utils/formatLongDate';
 
   defineProps<{

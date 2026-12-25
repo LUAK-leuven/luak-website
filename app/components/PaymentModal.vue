@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import Button from '~/components/shared/Button.vue';
   import Modal from '~/components/shared/Modal.vue';
-  import { usePaymentModal } from '~/composables/components/usePaymentModal.ts';
+  import { usePaymentModal } from '~/composables/usePaymentModal';
   import { EpcQrCode } from '~/model/EpcQrCode';
   import { LUAK_PAYMENT } from '~/utils/constants';
 

@@ -1,6 +1,7 @@
 import { createRentalItemName } from '#shared/api/rest/rentalItem';
 import type { NewTopoWithNewRentalItem } from '#shared/api/rest/topo';
 import { serviceBuilder } from '#shared/serviceBuilder';
+import { useRequiredAsyncData } from '~/composables/services/useRequiredAsyncData';
 
 export const useTopoService = () => {
   const supabase = useSupabaseClient();

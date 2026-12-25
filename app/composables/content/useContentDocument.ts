@@ -4,7 +4,6 @@ export type ContentDocumentCollection = keyof PageCollections;
 
 export type ContentDocument = PageCollections[ContentDocumentCollection];
 
-/** A document that carries a picture, such as a news item or a story. */
 export type PictureDocument = Extract<ContentDocument, { image: string }>;
 
 export async function useContentDocument<C extends ContentDocumentCollection>(

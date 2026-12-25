@@ -1,4 +1,5 @@
 import { createUserId } from '#shared/api/rest/user';
+import { useRequiredAsyncData } from '~/composables/services/useRequiredAsyncData';
 import { LuakUser } from '~/model/LuakUser';
 import { luakUserFromDb, UserService } from '~/services/userService';
 

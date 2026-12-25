@@ -8,6 +8,7 @@
   import BoolField from '~/components/form-input/vee-validate/BoolField.vue';
   import TextField from '~/components/form-input/vee-validate/TextField.vue';
   import Button from '~/components/shared/Button.vue';
+  import { useUserService } from '~/composables/services/useUserService';
   import { yup_phone } from '~/utils/yup';
 
   const supabase = useSupabaseClient();

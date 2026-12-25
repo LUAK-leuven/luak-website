@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { createRentalId } from '#shared/api/rest/rental/rental';
   import DetailsPage from '~/components/pages/DetailsPage.vue';
+  import { useRentalService } from '~/composables/services/useRentalService';
 
   const rentalId = createRentalId(useRoute('board-rentals-id').params.id);
   const { rental: data, status } = await useRentalService().get(rentalId);
