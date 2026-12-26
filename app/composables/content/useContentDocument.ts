@@ -1,5 +1,7 @@
 import type { PageCollections } from '@nuxt/content';
 
+import { useRequiredAsyncData } from '~/composables/services/useRequiredAsyncData';
+
 export type ContentDocumentCollection = keyof PageCollections;
 
 export type ContentDocument = PageCollections[ContentDocumentCollection];

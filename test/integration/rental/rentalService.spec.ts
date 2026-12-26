@@ -2,7 +2,7 @@ import { expect } from 'vitest';
 
 import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
 import { createRentalItemId } from '#shared/api/rest/rentalItem';
-import { aRental, aRentalInput } from '#test/builders/rental';
+import { aRentalInput } from '#test/builders/rental';
 import { integrationTest } from '#test/vitest/fixtures';
 
 integrationTest(
@@ -17,7 +17,7 @@ integrationTest(
     const memberId = await userTestService().getUserId('unpaidMembership');
 
     const { id, error } = await rentalService().saveRental(
-      aRental({
+      aRentalInput({
         memberId,
         boardMemberId,
         gear: {

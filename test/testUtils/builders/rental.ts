@@ -6,11 +6,7 @@ import {
   createRentalItemName,
   RentalItemType,
 } from '#shared/api/rest/rentalItem';
-import type {
-  PaymentMethod,
-  SavedRental,
-  UnsavedRental,
-} from '#shared/types/rental';
+import type { PaymentMethod, UnsavedRental } from '#shared/types/rental';
 import { randomBool, randomInt, randomOf } from '#shared/utils/utils';
 import { aRandomGearItemId, aRandomUserId } from '#test/builders/ids';
 import { RentalDetails, RentedItem } from '~/model/Rental';
@@ -75,11 +71,6 @@ export const aRentalInput = (
     ...args,
   };
 };
-
-export const aRental = (args: Partial<SavedRental> = {}): SavedRental => ({
-  ...aRentalInput(args),
-  id: args.id ?? aRandomRentalId(),
-});
 
 export const aRentalItem = (
   args: Partial<ConstructorParameters<typeof RentedItem>[0]> = {},

@@ -29,7 +29,7 @@ export class Rental {
     let isAllReturned = true;
     let isAnyReturned = false;
     for (const item of this.rentedItems) {
-      if (item.isAllReturned()) isAllReturned = false;
+      if (!item.isAllReturned()) isAllReturned = false;
       if (item.isAnyReturned()) isAnyReturned = true;
     }
 

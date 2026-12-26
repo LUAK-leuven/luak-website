@@ -19,8 +19,6 @@ export type UnsavedRental = {
   topos: Partial<Record<RentalItemId, number>>;
 };
 
-export type SavedRental = UnsavedRental & { id: RentalId };
-
 export type RentalUpdate = {
   id: RentalId;
   dateReturn: string;
