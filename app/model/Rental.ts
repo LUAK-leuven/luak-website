@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 
+import type { ContactInfo } from '#shared/api/rest/rental/ContactInfo';
 import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import type { RentalId } from '#shared/api/rest/rental/rental';
 import { RentalStatus } from '#shared/api/rest/rental/RentalStatus';

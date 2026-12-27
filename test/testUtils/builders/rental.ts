@@ -1,6 +1,6 @@
+import { createContactInfo } from '#shared/api/rest/rental/ContactInfo';
 import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
 import { createRentalId } from '#shared/api/rest/rental/rental';
-import { createRentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 import {
   createRentalItemId,
   createRentalItemName,
@@ -35,11 +35,11 @@ export const aRentalSummary = (
     dateReturn: '2024-01-01',
     depositFee: aRandomDepositFee(),
     depositReturned: randomBool(),
-    contactInfo: {
-      fullName: createRentalMemberName('John Doe'),
-      email: undefined,
+    contactInfo: createContactInfo({
+      fullName: 'John Doe',
+      email: 'john.doe@example.com',
       phoneNumber: undefined,
-    },
+    }),
     boardMember: '',
     paymentMethod: 'cash',
     comments: '',

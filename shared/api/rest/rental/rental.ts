@@ -1,6 +1,7 @@
 import type * as z from 'zod';
 
 import type { BorrowDate } from '#shared/api/rest/rental/BorrowDate';
+import type { ContactInfo } from '#shared/api/rest/rental/ContactInfo';
 import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import type { RentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 import type { RentalStatus } from '#shared/api/rest/rental/RentalStatus';

@@ -2,14 +2,18 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import * as z from 'zod';
 
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
+import * as RentalItems from '#shared/adapter-supabase/rental/RentalItemTable';
 import * as RentedItems from '#shared/adapter-supabase/rental/RentedItemsTable';
 import type { RentalForItem } from '#shared/api/rest/gear';
 import { createBorrowDate } from '#shared/api/rest/rental/BorrowDate';
 import {
+  type ContactInfo,
+  createContactInfo,
+} from '#shared/api/rest/rental/ContactInfo';
+import {
   createRentalId,
   type RentalSummary,
 } from '#shared/api/rest/rental/rental';
-import { createRentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 import { createReturnDate } from '#shared/api/rest/rental/ReturnDate';
 import {
   createRentalItemId,
@@ -23,6 +27,16 @@ import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { Database } from '#shared/types/database.types';
 import { getFullName } from '~/services/userService';
 
+const Rentals = {
+  table: 'Rentals',
+  id: 'id',
+  borrowDate: 'date_borrow',
+  returnDate: 'date_return',
+  depositReturned: 'deposit_returned',
+  deposit: 'deposit',
+  contactInfoFields: `member:Users!member_id(first_name, last_name, email, phone_number), contact_info`,
+} as const;
+
 export class SupabaseRentalRepository implements RentalRepository {
   constructor(private readonly supabaseClient: SupabaseClient<Database>) {}
 
@@ -32,7 +46,10 @@ export class SupabaseRentalRepository implements RentalRepository {
       .select(
         `
           ${RentedItems.availabilityColumns},
-          Rentals(id, member:Users!member_id(first_name, last_name), contact_info)
+          ${Rentals.table}(
+            ${Rentals.id},
+            ${Rentals.contactInfoFields}
+          )
         `,
       )
       .eq('rental_item_id', rentalItemId)
@@ -50,24 +67,22 @@ export class SupabaseRentalRepository implements RentalRepository {
 
   private async getAllRentalsData() {
     const { data } = await this.supabaseClient
-      .from('Rentals')
+      .from(Rentals.table)
       .select(
         `
-          id,
-          member:Users!Rentals_member_id_fkey (
-            first_name,
-            last_name
-          ),
-          date_return,
-          date_borrow,
-          contact_info,
-          deposit_returned,
-          deposit,
-          RentedItems(
-            rented_amount,
-            returned_amount,
-            lost_amount,
-            RentalItems(id, name, item_type)
+          ${Rentals.id},
+          ${Rentals.contactInfoFields},
+          ${Rentals.returnDate},
+          ${Rentals.borrowDate},
+          ${Rentals.depositReturned},
+          ${Rentals.deposit},
+          ${RentedItems.table}(
+            ${RentedItems.availabilityColumns},
+            ${RentalItems.table}(
+              ${RentalItems.id},
+              ${RentalItems.name},
+              ${RentalItems.type}
+            )
           )
         `,
       )
@@ -132,31 +147,29 @@ export const mapRentalForItem = (rental: {
     member: {
       first_name: string;
       last_name: string;
+      email: string;
+      phone_number: string | null;
     } | null;
     contact_info: string | null;
   };
 }): RentalForItem => ({
   id: createRentalId(rental.Rentals.id),
   rentedAmount: outstandingAmountOf(rental),
-  memberName: createRentalMemberName(mapContactInfo(rental.Rentals).fullName),
+  memberName: mapContactInfo(rental.Rentals).fullName,
 });
 
 export const mapContactInfo = (args: {
   member: {
     first_name: string;
     last_name: string;
-    email?: string;
-    phone_number?: string | null;
+    email: string;
+    phone_number: string | null;
   } | null;
   contact_info: string | null;
 }): ContactInfo => {
   if (args.member) return contactInfoFromMember(args.member);
   if (args.contact_info) return contactInfoFromJsonString(args.contact_info);
-  return {
-    fullName: createRentalMemberName('Failed to get contact info'),
-    email: undefined,
-    phoneNumber: undefined,
-  };
+  throw new Error('Failed to get contact info');
 };
 
 const contactInfoFromMember = (member: {
@@ -165,20 +178,20 @@ const contactInfoFromMember = (member: {
   email?: string;
   phone_number?: string | null;
 }): ContactInfo => {
-  return {
-    fullName: createRentalMemberName(getFullName(member)),
+  return createContactInfo({
+    fullName: getFullName(member),
     email: member.email,
     phoneNumber: member.phone_number ?? undefined,
-  };
+  });
 };
 
 const contactInfoFromJsonString = (jsonString: string): ContactInfo => {
   const parsed = contactInfoSchema.parse(JSON.parse(jsonString));
-  return {
-    fullName: createRentalMemberName(parsed.fullName),
+  return createContactInfo({
+    fullName: parsed.fullName,
     email: parsed.email,
     phoneNumber: parsed.phoneNumber,
-  };
+  });
 };
 
 const contactInfoSchema = z.object({

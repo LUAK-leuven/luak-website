@@ -181,13 +181,11 @@ export class RentalService {
 type RentalDetailsVo = Awaited<ReturnType<RentalService['getRental']>>;
 
 export const rentalDetailsFromDb = (args: RentalDetailsVo): RentalDetails => {
-  const contactInfo: ContactInfo = mapContactInfo(args);
-
   return new RentalDetails({
     id: createRentalId(args.id),
     gear: extractGearItems(args.RentedItems),
     topos: extractTopoItems(args.RentedItems),
-    contactInfo,
+    contactInfo: mapContactInfo(args),
     dateReturn: args.date_return,
     dateBorrow: args.date_borrow,
     depositReturned: args.deposit_returned,

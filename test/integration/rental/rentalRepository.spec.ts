@@ -7,6 +7,36 @@ import { testUsers } from '#test/TestUser';
 import type { TestUserService } from '#test/TestUserService';
 import { integrationTest } from '#test/vitest/fixtures';
 
+integrationTest.describe('getRentalsFor', () => {
+  integrationTest(
+    'returns rentals that still have items out, with outstanding amount and member name',
+    async ({
+      services: {
+        userTestService,
+        testDao,
+        prodServices: { rentalRepo },
+      },
+    }) => {
+      const { rentalItemId } = await testDao().addTopo({ amount: 5 });
+      const outstandingRentalId = await addRentalsOfTopo(
+        userTestService(),
+        testDao(),
+        rentalItemId,
+      );
+
+      const result = await rentalRepo().getRentalsFor(rentalItemId);
+
+      expect(result).toEqual([
+        {
+          id: outstandingRentalId,
+          rentedAmount: 3,
+          memberName: testUsers.unpaidMembership.fullName,
+        },
+      ]);
+    },
+  );
+});
+
 // Adds a rental with 3 outstanding and a fully returned rental of the same item.
 const addRentalsOfTopo = async (
   userTestService: TestUserService,
@@ -38,33 +68,3 @@ const addRentalsOfTopo = async (
 
   return outstandingRentalId;
 };
-
-integrationTest.describe('getRentalsFor', () => {
-  integrationTest(
-    'returns rentals that still have items out, with outstanding amount and member name',
-    async ({
-      services: {
-        userTestService,
-        testDao,
-        prodServices: { rentalRepo },
-      },
-    }) => {
-      const { rentalItemId } = await testDao().addTopo({ amount: 5 });
-      const outstandingRentalId = await addRentalsOfTopo(
-        userTestService(),
-        testDao(),
-        rentalItemId,
-      );
-
-      const result = await rentalRepo().getRentalsFor(rentalItemId);
-
-      expect(result).toEqual([
-        {
-          id: outstandingRentalId,
-          rentedAmount: 3,
-          memberName: testUsers.unpaidMembership.fullName,
-        },
-      ]);
-    },
-  );
-});
