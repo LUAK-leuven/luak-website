@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint';
 import { globalIgnores } from 'eslint/config';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
+import eslintPluginZod from 'eslint-plugin-zod';
 import tseslint from 'typescript-eslint';
 
 import withNuxt from './.nuxt/eslint.config.mjs';
@@ -77,6 +78,13 @@ export default withNuxt(
     files: ['eslint.config.ts'],
     rules: {
       'local/canonical-import-paths': 'off',
+    },
+  },
+  eslintPluginZod.configs.strict,
+  {
+    rules: {
+      'zod/no-unknown-schema': 'off',
+      'zod/no-dynamic-schema-value': 'off', // Only relevant when using zod-compiler
     },
   },
 );

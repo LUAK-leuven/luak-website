@@ -1,10 +1,4 @@
-import {
-  discriminatedUnion,
-  type infer as ZodInfer,
-  literal,
-  number as zodNumber,
-  object as zodObject,
-} from 'zod';
+import * as z from 'zod';
 
 import { type RentalId, rentalIdSchema } from '#shared/api/rest/rental';
 import {
@@ -14,24 +8,24 @@ import {
 } from '#shared/types/common';
 
 declare const _itemLostAmountBrand: unique symbol;
-const itemLostAmountSchema = zodNumber()
+const itemLostAmountSchema = z
   .int()
   .min(1)
   .brand<typeof _itemLostAmountBrand>();
-export type ItemLostAmount = ZodInfer<typeof itemLostAmountSchema>;
+export type ItemLostAmount = z.infer<typeof itemLostAmountSchema>;
 export const createItemLostAmount = (amount: number): ItemLostAmount =>
   itemLostAmountSchema.parse(amount);
 
-const itemLostEventSchema = zodObject({
-  eventName: literal('ItemLostEvent'),
+const itemLostEventSchema = z.object({
+  eventName: z.literal('ItemLostEvent'),
   rentalId: rentalIdSchema.optional(),
   lostAmount: itemLostAmountSchema,
 });
-export type ItemLostEvent = ZodInfer<typeof itemLostEventSchema>;
+export type ItemLostEvent = z.infer<typeof itemLostEventSchema>;
 export const createItemLostEvent = (args: {
   rentalId?: RentalId;
   lostAmount: ItemLostAmount;
-}): ZodInfer<typeof itemLostEventSchema> =>
+}): z.infer<typeof itemLostEventSchema> =>
   itemLostEventSchema.parse({
     eventName: 'ItemLostEvent',
     rentalId: args.rentalId,
@@ -39,34 +33,34 @@ export const createItemLostEvent = (args: {
   });
 
 declare const _itemArchivedAmountBrand: unique symbol;
-const itemArchivedAmountSchema = zodNumber()
+const itemArchivedAmountSchema = z
   .int()
   .min(1)
   .brand<typeof _itemArchivedAmountBrand>();
-export type ItemArchivedAmount = ZodInfer<typeof itemArchivedAmountSchema>;
+export type ItemArchivedAmount = z.infer<typeof itemArchivedAmountSchema>;
 export const createItemArchivedAmount = (amount: number): ItemArchivedAmount =>
   itemArchivedAmountSchema.parse(amount);
 
-const itemArchivedEventSchema = zodObject({
-  eventName: literal('ItemArchivedEvent'),
+const itemArchivedEventSchema = z.object({
+  eventName: z.literal('ItemArchivedEvent'),
   amount: itemArchivedAmountSchema,
 });
-export type ItemArchivedEvent = ZodInfer<typeof itemArchivedEventSchema>;
+export type ItemArchivedEvent = z.infer<typeof itemArchivedEventSchema>;
 export const createItemArchivedEvent = (amount: number): ItemArchivedEvent =>
   itemArchivedEventSchema.parse({
     eventName: 'ItemArchivedEvent',
     amount,
   });
 
-export const itemEventSchema = discriminatedUnion('eventName', [
+export const itemEventSchema = z.discriminatedUnion('eventName', [
   itemLostEventSchema,
   itemArchivedEventSchema,
 ]);
-export type ItemEvent = ZodInfer<typeof itemEventSchema>;
+export type ItemEvent = z.infer<typeof itemEventSchema>;
 
 declare const _occurredOnBrand: unique symbol;
 const occurredOnSchema = dateTimeSchema.brand<typeof _occurredOnBrand>();
-export type OccurredOn = ZodInfer<typeof occurredOnSchema>;
+export type OccurredOn = z.infer<typeof occurredOnSchema>;
 export const createOccurredOn = (value: string): OccurredOn =>
   occurredOnSchema.parse(createDateTime(value));
 
@@ -74,12 +68,12 @@ export type InventoryItemEvent = ItemEvent & { occurredOn: OccurredOn };
 
 declare const _initialAmountBrand: unique symbol;
 const initialAmountSchema = amountSchema.brand<typeof _initialAmountBrand>();
-export type InitialAmount = ZodInfer<typeof initialAmountSchema>;
+export type InitialAmount = z.infer<typeof initialAmountSchema>;
 export const createInitialAmount = (n: number): InitialAmount =>
   initialAmountSchema.parse(n);
 
 declare const _totalAmountBrand: unique symbol;
 const totalAmountSchema = amountSchema.brand<typeof _totalAmountBrand>();
-export type TotalAmount = ZodInfer<typeof totalAmountSchema>;
+export type TotalAmount = z.infer<typeof totalAmountSchema>;
 export const createTotalAmount = (n: number): TotalAmount =>
   totalAmountSchema.parse(n);

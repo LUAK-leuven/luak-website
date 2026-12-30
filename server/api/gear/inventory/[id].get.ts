@@ -1,9 +1,9 @@
-import { object as zodObject } from 'zod';
+import * as z from 'zod';
 
 import luakEventHandler from '#server/luakEventHandler';
 import { gearItemIdSchema } from '#shared/api/rest/gear';
 
-const paramsSchema = zodObject({
+const paramsSchema = z.object({
   id: gearItemIdSchema,
 });
 
