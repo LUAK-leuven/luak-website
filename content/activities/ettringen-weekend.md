@@ -35,6 +35,6 @@ Registrations will open 1-2 weeks before the activity.
 
 If you are interested in learning trad climbing, we can recommend the KVB4 course. LUAK doesn't give one, but you can check out courses from other clubs.
 
----
+<!-- ---
 
-<!-- Contact-Person for this activity: Hektor -->
+Contact-Person for this activity: Hektor -->

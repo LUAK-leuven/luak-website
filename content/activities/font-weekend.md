@@ -11,4 +11,6 @@ Since we go there for bouldering, you don't need any climbing experience to join
 
 We sleep on a camping, so make sure you have a sleeping bag, matrass and a stove. Luak will make the reservation for the group. We can discuss the distribution for tents via whatsapp (you'll get an invitation when you register). For the transport we have the KUL vans and carpooling.
 
+---
+
 Registrations will open 1-2 weeks before the activity.
