@@ -5,7 +5,7 @@ import { useRequiredAsyncData } from '~/composables/useRequiredAsyncData';
 const failure = new Error('Database down');
 
 const LOAD_FAILED_MESSAGE = 'Could not load the data';
-const errorMessage = vi.fn(() => LOAD_FAILED_MESSAGE);
+const error = vi.fn(() => ({ message: LOAD_FAILED_MESSAGE }));
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -30,7 +30,7 @@ test('useRequiredAsyncData passes the original error to errorMessage, logs it, a
     () => {
       throw failure;
     },
-    { errorMessage },
+    { error },
   );
   expectCorrectErrorHandling(() => x.value, failure);
 });
@@ -39,7 +39,7 @@ test('useRequiredAsyncData passes the original error to errorMessage, logs it, a
   const data = await useRequiredAsyncData(
     'required-initial-cause',
     () => Promise.reject(failure),
-    { errorMessage },
+    { error },
   );
 
   expectCorrectErrorHandling(() => data.value, failure);
@@ -70,7 +70,7 @@ test('useRequiredAsyncData throws a fatal error and keeps no last value when a r
       if (id.value === 'broken') return Promise.reject(failure);
       else return Promise.resolve('success');
     },
-    { watch: [id], errorMessage },
+    { watch: [id], error },
   );
 
   expect(data.value).toEqual('success');
@@ -92,6 +92,6 @@ const expectCorrectErrorHandling = (block: () => unknown, failure: unknown) => {
     }),
   );
 
-  expect(errorMessage).toHaveBeenCalledExactlyOnceWith(failure);
+  expect(error).toHaveBeenCalledExactlyOnceWith(failure);
   expect(console.error).toHaveBeenCalledWith(failure);
 };

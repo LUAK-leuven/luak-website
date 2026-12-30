@@ -5,21 +5,23 @@ import type { Defined } from '~/utils/typeUtils';
 
 const DEFAULT_ERROR_MESSAGE = 'Something went wrong';
 
+type ShowError = (cause: unknown) => { message?: string; status?: number };
+
 export type RequiredAsyncDataOptions = {
   watch?: MultiWatchSources;
-  errorMessage?: (error: unknown) => string;
+  error?: ShowError;
 };
 
-const createFatalLoadError = (
-  cause: unknown,
-  errorMessage: (error: unknown) => string,
-) =>
-  createError({
-    status: 500,
-    statusText: errorMessage(cause),
+const createFatalLoadError = (cause: unknown, error: ShowError) => {
+  const { status, message } = error(cause);
+
+  return createError({
+    status: status ?? 500,
+    statusText: message ?? DEFAULT_ERROR_MESSAGE,
     cause,
     fatal: true,
   });
+};
 
 class HandlerError extends H3Error {
   constructor(cause: unknown) {
@@ -48,8 +50,7 @@ export async function useRequiredAsyncData<T>(
   handler: () => Promise<Defined<T>>,
   options: RequiredAsyncDataOptions = {},
 ) {
-  const { watch: watchSources, errorMessage = () => DEFAULT_ERROR_MESSAGE } =
-    options;
+  const { watch: watchSources, error: showError = () => ({}) } = options;
 
   const result = await useAsyncData(
     key,
@@ -66,14 +67,14 @@ export async function useRequiredAsyncData<T>(
     if (error) {
       const handlerError = getHandlerError(error);
       console.error(handlerError);
-      throw createFatalLoadError(handlerError, errorMessage);
+      throw createFatalLoadError(handlerError, showError);
     }
 
     const data = result.data.value;
     if (data === undefined) {
       throw createFatalLoadError(
         new Error(`Failed to load required data.`),
-        errorMessage,
+        showError,
       );
     }
     return data;
