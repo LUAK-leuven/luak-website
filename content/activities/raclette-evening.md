@@ -2,7 +2,7 @@
 title: Raclette Evening
 date: '2027-01-07'
 image: /activities/raclette.jpeg
-price: 3
+price: 300
 ---
 
 ## Raclette Evening

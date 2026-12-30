@@ -1,7 +1,7 @@
 ---
 title: 'Black Diamond Sling Replacement Order: ON HOLD'
 date: '2024-11-25'
-image: /20241102_134927[1].jpg
+image: /20241102_134927.jpg
 teaser: Resling your BD cams!
 ---
 

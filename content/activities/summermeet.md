@@ -1,11 +1,11 @@
 ---
 title: 'Summermeet: Ailefroide'
-date: '2026-07-13'
+date: '2027-07-10'
 image: /activities/ailefroide-sunrise.jpg
 price: 0
 ---
 
-Every year the people of LUAK spend a week together in the mountains🏔️. This year they are going back to Ailefroide from Monday 13 July to Tuesday 21 July.
+Every year the people of LUAK spend a week together in the mountains🏔️. This year they are going back to Ailefroide from Saturday 10 July to Sunday 18 July.
 So gather your climbing gear and join our epic climging adventures in the Ecrins.
 
 ## What will we do?
@@ -24,4 +24,4 @@ Ailefroide is an accessible place with a bit of everything: sport climbing, mult
 
 ---
 
-Want to join the summermeet? Register [here](https://docs.google.com/forms/d/e/1FAIpQLSefoKYp4tu3RnXzRbIDaIuQ2_qnFAPZ-3hf4M9GbMDooW250w/viewform?usp=dialog).
+Registrations will come later
