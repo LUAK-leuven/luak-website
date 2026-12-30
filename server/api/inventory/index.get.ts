@@ -1,4 +1,4 @@
-import { literal as zodLiteral, object as zodObject } from 'zod';
+import * as z from 'zod';
 
 import luakEventHandler from '#server/luakEventHandler';
 import type { RentalItemWithAvailability } from '#shared/api/rest/rental/availability';
@@ -7,9 +7,9 @@ import {
   rentalItemTypeSchema,
 } from '#shared/api/rest/rental/rentalItem';
 
-const querySchema = zodObject({
+const querySchema = z.object({
   itemType: rentalItemTypeSchema,
-  includeArchived: zodLiteral(['true', 'false']).optional().default('false'),
+  includeArchived: z.literal(['true', 'false']).default('false'),
 });
 
 export default luakEventHandler<RentalItemWithAvailability[]>(

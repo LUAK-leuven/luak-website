@@ -29,7 +29,7 @@
       if (data.Topos === null) throw new Error('Failed to get topo ID');
       return createTopoId(data.Topos.id);
     },
-    { errorMessage: () => 'Failed to get topo ID' },
+    { error: () => ({ message: 'Failed to get topo ID' }) },
   );
 
   const formSchema = yupObject({

@@ -1,9 +1,9 @@
-import { object as zodObject } from 'zod';
+import * as z from 'zod';
 
 import luakEventHandler from '#server/luakEventHandler';
 import { topoIdSchema } from '#shared/api/rest/topo';
 
-const lostTopoSchema = zodObject({
+const lostTopoSchema = z.object({
   id: topoIdSchema,
 });
 

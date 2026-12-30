@@ -40,7 +40,7 @@
           </template>
         </ProfileCard>
 
-        <ProfileCard image="/20241102_134927[1].jpg">
+        <ProfileCard image="/20241102_134927.jpg">
           <template #title> My rentals ⚙️ </template>
           <template #description>
             View the status of your active rental(s)

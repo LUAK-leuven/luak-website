@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { enum as zodEnum, type infer as ZodInfer } from 'zod';
+import * as z from 'zod';
 
 import { type GearRetirementInfo, RetirementDate } from '#shared/api/rest/gear';
 import { createRecord } from '#shared/utils/utils';
@@ -12,8 +12,8 @@ export const retirementPeriods = [
   '3-5 years',
   '> 5 years',
 ] as const;
-export const retirementPeriodsSchema = zodEnum(retirementPeriods);
-export type RetirementPeriod = ZodInfer<typeof retirementPeriodsSchema>;
+export const retirementPeriodsSchema = z.enum(retirementPeriods);
+export type RetirementPeriod = z.infer<typeof retirementPeriodsSchema>;
 
 export type RetirementPeriods = Record<
   RetirementPeriod,

@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3';
-import type { infer as ZodInfer, ZodType } from 'zod';
+import type * as z from 'zod';
 
 import { createUserId, type UserId } from '#shared/api/rest/user';
 import { serviceBuilder } from '#shared/serviceBuilder';
@@ -10,8 +10,8 @@ export default <T>(
   block: (args: {
     services: Awaited<ReturnType<typeof serviceBuilder>>;
     userId: UserId | undefined;
-    getRouterParams: <T extends ZodType>(zodSchema: T) => Promise<ZodInfer<T>>;
-    getQueryParams: <T extends ZodType>(zodSchema: T) => Promise<ZodInfer<T>>;
+    getRouterParams: <T extends z.ZodType>(zodSchema: T) => Promise<z.infer<T>>;
+    getQueryParams: <T extends z.ZodType>(zodSchema: T) => Promise<z.infer<T>>;
     event: H3Event;
   }) => Promise<T>,
 ) =>
@@ -24,18 +24,18 @@ export default <T>(
     return await block({
       services: serviceBuilder(supabase),
       userId,
-      getRouterParams: <T extends ZodType>(zodSchema: T) =>
+      getRouterParams: <T extends z.ZodType>(zodSchema: T) =>
         getRouterParams(event, zodSchema),
-      getQueryParams: <T extends ZodType>(zodSchema: T) =>
+      getQueryParams: <T extends z.ZodType>(zodSchema: T) =>
         getQueryParams(event, zodSchema),
       event,
     });
   });
 
-const getRouterParams = async <T extends ZodType>(
+const getRouterParams = async <T extends z.ZodType>(
   event: H3Event,
   zodSchema: T,
-): Promise<ZodInfer<T>> => {
+): Promise<z.infer<T>> => {
   const result = await getValidatedRouterParams(event, (data) =>
     zodSchema.safeParse(data),
   );
@@ -50,10 +50,10 @@ const getRouterParams = async <T extends ZodType>(
   return result.data;
 };
 
-const getQueryParams = async <T extends ZodType>(
+const getQueryParams = async <T extends z.ZodType>(
   event: H3Event,
   zodSchema: T,
-): Promise<ZodInfer<T>> => {
+): Promise<z.infer<T>> => {
   const result = await getValidatedQuery(event, (data) =>
     zodSchema.safeParse(data),
   );

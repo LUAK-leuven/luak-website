@@ -25,20 +25,25 @@ test('useContentDocument loads the document of the current route from the collec
   const doc = { title: 'Bouldering day' };
   firstMock.mockResolvedValue(doc);
 
-  const loaded = await useContentDocument('news');
+  const news = await useContentDocument('news');
 
   expect(queryCollectionMock).toHaveBeenCalledWith('news');
   expect(pathMock).toHaveBeenCalledWith('/news/some-article');
-  expect(loaded).toEqual(doc);
+  expect(news.value).toEqual(doc);
 });
 
 test('useContentDocument answers with a 404 when no document matches the route', async () => {
   route.path = '/stories/missing-story';
   firstMock.mockResolvedValue(null);
 
-  await expect(useContentDocument('stories')).rejects.toMatchObject({
-    statusCode: 404,
-  });
+  const stories = await useContentDocument('stories');
+
+  expect(() => stories.value).toThrow(
+    expect.objectContaining({
+      message: 'Page Not Found',
+      statusCode: 404,
+    }),
+  );
 
   expect(queryCollectionMock).toHaveBeenCalledWith('stories');
   expect(pathMock).toHaveBeenCalledWith('/stories/missing-story');
@@ -46,12 +51,15 @@ test('useContentDocument answers with a 404 when no document matches the route',
 
 test('useContentDocument surfaces a failed load instead of answering with a 404', async () => {
   route.path = '/news/broken-article';
-  firstMock.mockRejectedValue(new Error('Content query failed'));
+  const contentQueryError = new Error('Content query failed');
+  firstMock.mockRejectedValue(contentQueryError);
 
-  const error = await useContentDocument('news').catch(
-    (caught: unknown) => caught,
+  const news = await useContentDocument('news');
+
+  expect(() => news.value).toThrow(
+    expect.objectContaining({
+      statusCode: 500,
+      cause: contentQueryError,
+    }),
   );
-
-  expect(error).toMatchObject({ message: 'Content query failed' });
-  expect(error).not.toMatchObject({ statusCode: 404 });
 });

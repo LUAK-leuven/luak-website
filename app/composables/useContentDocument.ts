@@ -12,20 +12,27 @@ export async function useContentDocument<C extends ContentDocumentCollection>(
 ) {
   const route = useRoute();
 
-  const { data, error } = await useAsyncData(route.path, async () => {
-    return (
-      (await queryCollection(collection).path(route.path).first()) ?? undefined
-    );
-  });
+  const collectionNotFoundException = new Error(
+    `No document found for collection ${collection}`,
+  );
 
-  if (error.value) {
-    throw error.value;
-  }
-  if (data.value === undefined) {
-    throw showError({
-      status: 404,
-      statusText: 'Page Not Found',
-    });
-  }
-  return data.value;
+  const data = await useRequiredAsyncData(
+    route.path,
+    // @ts-expect-error again typescript's exact optional check being to strict
+    async () => {
+      const data = await queryCollection(collection).path(route.path).first();
+      if (data === null) throw collectionNotFoundException;
+      return data;
+    },
+    {
+      error: (cause) => {
+        if (cause === collectionNotFoundException)
+          return { status: 404, message: 'Page Not Found' };
+        else return {};
+      },
+      watch: [route],
+    },
+  );
+
+  return data;
 }

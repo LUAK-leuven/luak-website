@@ -1,4 +1,4 @@
-import { object as zodObject, string as zodString, union } from 'zod';
+import * as z from 'zod';
 
 import luakEventHandler from '#server/luakEventHandler';
 import {
@@ -6,12 +6,12 @@ import {
   emailConfirmationCookieName,
 } from '#shared/api/cookies/email-confirmation';
 
-const querySchema = union([
-  zodObject({ code: zodString() }),
-  zodObject({
-    error: zodString(),
-    error_description: zodString(),
-    error_code: zodString(),
+const querySchema = z.union([
+  z.object({ code: z.string() }),
+  z.object({
+    error: z.string(),
+    error_description: z.string(),
+    error_code: z.string(),
   }),
 ]);
 

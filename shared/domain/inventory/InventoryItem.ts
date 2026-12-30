@@ -1,4 +1,4 @@
-import { type infer as ZodInfer, union as zodUnion } from 'zod';
+import * as z from 'zod';
 
 import {
   type Details,
@@ -20,8 +20,8 @@ import type { DepositFee } from '#shared/api/rest/rental';
 import type { RentalItemName } from '#shared/api/rest/rental/rentalItem';
 import { topoIdSchema } from '#shared/api/rest/topo';
 
-const inventoryItemIdSchema = zodUnion([topoIdSchema, gearInventoryIdSchema]);
-export type InventoryItemId = ZodInfer<typeof inventoryItemIdSchema>;
+const inventoryItemIdSchema = z.union([topoIdSchema, gearInventoryIdSchema]);
+export type InventoryItemId = z.infer<typeof inventoryItemIdSchema>;
 export const createInventoryItemId = (value: string) =>
   inventoryItemIdSchema.parse(value);
 

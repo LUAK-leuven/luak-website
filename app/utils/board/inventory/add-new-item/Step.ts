@@ -1,5 +1,4 @@
-import type { infer as ZodInfer } from 'zod';
-import { enum as zodEnum } from 'zod';
+import * as z from 'zod';
 
 const stepIds = [
   'ChooseItemType',
@@ -10,8 +9,8 @@ const stepIds = [
   'NewRentalItem',
   'InvalidStepId',
 ] as const;
-export const stepIdSchema = zodEnum(stepIds);
-export type StepId = ZodInfer<typeof stepIdSchema>;
+export const stepIdSchema = z.enum(stepIds);
+export type StepId = z.infer<typeof stepIdSchema>;
 
 export type Progress = 1 | 2 | 3 | 4;
 

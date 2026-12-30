@@ -43,7 +43,7 @@
         </template>
       </ActionCard>
 
-      <ActionCard image="20241102_134927[1].jpg">
+      <ActionCard image="20241102_134927.jpg">
         <template #title> 📋 Inventory </template>
         <template #description>
           List of all inventory items that can be rented

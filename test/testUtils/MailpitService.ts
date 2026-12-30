@@ -1,65 +1,62 @@
 import dayjs from 'dayjs';
-import {
-  array as zodArray,
-  boolean as zodBoolean,
-  type infer as ZodInfer,
-  number as zodNumber,
-  object as zodObject,
-  string as zodString,
-  unknown as zodUnknown,
-} from 'zod';
+import * as z from 'zod';
 
 import { sleep } from '#shared/utils/utils';
 
-const messageIdSchema = zodString().brand<'MessageId'>();
-type MessageId = ZodInfer<typeof messageIdSchema>;
+const messageIdSchema = z.string().brand<'MessageId'>();
+type MessageId = z.infer<typeof messageIdSchema>;
 
-const recipientSchema = zodObject({ Name: zodString(), Address: zodString() });
-const optionalRecipientArraySchema = zodArray(recipientSchema)
+const recipientSchema = z.object({ Name: z.string(), Address: z.string() });
+const optionalRecipientArraySchema = z
+  .array(recipientSchema)
   .nullable()
   .transform((val) => val ?? []);
 
-const messageSummarySchema = zodObject({
+const messageSummarySchema = z.object({
   ID: messageIdSchema,
-  MessageID: zodString(),
-  Read: zodBoolean(),
+  MessageID: z.string(),
+  Read: z.boolean(),
   From: recipientSchema,
-  To: zodArray(recipientSchema),
+  To: z.array(recipientSchema),
   Cc: optionalRecipientArraySchema,
   Bcc: optionalRecipientArraySchema,
-  ReplyTo: zodArray(recipientSchema),
-  Subject: zodString(),
-  Created: zodString(),
-  Tags: zodArray(zodUnknown()),
-  Size: zodNumber(),
-  Attachments: zodNumber(),
-  Snippet: zodString(),
+  ReplyTo: z.array(recipientSchema),
+  Subject: z.string(),
+  Created: z.string(),
+  Tags: z.array(z.unknown()),
+  Size: z.number(),
+  Attachments: z.number(),
+  Snippet: z.string(),
 });
-type MessageSummary = ZodInfer<typeof messageSummarySchema>;
+type MessageSummary = z.infer<typeof messageSummarySchema>;
 
-const messageSchema = zodObject({
+const messagesSchema = z.object({
+  messages: z.array(messageSummarySchema),
+});
+
+const messageSchema = z.object({
   ID: messageIdSchema,
-  MessageID: zodString(),
+  MessageID: z.string(),
   From: recipientSchema,
-  To: zodArray(recipientSchema),
+  To: z.array(recipientSchema),
   Cc: optionalRecipientArraySchema,
   Bcc: optionalRecipientArraySchema,
-  ReplyTo: zodArray(recipientSchema),
-  ReturnPath: zodString(),
-  Subject: zodString(),
-  ListUnsubscribe: zodObject({
-    Header: zodString(),
-    Links: zodUnknown(),
-    Errors: zodString(),
-    HeaderPost: zodString(),
+  ReplyTo: z.array(recipientSchema),
+  ReturnPath: z.string(),
+  Subject: z.string(),
+  ListUnsubscribe: z.object({
+    Header: z.string(),
+    Links: z.unknown(),
+    Errors: z.string(),
+    HeaderPost: z.string(),
   }),
-  Date: zodString(),
-  Tags: zodArray(zodUnknown()),
-  Text: zodString(),
-  HTML: zodString(),
-  Size: zodNumber(),
-  Inline: zodArray(zodUnknown()),
-  Attachments: zodArray(zodUnknown()),
+  Date: z.string(),
+  Tags: z.array(z.unknown()),
+  Text: z.string(),
+  HTML: z.string(),
+  Size: z.number(),
+  Inline: z.array(z.unknown()),
+  Attachments: z.array(z.unknown()),
 });
 
 export class MailpitService {
@@ -67,9 +64,7 @@ export class MailpitService {
 
   readonly getAllMessages = async () => {
     const response = await fetch(`${this.baseUrl}/api/v1/messages`);
-    const body = zodObject({ messages: zodArray(messageSummarySchema) }).parse(
-      await response.json(),
-    );
+    const body = messagesSchema.parse(await response.json());
     return body.messages;
   };
 

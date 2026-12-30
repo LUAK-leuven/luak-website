@@ -1,4 +1,4 @@
-import type { infer as ZodInfer } from 'zod';
+import type * as z from 'zod';
 
 import { findBy } from '#shared/utils/utils';
 
@@ -23,7 +23,7 @@ export type Toast = {
 
 declare const _toastIdBrand: unique symbol;
 const toastIdSchema = entityIdSchema<typeof _toastIdBrand>();
-export type ToastId = ZodInfer<typeof toastIdSchema>;
+export type ToastId = z.infer<typeof toastIdSchema>;
 export const createToastId = (value: string) => toastIdSchema.parse(value);
 
 const TOAST_DURATION_MS = 5000;

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { object as zodObject, string as zodString } from 'zod';
+import * as z from 'zod';
 
 import * as InventoryTable from '#shared/adapter-supabase/inventory/InventoryTable';
 import { mapInventoryAmount } from '#shared/adapter-supabase/inventory/repository';
@@ -270,9 +270,9 @@ const mapTopo = (
   };
 };
 
-const create_topo_with_rental_item_ReturnSchema = zodObject({
-  r_inventory_item_id: zodString(),
-  r_rental_item_id: zodString(),
+const create_topo_with_rental_item_ReturnSchema = z.object({
+  r_inventory_item_id: z.string(),
+  r_rental_item_id: z.string(),
 });
 const parseCreateTopoWithRentalItem = (data: unknown) =>
   create_topo_with_rental_item_ReturnSchema.parse(data);

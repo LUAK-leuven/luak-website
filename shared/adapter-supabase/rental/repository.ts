@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { object as zodObject, string as zodString } from 'zod';
+import * as z from 'zod';
 
 import { outstandingAmountOf } from '#shared/adapter-supabase/rental/outstandingAmount';
 import * as RentedItems from '#shared/adapter-supabase/rental/RentedItemsTable';
@@ -90,8 +90,8 @@ const contactInfoFromJsonString = (jsonString: string): ContactInfo => {
   };
 };
 
-const contactInfoSchema = zodObject({
-  fullName: zodString().nonempty(),
-  email: zodString().nonempty().optional(),
-  phoneNumber: zodString().nonempty().optional(),
+const contactInfoSchema = z.object({
+  fullName: z.string().nonempty(),
+  email: z.string().nonempty().optional(),
+  phoneNumber: z.string().nonempty().optional(),
 });

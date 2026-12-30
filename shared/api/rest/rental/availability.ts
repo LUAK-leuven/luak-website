@@ -1,4 +1,4 @@
-import { type infer as ZodInfer, number as zodNumber } from 'zod';
+import * as z from 'zod';
 
 import type { DepositFee } from '#shared/api/rest/rental';
 import type {
@@ -8,10 +8,8 @@ import type {
 } from '#shared/api/rest/rental/rentalItem';
 
 declare const _availableAmountBrand: unique symbol;
-const availableAmountSchema = zodNumber()
-  .int()
-  .brand<typeof _availableAmountBrand>();
-export type AvailableAmount = ZodInfer<typeof availableAmountSchema>;
+const availableAmountSchema = z.int().brand<typeof _availableAmountBrand>();
+export type AvailableAmount = z.infer<typeof availableAmountSchema>;
 export const createAvailableAmount = (n: number): AvailableAmount =>
   availableAmountSchema.parse(n);
 
