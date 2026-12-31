@@ -9,9 +9,9 @@
 
   const orderedItems = computed(() =>
     props.items.toSorted((a, b) => {
-      if (a.retirementDate < b.retirementDate) return 1;
+      if (a.retirementDate < b.retirementDate) return -1;
       else if (a.retirementDate === b.retirementDate) return 0;
-      else return -1;
+      else return 1;
     }),
   );
 </script>

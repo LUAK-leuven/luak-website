@@ -24,17 +24,17 @@ values
     ('b6594018-1d38-4477-b52e-8991ff6191ce', '645702cc-5d7a-4c16-9a2a-027e5bcb40c3', 2),
     ('56797154-c64a-4424-8604-67105ba13485', null, 3);
 
-insert into "GearInventory" (id, lifespan)
+insert into "GearInventory" (id, lifespan, purchase_date, production_date)
 values
-    ('90c84d80-04f4-4c55-8f6a-3faf7ccbc2fb', 15),
-    ('3d7a2a9a-8a8a-456c-997e-8533427f6ed1', 15),
-    ('49f1b67b-5289-4056-a43a-c9ad248ad883', 15),
-    ('d60e75c2-8cb6-44fb-bc60-e2053cc9b53f', 6),
-    ('ba9a2e3d-82e2-4d67-92d2-a60534e8ae56', 6),
-    ('a8e3d6e7-c6f7-4b17-ad8d-a406f768dc89', 10),
-    ('e7ae75a1-6002-4294-a49f-d78f19c845b1', 10),
-    ('b6594018-1d38-4477-b52e-8991ff6191ce', 10),
-    ('56797154-c64a-4424-8604-67105ba13485', 1000);
+    ('90c84d80-04f4-4c55-8f6a-3faf7ccbc2fb', 15, CURRENT_DATE - 3000, null),
+    ('3d7a2a9a-8a8a-456c-997e-8533427f6ed1', 15, null, CURRENT_DATE - 400),
+    ('49f1b67b-5289-4056-a43a-c9ad248ad883', 15, CURRENT_DATE - 1000, null),
+    ('d60e75c2-8cb6-44fb-bc60-e2053cc9b53f', 6, null, null),
+    ('ba9a2e3d-82e2-4d67-92d2-a60534e8ae56', 6, CURRENT_DATE - 100, null),
+    ('a8e3d6e7-c6f7-4b17-ad8d-a406f768dc89', 10, CURRENT_DATE - 5, CURRENT_DATE - 200),
+    ('e7ae75a1-6002-4294-a49f-d78f19c845b1', 10, null, null),
+    ('b6594018-1d38-4477-b52e-8991ff6191ce', 10, null, null),
+    ('56797154-c64a-4424-8604-67105ba13485', 1000, null, null);
 
 -- Topos
 insert into "RentalItems" (id, name, deposit_fee, item_type)
