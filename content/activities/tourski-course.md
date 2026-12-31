@@ -2,6 +2,7 @@
 title: Skitour course
 date: '2027-02-06'
 image: /activities/skitour.jpeg
+price: 37000
 ---
 
 **When?**
