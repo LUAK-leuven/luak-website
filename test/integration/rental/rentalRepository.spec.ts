@@ -1,5 +1,6 @@
 import { expect } from 'vitest';
 
+import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import { aRentalInput } from '#test/builders/rental';
 import type { TestDao } from '#test/testDao';
@@ -47,7 +48,11 @@ const addRentalsOfTopo = async (
   const memberId = await userTestService.getUserId('unpaidMembership');
 
   const outstandingRentalId = await testDao.addRental(
-    aRentalInput({ boardMemberId, memberId, topos: { [rentalItemId]: 5 } }),
+    aRentalInput({
+      boardMemberId,
+      memberId,
+      rentedItems: [[rentalItemId, createRentedAmount(5)]],
+    }),
   );
   await testDao.setRentedItemAmounts({
     rentalId: outstandingRentalId,
@@ -57,7 +62,11 @@ const addRentalsOfTopo = async (
   });
 
   const returnedRentalId = await testDao.addRental(
-    aRentalInput({ boardMemberId, memberId, topos: { [rentalItemId]: 2 } }),
+    aRentalInput({
+      boardMemberId,
+      memberId,
+      rentedItems: [[rentalItemId, createRentedAmount(2)]],
+    }),
   );
   await testDao.setRentedItemAmounts({
     rentalId: returnedRentalId,

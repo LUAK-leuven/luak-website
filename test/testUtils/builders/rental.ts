@@ -1,12 +1,17 @@
+import { createBorrowDate } from '#shared/api/rest/rental/BorrowDate';
 import { createContactInfo } from '#shared/api/rest/rental/ContactInfo';
 import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
-import { createRentalId } from '#shared/api/rest/rental/rental';
+import {
+  createRentalId,
+  type UnsavedRental,
+} from '#shared/api/rest/rental/rental';
+import { createReturnDate } from '#shared/api/rest/rental/ReturnDate';
 import {
   createRentalItemId,
   createRentalItemName,
   RentalItemType,
 } from '#shared/api/rest/rentalItem';
-import type { PaymentMethod, UnsavedRental } from '#shared/types/rental';
+import type { PaymentMethod } from '#shared/types/rental';
 import { randomBool, randomInt, randomOf } from '#shared/utils/utils';
 import { aRandomGearItemId, aRandomUserId } from '#test/builders/ids';
 import { RentalDetails, RentedItem } from '~/model/Rental';
@@ -58,13 +63,12 @@ export const aRentalInput = (
     memberId: aRandomUserId(),
     contactInfo: undefined,
     boardMemberId: aRandomUserId(),
-    gear: {},
-    topos: {},
-    dateBorrow: '2024-01-01',
-    dateReturn: '2024-01-01',
+    rentedItems: [],
+    dateBorrow: createBorrowDate('2024-01-01'),
+    dateReturn: createReturnDate('2024-01-01'),
     depositFee: aRandomDepositFee(),
     paymentMethod: aRandomPaymentMethod(),
-    comments: undefined,
+    comments: '',
   };
   return {
     ...defaultRental,

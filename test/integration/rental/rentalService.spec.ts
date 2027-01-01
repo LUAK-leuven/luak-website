@@ -1,6 +1,7 @@
 import { expect } from 'vitest';
 
 import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
+import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import { createRentalItemId } from '#shared/api/rest/rentalItem';
 import { aRentalInput } from '#test/builders/rental';
 import { integrationTest } from '#test/vitest/fixtures';
@@ -20,9 +21,12 @@ integrationTest(
       aRentalInput({
         memberId,
         boardMemberId,
-        gear: {
-          [createRentalItemId('3825a13b-0002-4d44-b7f8-e8d0d8730cd2')]: 3,
-        },
+        rentedItems: [
+          [
+            createRentalItemId('3825a13b-0002-4d44-b7f8-e8d0d8730cd2'),
+            createRentedAmount(3),
+          ],
+        ],
       }),
     );
     expect(error).toBeUndefined();
@@ -97,7 +101,10 @@ integrationTest(
       aRentalInput({
         boardMemberId,
         memberId,
-        gear: { [itemIdA]: 3, [itemIdB]: 4 },
+        rentedItems: [
+          [itemIdA, createRentedAmount(3)],
+          [itemIdB, createRentedAmount(4)],
+        ],
       }),
     );
 

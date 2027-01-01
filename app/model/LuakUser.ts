@@ -1,4 +1,4 @@
-import { DomainValidationException } from '~/model/DomainValidationException';
+import { DomainValidationException } from '#shared/domain/validation/DomainValidationException';
 import { getCurrentMembershipYear, type Membership } from '~/model/Membership';
 
 export class LuakUser {
@@ -35,10 +35,10 @@ export class LuakUser {
   readonly getActiveMembership = (): Membership | undefined => {
     return this.memberships
       .filter((membership) => membership.isActive())
-      .reduce<Membership | undefined>((result, memberhship) => {
-        if (result === undefined) return memberhship;
-        if (memberhship.membershipYear > result.membershipYear)
-          return memberhship;
+      .reduce<Membership | undefined>((result, membership) => {
+        if (result === undefined) return membership;
+        if (membership.membershipYear > result.membershipYear)
+          return membership;
         else return result;
       }, undefined);
   };

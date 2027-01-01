@@ -3,7 +3,7 @@ import * as z from 'zod';
 import { rentalMemberNameSchema } from '#shared/api/rest/rental/RentalMemberName';
 
 declare const _contactInfoBrand: unique symbol;
-const contactInfoSchema = z
+export const contactInfoSchema = z
   .object({
     fullName: rentalMemberNameSchema,
     email: z.email().or(z.undefined()),

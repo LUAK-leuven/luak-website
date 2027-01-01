@@ -1,4 +1,4 @@
-import { DomainValidationException } from '~/model/DomainValidationException';
+import { DomainValidationException } from '#shared/domain/validation/DomainValidationException';
 
 export const validateLengthIsBetween = (
   value: string | undefined | null,

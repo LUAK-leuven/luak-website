@@ -8,6 +8,7 @@ import {
   type InventoryItemEvent,
 } from '#shared/api/rest/inventory';
 import type { RentalId } from '#shared/api/rest/rental/rental';
+import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import type { Database } from '#shared/types/database.types';
 import { aRentalInput } from '#test/builders/rental';
@@ -41,7 +42,11 @@ integrationTest.describe('marking gear as lost', () => {
       const boardMemberId = await userTestService().getUserId('boardMember');
       const memberId = await userTestService().getUserId('unpaidMembership');
       const rentalId = await testDao().addRental(
-        aRentalInput({ boardMemberId, memberId, gear: { [gearItemId]: 2 } }),
+        aRentalInput({
+          boardMemberId,
+          memberId,
+          rentedItems: [[gearItemId, createRentedAmount(2)]],
+        }),
       );
       const inventoryItemId = (
         await inventoryRepo().getInventoryDetails(gearItemId)
@@ -95,7 +100,11 @@ integrationTest.describe('marking a topo as lost', () => {
       const boardMemberId = await userTestService().getUserId('boardMember');
       const memberId = await userTestService().getUserId('unpaidMembership');
       const rentalId = await testDao().addRental(
-        aRentalInput({ boardMemberId, memberId, topos: { [rentalItemId]: 1 } }),
+        aRentalInput({
+          boardMemberId,
+          memberId,
+          rentedItems: [[rentalItemId, createRentedAmount(1)]],
+        }),
       );
 
       const { error } = await gearService().markAsLost({

@@ -10,7 +10,6 @@ import type {
   RentalItemType,
 } from '#shared/api/rest/rentalItem';
 import type { UserId } from '#shared/api/rest/user';
-import { DomainValidationException } from '~/model/DomainValidationException';
 
 abstract class RentalBase {
   readonly id: RentalId;
@@ -37,8 +36,6 @@ abstract class RentalBase {
     this.dateBorrow = args.dateBorrow;
     this.depositReturned = args.depositReturned;
     this.depositFee = args.depositFee;
-
-    this.validate();
   }
 
   get status(): RentalStatus {
@@ -100,11 +97,6 @@ abstract class RentalBase {
     if (!item)
       throw new Error(`Topo with id ${topoId} not found in rental ${this.id}`);
     return item;
-  };
-
-  private readonly validate = () => {
-    if (this.depositFee < 0)
-      throw new DomainValidationException('Deposit fee cannot be negative');
   };
 }
 

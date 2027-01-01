@@ -3,7 +3,11 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { mapContactInfo } from '#shared/adapter-supabase/rental/repository';
 import { createGearItemId } from '#shared/api/rest/gear';
 import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
-import { createRentalId, type RentalId } from '#shared/api/rest/rental/rental';
+import {
+  createRentalId,
+  type RentalId,
+  type UnsavedRental,
+} from '#shared/api/rest/rental/rental';
 import {
   createRentalItemId,
   createRentalItemName,
@@ -17,43 +21,10 @@ import { getFullName } from '~/services/userService';
 export class RentalService {
   constructor(private readonly supabaseClient: SupabaseClient<Database>) {}
 
-  readonly saveRental = async (
-    rental: UnsavedRental,
+  readonly saveRental = (
+    _rental: UnsavedRental,
   ): Promise<{ id: RentalId | undefined; error: string | undefined }> => {
-    const { error, data } = await this.supabaseClient.rpc('create_rental', {
-      p_board_member_id: rental.boardMemberId,
-      // @ts-expect-error: type generation doesn't work for nullable function types
-      p_member_id: rental.memberId ?? null,
-      p_date_borrow: rental.dateBorrow,
-      p_date_return: rental.dateReturn,
-      p_deposit: rental.depositFee,
-      p_items: Object.entries(rental.gear)
-        .filter(([_, amount]) => amount !== undefined)
-        .map(([id, amount]) => ({
-          item_id: id,
-          rented_amount: amount,
-        }))
-        .concat(
-          Object.entries(rental.topos)
-            .filter(([_, amount]) => amount !== undefined)
-            .map(([id, amount]) => ({
-              item_id: id,
-              rented_amount: amount,
-            })),
-        ),
-      p_payment_method: rental.paymentMethod,
-      // @ts-expect-error: type generation doesn't work for nullable function types
-      p_contact_info: rental.contactInfo
-        ? JSON.stringify(rental.contactInfo)
-        : null,
-      // @ts-expect-error: type generation doesn't work for nullable function types
-      p_comments: rental.comments ?? null,
-    });
-
-    return {
-      id: data === null ? undefined : createRentalId(data),
-      error: error?.message,
-    };
+    throw new Error('TODO LUAK-34');
   };
 
   readonly getRental = async (rentalId: RentalId) => {
@@ -118,7 +89,7 @@ export class RentalService {
 
   readonly editRental = async (
     id: RentalId,
-    rental: Omit<Omit<UnsavedRental, 'memberId'>, 'boardMemberId'>,
+    rental: Omit<Omit<UnsavedRental_Deprecated, 'memberId'>, 'boardMemberId'>,
   ) => {
     const { error } = await this.supabaseClient.rpc('edit_rental', {
       p_rental_id: id,

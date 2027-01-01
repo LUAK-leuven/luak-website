@@ -10,6 +10,7 @@ import {
   type ContactInfo,
   createContactInfo,
 } from '#shared/api/rest/rental/ContactInfo';
+import { MemberId } from '#shared/api/rest/rental/MemberId';
 import {
   createRentalId,
   type RentalSummary,
@@ -21,6 +22,7 @@ import {
   type RentalItemId,
   rentalItemTypeSchema,
 } from '#shared/api/rest/rentalItem';
+import type { ActiveRental } from '#shared/domain/rental/Rental';
 import { Rental } from '#shared/domain/rental/Rental';
 import { RentedItem } from '#shared/domain/rental/RentedItem';
 import type { RentalRepository } from '#shared/domain/rental/repository';
@@ -63,6 +65,32 @@ export class SupabaseRentalRepository implements RentalRepository {
   async getAllRentals(): Promise<RentalSummary[]> {
     const data = await this.getAllRentalsData();
     return data.map(mapRentalSummary);
+  }
+
+  async save(rental: ActiveRental) {
+    const { data } = await this.supabaseClient
+      .rpc('create_rental', {
+        p_board_member_id: rental.boardMemberId,
+        // @ts-expect-error: type generation doesn't work for nullable function types
+        p_member_id:
+          rental.memberId === MemberId.nonMember ? null : rental.memberId,
+        p_date_borrow: rental.borrowDate,
+        p_date_return: rental.returnDate,
+        p_deposit: rental.depositFee,
+        p_items: rental.rentedItems.map((item) => ({
+          item_id: item.id,
+          rented_amount: item.rentedAmount,
+        })),
+        p_payment_method: rental.paymentMethod,
+        // @ts-expect-error: type generation doesn't work for nullable function types
+        p_contact_info: rental.contactInfo
+          ? JSON.stringify(rental.contactInfo)
+          : null,
+        p_comments: rental.comments,
+      })
+      .throwOnError();
+
+    return createRentalId(data);
   }
 
   private async getAllRentalsData() {

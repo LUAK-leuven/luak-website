@@ -1,9 +1,9 @@
 import dayjs from 'dayjs';
 import { expect, test } from 'vitest';
 
+import { DomainValidationException } from '#shared/domain/validation/DomainValidationException';
 import { randomBool } from '#shared/utils/utils';
 import { withFakeTimers } from '#test/vitest/withFakeTimers';
-import { DomainValidationException } from '~/model/DomainValidationException';
 import { LuakUser } from '~/model/LuakUser';
 import { Membership } from '~/model/Membership';
 

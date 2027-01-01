@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import dayjs, { type Dayjs } from 'dayjs';
 
 import type { ItemEvent } from '#shared/api/rest/inventory';
-import type { RentalId } from '#shared/api/rest/rental/rental';
+import type { RentalId, UnsavedRental } from '#shared/api/rest/rental/rental';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import {
   createTitle,
@@ -10,10 +10,8 @@ import {
   type TopoId,
 } from '#shared/api/rest/topo';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
-import type { RentalItemRepository } from '#shared/domain/rental/RentalItem';
 import type { TopoRepository } from '#shared/domain/topo/repository';
 import type { Database } from '#shared/types/database.types';
-import type { UnsavedRental } from '#shared/types/rental';
 import { repeat } from '#shared/utils/utils';
 import { aNewTopoWithNewRentalItem } from '#test/builders/topo';
 import type { RentalService } from '~/services/rentalService';
@@ -23,9 +21,9 @@ export class TestDao {
     private readonly supabase: SupabaseClient<Database>,
     private readonly rentalService: RentalService,
     private readonly topoRepository: TopoRepository,
-    private readonly rentalItemRepository: RentalItemRepository,
   ) {}
 
+  // TODO LUAK-34: take domain object iso api
   readonly addRental = async (rental: UnsavedRental): Promise<RentalId> => {
     const result = await this.rentalService.saveRental(rental);
     if (result.error) throw new Error(result.error);

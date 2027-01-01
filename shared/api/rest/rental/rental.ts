@@ -5,8 +5,9 @@ import type { ContactInfo } from '#shared/api/rest/rental/ContactInfo';
 import type { DepositFee } from '#shared/api/rest/rental/DepositFee';
 import type { RentalMemberName } from '#shared/api/rest/rental/RentalMemberName';
 import type { RentalStatus } from '#shared/api/rest/rental/RentalStatus';
-import type { RentedItem } from '#shared/api/rest/rental/rentedItem/RentedItem';
+import type { RentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import type { ReturnDate } from '#shared/api/rest/rental/ReturnDate';
+import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import type { UserId } from '#shared/api/rest/user';
 import { entityIdSchema } from '#shared/types/ddd';
 
@@ -16,24 +17,21 @@ export type RentalId = z.infer<typeof rentalIdSchema>;
 export const createRentalId = (value: string) => rentalIdSchema.parse(value);
 
 export type RentalSummary = {
-  id: RentalId;
-  memberName: RentalMemberName;
-  status: RentalStatus;
-  borrowDate: BorrowDate;
-  returnDate: ReturnDate;
+  readonly id: RentalId;
+  readonly memberName: RentalMemberName;
+  readonly status: RentalStatus;
+  readonly borrowDate: BorrowDate;
+  readonly returnDate: ReturnDate;
 };
 
-export type RentalDetails = {
-  id: RentalId;
-  gear: RentedItem[];
-  topos: RentedItem[];
-  contactInfo: ContactInfo;
-  dateReturn: string;
-  dateBorrow: string;
-  depositReturned: boolean;
-  boardMember: string;
-  depositFee: DepositFee;
-  paymentMethod?: PaymentMethod;
-  comments: string;
-  memberId: UserId | undefined;
+export type UnsavedRental = {
+  readonly boardMemberId: UserId;
+  readonly dateBorrow: BorrowDate;
+  readonly dateReturn: ReturnDate;
+  readonly depositFee: DepositFee;
+  readonly paymentMethod: PaymentMethod;
+  readonly comments: string;
+  readonly memberId: UserId | undefined;
+  readonly contactInfo: ContactInfo | undefined;
+  readonly rentedItems: (readonly [RentalItemId, RentedAmount])[];
 };

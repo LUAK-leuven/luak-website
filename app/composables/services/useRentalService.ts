@@ -1,4 +1,8 @@
-import type { RentalId, RentalSummary } from '#shared/api/rest/rental/rental';
+import type {
+  RentalId,
+  RentalSummary,
+  UnsavedRental,
+} from '#shared/api/rest/rental/rental';
 import type { UserId } from '#shared/api/rest/user';
 import {
   publicRentalDetailsFromDb,
@@ -52,7 +56,7 @@ export const useRentalService = () => {
 
   const edit = async (
     id: RentalId,
-    rental: Omit<Omit<UnsavedRental, 'memberId'>, 'boardMemberId'>,
+    rental: Omit<Omit<UnsavedRental_Deprecated, 'memberId'>, 'boardMemberId'>,
   ) => {
     const { error } = await rentalService.editRental(id, rental);
     invalidateCaches();

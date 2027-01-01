@@ -40,7 +40,9 @@
     })),
   );
 
-  async function handleSubmit(state: Omit<UnsavedRental, 'boardMemberId'>) {
+  async function handleSubmit(
+    state: Omit<UnsavedRental_Deprecated, 'boardMemberId'>,
+  ) {
     if (rental.value) {
       for (const { id } of rental.value.gear) {
         if (!state.gear[id]) {

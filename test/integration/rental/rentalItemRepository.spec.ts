@@ -3,6 +3,7 @@ import { expect } from 'vitest';
 
 import { SupabaseRentalItemRepository } from '#shared/adapter-supabase/rental/RentalItemRepository';
 import * as RentalItemTable from '#shared/adapter-supabase/rental/RentalItemTable';
+import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import { type RentalItemId, RentalItemType } from '#shared/api/rest/rentalItem';
 import type { Database } from '#shared/types/database.types';
 import { aRentalInput } from '#test/builders/rental';
@@ -18,7 +19,11 @@ integrationTest.describe('getAllRentalTopoItems', () => {
       const memberId = await userTestService().getUserId('unpaidMembership');
 
       const rentalId = await testDao().addRental(
-        aRentalInput({ boardMemberId, memberId, topos: { [rentalItemId]: 3 } }),
+        aRentalInput({
+          boardMemberId,
+          memberId,
+          rentedItems: [[rentalItemId, createRentedAmount(3)]],
+        }),
       );
       await testDao().setRentedItemAmounts({
         rentalId,

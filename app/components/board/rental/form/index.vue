@@ -34,7 +34,7 @@
       comments: string;
     }>;
     handleSubmit: (
-      rentalState: Omit<UnsavedRental, 'boardMemberId'>,
+      rentalState: Omit<UnsavedRental_Deprecated, 'boardMemberId'>,
     ) => Promise<{ error: string | undefined }>;
   }>();
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import dayjs from 'dayjs';
 
+  import { toUnsavedRental } from '#shared/types/rental';
   import BackButton from '~/components/shared/BackButton.vue';
   import { useFetchGearAndTopos } from '~/composables/board/rental/useFetchGearAndTopos';
   import { useRentalService } from '~/composables/services/useRentalService';
@@ -17,11 +18,14 @@
 
   const { openPaymentModal } = usePaymentModal();
 
-  async function handleSubmit(state: Omit<UnsavedRental, 'boardMemberId'>) {
-    const { error, id } = await saveRental({
+  const handleSubmit = async (
+    state: Omit<UnsavedRental_Deprecated, 'boardMemberId'>,
+  ) => {
+    const unsavedRental = toUnsavedRental({
       ...state,
       boardMemberId: user.value.id,
     });
+    const { error, id } = await saveRental(unsavedRental);
 
     if (!error && id) {
       await navigateTo({
@@ -38,7 +42,7 @@
       showPopup('error', error ?? 'An unknown error occurred.');
       return { error };
     }
-  }
+  };
 </script>
 
 <template>
