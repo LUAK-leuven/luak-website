@@ -1,36 +1,24 @@
 import { expect } from 'vitest';
 
 import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
-import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import { createRentalItemId } from '#shared/api/rest/rentalItem';
-import { aRentalInput } from '#test/builders/rental';
+import { aRentedItem } from '#test/builders/rental';
 import { integrationTest } from '#test/vitest/fixtures';
 
 integrationTest(
   'Can create, update and edit a rental',
   async ({
     services: {
-      userTestService,
       app: { rentalService },
+      testDao,
     },
   }) => {
-    const boardMemberId = await userTestService().getUserId('boardMember');
-    const memberId = await userTestService().getUserId('unpaidMembership');
-
-    const { id, error } = await rentalService().saveRental(
-      aRentalInput({
-        memberId,
-        boardMemberId,
-        rentedItems: [
-          [
-            createRentalItemId('3825a13b-0002-4d44-b7f8-e8d0d8730cd2'),
-            createRentedAmount(3),
-          ],
-        ],
+    const id = await testDao().addRentalWith(
+      aRentedItem({
+        id: createRentalItemId('3825a13b-0002-4d44-b7f8-e8d0d8730cd2'),
+        rentedAmount: 3,
       }),
     );
-    expect(error).toBeUndefined();
-    if (!id) throw new Error('Rental ID is undefined');
 
     let rental = await rentalService().getRental(id);
     expect(rental.id).toBe(id);
@@ -87,25 +75,16 @@ integrationTest(
   async ({
     services: {
       rentalTestRepository,
-      userTestService,
-      testDao,
       app: { rentalService },
+      testDao,
     },
   }) => {
     const [{ id: itemIdA }, { id: itemIdB }] =
       await rentalTestRepository().getRandomSeededGearRentalItems(2);
-    const boardMemberId = await userTestService().getUserId('boardMember');
-    const memberId = await userTestService().getUserId('unpaidMembership');
 
-    const rentalId = await testDao().addRental(
-      aRentalInput({
-        boardMemberId,
-        memberId,
-        rentedItems: [
-          [itemIdA, createRentedAmount(3)],
-          [itemIdB, createRentedAmount(4)],
-        ],
-      }),
+    const rentalId = await testDao().addRentalWith(
+      aRentedItem({ id: itemIdA, rentedAmount: 3 }),
+      aRentedItem({ id: itemIdB, rentedAmount: 4 }),
     );
 
     const { error } = await rentalService().updateRental(rentalId, {

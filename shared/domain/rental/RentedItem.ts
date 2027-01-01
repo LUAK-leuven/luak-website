@@ -1,3 +1,4 @@
+import type { RentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import type {
   RentalItemId,
   RentalItemName,
@@ -7,7 +8,7 @@ import type {
 export class RentedItem {
   readonly id: RentalItemId;
   readonly name: RentalItemName;
-  readonly rentedAmount: number;
+  readonly rentedAmount: RentedAmount;
   readonly returnedAmount: number;
   readonly lostAmount: number;
   readonly type: RentalItemType;
@@ -15,7 +16,7 @@ export class RentedItem {
   constructor(args: {
     id: RentalItemId;
     name: RentalItemName;
-    rentedAmount: number;
+    rentedAmount: RentedAmount;
     returnedAmount: number;
     lostAmount: number;
     type: RentalItemType;

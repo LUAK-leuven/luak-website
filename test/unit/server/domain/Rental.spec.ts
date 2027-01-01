@@ -3,14 +3,8 @@ import { expect, test } from 'vitest';
 
 import { createBorrowDate } from '#shared/api/rest/rental/BorrowDate';
 import { RentalStatus } from '#shared/api/rest/rental/RentalStatus';
-import {
-  createRentalItemName,
-  RentalItemType,
-} from '#shared/api/rest/rentalItem';
 import { Rental } from '#shared/domain/rental/Rental';
-import { RentedItem } from '#shared/domain/rental/RentedItem';
-import { randomOf } from '#shared/utils/utils';
-import { aRandomRentalId, aRandomRentalItemId } from '#test/builders/rental';
+import { aRandomRentalId, aRentedItem } from '#test/builders/rental';
 
 test.describe('Rental status', () => {
   test('When all items are returned and deposit is returned, the status is "returned"', () => {
@@ -59,18 +53,4 @@ const aRental = (args: Partial<RentalArgs> = {}): Rental => {
     borrowDate: createBorrowDate(dayjs()),
   };
   return new Rental({ ...defaultRentalArgs, ...args });
-};
-
-type RentedItemArgs = ConstructorParameters<typeof RentedItem>[0];
-
-const aRentedItem = (args: Partial<RentedItemArgs> = {}): RentedItem => {
-  const defaultRentedItemArgs: RentedItemArgs = {
-    id: aRandomRentalItemId(),
-    name: createRentalItemName('an item'),
-    rentedAmount: 0,
-    returnedAmount: 0,
-    lostAmount: 0,
-    type: randomOf([RentalItemType.gear, RentalItemType.topo]),
-  };
-  return new RentedItem({ ...defaultRentedItemArgs, ...args });
 };

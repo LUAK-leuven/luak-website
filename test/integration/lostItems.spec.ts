@@ -11,7 +11,7 @@ import type { RentalId } from '#shared/api/rest/rental/rental';
 import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
 import type { Database } from '#shared/types/database.types';
-import { aRentalInput } from '#test/builders/rental';
+import { aRentedItem } from '#test/builders/rental';
 import { integrationTest } from '#test/vitest/fixtures';
 import {
   rentalDetailsFromDb,
@@ -28,7 +28,6 @@ integrationTest.describe('marking gear as lost', () => {
     'records the lost amount on the rental and the inventory item',
     async ({
       services: {
-        userTestService,
         testDao,
         prodServices: { inventoryRepo },
         app: { gearService, rentalService },
@@ -39,13 +38,10 @@ integrationTest.describe('marking gear as lost', () => {
       const gearItemId = createGearItemId(
         '6777b0e7-1b72-4572-821c-f0d7e7ed898c',
       );
-      const boardMemberId = await userTestService().getUserId('boardMember');
-      const memberId = await userTestService().getUserId('unpaidMembership');
-      const rentalId = await testDao().addRental(
-        aRentalInput({
-          boardMemberId,
-          memberId,
-          rentedItems: [[gearItemId, createRentedAmount(2)]],
+      const rentalId = await testDao().addRentalWith(
+        aRentedItem({
+          id: gearItemId,
+          rentedAmount: createRentedAmount(2),
         }),
       );
       const inventoryItemId = (
@@ -90,21 +86,14 @@ integrationTest.describe('marking a topo as lost', () => {
     'records the lost amount on the rental and the topo inventory item',
     async ({
       services: {
-        userTestService,
         testDao,
         supabase,
         app: { gearService, rentalService },
       },
     }) => {
       const { topoId, rentalItemId } = await testDao().addTopo();
-      const boardMemberId = await userTestService().getUserId('boardMember');
-      const memberId = await userTestService().getUserId('unpaidMembership');
-      const rentalId = await testDao().addRental(
-        aRentalInput({
-          boardMemberId,
-          memberId,
-          rentedItems: [[rentalItemId, createRentedAmount(1)]],
-        }),
+      const rentalId = await testDao().addRentalWith(
+        aRentedItem({ id: rentalItemId, rentedAmount: 1 }),
       );
 
       const { error } = await gearService().markAsLost({

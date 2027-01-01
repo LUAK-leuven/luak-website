@@ -1,9 +1,9 @@
 import { expect } from 'vitest';
 
-import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
+import { createMemberId } from '#shared/api/rest/rental/MemberId';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
-import { aRentalInput } from '#test/builders/rental';
-import type { TestDao } from '#test/testDao';
+import type { RentalRepository } from '#shared/domain/rental/repository';
+import { anActiveRental, aRentedItem } from '#test/builders/rental';
 import { testUsers } from '#test/TestUser';
 import type { TestUserService } from '#test/TestUserService';
 import { integrationTest } from '#test/vitest/fixtures';
@@ -21,7 +21,7 @@ integrationTest.describe('getRentalsFor', () => {
       const { rentalItemId } = await testDao().addTopo({ amount: 5 });
       const outstandingRentalId = await addRentalsOfTopo(
         userTestService(),
-        testDao(),
+        rentalRepo(),
         rentalItemId,
       );
 
@@ -38,42 +38,44 @@ integrationTest.describe('getRentalsFor', () => {
   );
 });
 
-// Adds a rental with 3 outstanding and a fully returned rental of the same item.
+// Adds a rental with 3 outstanding and a fully returned rental for the same item.
 const addRentalsOfTopo = async (
   userTestService: TestUserService,
-  testDao: TestDao,
+  rentalRepository: RentalRepository,
   rentalItemId: RentalItemId,
 ) => {
   const boardMemberId = await userTestService.getUserId('boardMember');
   const memberId = await userTestService.getUserId('unpaidMembership');
 
-  const outstandingRentalId = await testDao.addRental(
-    aRentalInput({
+  const outstandingRentalId = await rentalRepository.save(
+    anActiveRental({
       boardMemberId,
-      memberId,
-      rentedItems: [[rentalItemId, createRentedAmount(5)]],
+      memberId: createMemberId(memberId),
+      rentedItems: [
+        aRentedItem({
+          id: rentalItemId,
+          rentedAmount: 5,
+          returnedAmount: 1,
+          lostAmount: 1,
+        }),
+      ],
     }),
   );
-  await testDao.setRentedItemAmounts({
-    rentalId: outstandingRentalId,
-    rentalItemId,
-    returnedAmount: 1,
-    lostAmount: 1,
-  });
 
-  const returnedRentalId = await testDao.addRental(
-    aRentalInput({
+  await rentalRepository.save(
+    anActiveRental({
       boardMemberId,
-      memberId,
-      rentedItems: [[rentalItemId, createRentedAmount(2)]],
+      memberId: createMemberId(memberId),
+      rentedItems: [
+        aRentedItem({
+          id: rentalItemId,
+          rentedAmount: 2,
+          returnedAmount: 2,
+          lostAmount: 0,
+        }),
+      ],
     }),
   );
-  await testDao.setRentedItemAmounts({
-    rentalId: returnedRentalId,
-    rentalItemId,
-    returnedAmount: 2,
-    lostAmount: 0,
-  });
 
   return outstandingRentalId;
 };

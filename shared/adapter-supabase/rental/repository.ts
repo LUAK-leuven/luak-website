@@ -13,8 +13,10 @@ import {
 import { MemberId } from '#shared/api/rest/rental/MemberId';
 import {
   createRentalId,
+  type RentalId,
   type RentalSummary,
 } from '#shared/api/rest/rental/rental';
+import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import { createReturnDate } from '#shared/api/rest/rental/ReturnDate';
 import {
   createRentalItemId,
@@ -22,8 +24,7 @@ import {
   type RentalItemId,
   rentalItemTypeSchema,
 } from '#shared/api/rest/rentalItem';
-import type { ActiveRental } from '#shared/domain/rental/Rental';
-import { Rental } from '#shared/domain/rental/Rental';
+import { ActiveRental, Rental } from '#shared/domain/rental/Rental';
 import { RentedItem } from '#shared/domain/rental/RentedItem';
 import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { Database } from '#shared/types/database.types';
@@ -67,7 +68,9 @@ export class SupabaseRentalRepository implements RentalRepository {
     return data.map(mapRentalSummary);
   }
 
-  async save(rental: ActiveRental) {
+  async save(rental: Rental): Promise<RentalId> {
+    if (!(rental instanceof ActiveRental)) throw new Error('Not implemented');
+
     const { data } = await this.supabaseClient
       .rpc('create_rental', {
         p_board_member_id: rental.boardMemberId,
@@ -156,7 +159,7 @@ const mapRental = (args: {
         new RentedItem({
           id: createRentalItemId(item.RentalItems.id),
           name: createRentalItemName(item.RentalItems.name),
-          rentedAmount: item.rented_amount,
+          rentedAmount: createRentedAmount(item.rented_amount),
           returnedAmount: item.returned_amount,
           lostAmount: item.lost_amount,
           type: rentalItemTypeSchema.parse(item.RentalItems.item_type),

@@ -1,16 +1,23 @@
+import dayjs from 'dayjs';
+
 import { createBorrowDate } from '#shared/api/rest/rental/BorrowDate';
 import { createContactInfo } from '#shared/api/rest/rental/ContactInfo';
 import { createDepositFee } from '#shared/api/rest/rental/DepositFee';
+import { MemberId } from '#shared/api/rest/rental/MemberId';
 import {
   createRentalId,
   type UnsavedRental,
 } from '#shared/api/rest/rental/rental';
+import { createRentedAmount } from '#shared/api/rest/rental/rentedItem/RentedAmount';
 import { createReturnDate } from '#shared/api/rest/rental/ReturnDate';
 import {
   createRentalItemId,
   createRentalItemName,
+  type RentalItemId,
   RentalItemType,
 } from '#shared/api/rest/rentalItem';
+import { ActiveRental } from '#shared/domain/rental/Rental';
+import { RentedItem as RentedItemDomain } from '#shared/domain/rental/RentedItem';
 import type { PaymentMethod } from '#shared/types/rental';
 import { randomBool, randomInt, randomOf } from '#shared/utils/utils';
 import { aRandomGearItemId, aRandomUserId } from '#test/builders/ids';
@@ -56,7 +63,28 @@ export const aRentalSummary = (
   });
 };
 
-export const aRentalInput = (
+export const aRentalItem = (
+  args: Partial<ConstructorParameters<typeof RentedItem>[0]> = {},
+): RentedItem => {
+  const rentedAmount =
+    args.rentedAmount === undefined ? randomInt(1, 10) : args.rentedAmount;
+  const returnedAmount =
+    args.returnedAmount === undefined
+      ? randomInt(0, rentedAmount)
+      : args.returnedAmount;
+  const lostAmount = args.lostAmount === undefined ? 0 : args.lostAmount;
+
+  return new RentedItem({
+    id: args.id ?? aRandomGearItemId(),
+    name: args.name ?? createRentalItemName('Item name'),
+    rentedAmount,
+    returnedAmount,
+    lostAmount,
+    type: args.type ?? RentalItemType.gear,
+  });
+};
+
+export const anUnsavedRental = (
   args: Partial<UnsavedRental> = {},
 ): UnsavedRental => {
   const defaultRental: UnsavedRental = {
@@ -76,23 +104,59 @@ export const aRentalInput = (
   };
 };
 
-export const aRentalItem = (
-  args: Partial<ConstructorParameters<typeof RentedItem>[0]> = {},
-): RentedItem => {
-  const rentedAmount =
-    args.rentedAmount === undefined ? randomInt(1, 10) : args.rentedAmount;
-  const returnedAmount =
-    args.returnedAmount === undefined
-      ? randomInt(0, rentedAmount)
-      : args.returnedAmount;
-  const lostAmount = args.lostAmount === undefined ? 0 : args.lostAmount;
+type ActiveRentalArgs = ConstructorParameters<typeof ActiveRental>[0];
 
-  return new RentedItem({
-    id: args.id ?? aRandomGearItemId(),
-    name: args.name ?? createRentalItemName('Item name'),
-    rentedAmount,
-    returnedAmount,
-    lostAmount,
-    type: args.type ?? RentalItemType.gear,
+export const anActiveRental = (
+  args: Partial<ActiveRentalArgs> = {},
+): ActiveRental => {
+  const defaultArgs: ActiveRentalArgs = {
+    id: aRandomRentalId(),
+    memberId: MemberId.nonMember,
+    contactInfo: undefined,
+    boardMemberId: aRandomUserId(),
+    rentedItems: [],
+    borrowDate: createBorrowDate(dayjs()),
+    returnDate: createReturnDate(dayjs().add(1, 'week')),
+    comments: '',
+    depositFee: aRandomDepositFee(),
+    paymentMethod: randomOf<PaymentMethod>(['cash', 'transfer']),
+    depositReturned: randomBool(),
+  };
+
+  return new ActiveRental({
+    ...defaultArgs,
+    ...args,
+  });
+};
+
+type RentedItemArgs = {
+  id: RentalItemId;
+  name: string;
+  rentedAmount: number;
+  returnedAmount: number;
+  lostAmount: number;
+  type: RentalItemType;
+};
+
+export const aRentedItem = (
+  args: Partial<RentedItemArgs> = {},
+): RentedItemDomain => {
+  const defaultArgs: RentedItemArgs = {
+    id: aRandomRentalItemId(),
+    name: 'An arbitrary item',
+    rentedAmount: 1,
+    returnedAmount: 0,
+    lostAmount: 0,
+    type: randomOf([RentalItemType.gear, RentalItemType.topo]),
+  };
+  const argsss = { ...defaultArgs, ...args };
+
+  return new RentedItemDomain({
+    id: argsss.id,
+    name: createRentalItemName(argsss.name),
+    rentedAmount: createRentedAmount(argsss.rentedAmount),
+    returnedAmount: argsss.returnedAmount,
+    lostAmount: argsss.lostAmount,
+    type: argsss.type,
   });
 };

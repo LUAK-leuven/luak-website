@@ -2,7 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import dayjs, { type Dayjs } from 'dayjs';
 
 import type { ItemEvent } from '#shared/api/rest/inventory';
-import type { RentalId, UnsavedRental } from '#shared/api/rest/rental/rental';
+import { createMemberId } from '#shared/api/rest/rental/MemberId';
+import type { RentalId } from '#shared/api/rest/rental/rental';
 import type { RentalItemId } from '#shared/api/rest/rentalItem';
 import {
   createTitle,
@@ -10,25 +11,34 @@ import {
   type TopoId,
 } from '#shared/api/rest/topo';
 import type { InventoryItemId } from '#shared/domain/inventory/InventoryItem';
+import type { RentedItem } from '#shared/domain/rental/RentedItem';
+import type { RentalRepository } from '#shared/domain/rental/repository';
 import type { TopoRepository } from '#shared/domain/topo/repository';
 import type { Database } from '#shared/types/database.types';
 import { repeat } from '#shared/utils/utils';
+import { anActiveRental } from '#test/builders/rental';
 import { aNewTopoWithNewRentalItem } from '#test/builders/topo';
-import type { RentalService } from '~/services/rentalService';
+import type { TestUserService } from '#test/TestUserService';
 
 export class TestDao {
   constructor(
     private readonly supabase: SupabaseClient<Database>,
-    private readonly rentalService: RentalService,
+    private readonly rentalRepository: RentalRepository,
     private readonly topoRepository: TopoRepository,
+    private readonly testUserService: TestUserService,
   ) {}
 
-  // TODO LUAK-34: take domain object iso api
-  readonly addRental = async (rental: UnsavedRental): Promise<RentalId> => {
-    const result = await this.rentalService.saveRental(rental);
-    if (result.error) throw new Error(result.error);
-    if (!result.id) throw new Error('Failed to create test rental');
-    return result.id;
+  readonly addRentalWith = async (...items: RentedItem[]) => {
+    const boardMemberId = await this.testUserService.getUserId('boardMember');
+    const memberId = await this.testUserService.getUserId('unpaidMembership');
+
+    return await this.rentalRepository.save(
+      anActiveRental({
+        memberId: createMemberId(memberId),
+        boardMemberId,
+        rentedItems: [...items],
+      }),
+    );
   };
 
   readonly setRentedItemAmounts = async (args: {

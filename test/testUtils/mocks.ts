@@ -30,6 +30,7 @@ export const rentalRepositoryMock = (
 ): RentalRepository => ({
   getRentalsFor: unused,
   getAllRentals: unused,
+  save: unused,
   ...overrides,
 });
 
