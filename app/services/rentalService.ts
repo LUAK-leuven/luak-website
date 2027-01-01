@@ -218,7 +218,7 @@ export class RentalService {
 type RentalSummaryVo = Awaited<ReturnType<RentalService['getRentals']>>[number];
 
 export const rentalSummaryFromDb = (args: RentalSummaryVo): RentalSummary => {
-  const contactInfo: ContactInfo = mapContactInfo(args);
+  const contactInfo = mapContactInfo(args);
 
   return new RentalSummary({
     id: createRentalId(args.id),
