@@ -38,7 +38,6 @@
   const currentYear = getCurrentMembershipYear();
   const selectedYear = ref(0);
 
-  // Fetch all active subscriptions
   const fetchSubscriptions = async () => {
     try {
       const { data, error: fetchError } = await supabase
@@ -68,14 +67,13 @@
 
       if (fetchError) throw fetchError;
 
-      // Format the data to match our needs
       subscriptions.value = data
         .flatMap((user) =>
           user.Memberships.map((membership) => ({
             id: membership.id,
             userId: user.id,
             name: `${user.first_name} ${user.last_name}`,
-            email: user.email || '',
+            email: user.email,
             phone_number: user.phone_number,
             has_whatsapp: user.has_whatsapp,
             student: membership.student,
@@ -96,12 +94,10 @@
     }
   };
 
-  // Initialize data
   const initData = async () => {
     await fetchSubscriptions();
   };
 
-  // Toggle sort direction
   const toggleSort = (field: string) => {
     if (sortField.value === field) {
       sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
